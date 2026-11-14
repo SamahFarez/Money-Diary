@@ -220,7 +220,7 @@ input{font:inherit;color:inherit}
 
 /* savings view */
 .sv-hero{margin-top:14px;padding:22px 20px;border-radius:28px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#c9a8ff 0%,#a7b8ff 45%,#8fd3ff 100%);box-shadow:0 18px 40px -16px rgba(120,110,220,.55)}
-.sv-hero::before{content:"🐷";position:absolute;right:-6px;bottom:-22px;font-size:120px;opacity:.22;transform:rotate(-12deg)}
+.sv-hero::before{content:"💎";position:absolute;right:-6px;bottom:-22px;font-size:120px;opacity:.22;transform:rotate(-12deg)}
 .sv-k{font-weight:800;font-size:12.5px;text-transform:uppercase;letter-spacing:1.4px;opacity:.92}
 .sv-big{font-family:Fredoka;font-weight:700;font-size:52px;line-height:1.05;margin-top:6px}
 .sv-sub{font-size:14px;font-weight:700;opacity:.95;margin-top:3px}
@@ -258,7 +258,7 @@ input{font:inherit;color:inherit}
 
   <nav class="tabs" id="tabs">
     <button class="tab on" data-tab="budget">📒 My month</button>
-    <button class="tab" data-tab="savings">🐷 My savings</button>
+    <button class="tab" data-tab="savings">💎 My savings</button>
     <i class="tab-pill" id="tabPill"></i>
   </nav>
 
@@ -324,14 +324,14 @@ const CATS = {
     emojis:['🚀','🎓','💼','🪴','🧳','📸','🎨'], ideas:[['Course','🎓'],['Small business','💼'],['Room decor','🪴'],['Trip','🧳'],['Content creation','📸']]},
   sadaqa:{label:'Sadaqa', emoji:'🤲', color:'#e3a33b', doneWord:'given', todo:'to give',
     emojis:['🤲','🕌','💧','🍲','👨‍👩‍👧','🌙','💛'], ideas:[['Mosque','🕌'],['Charity','🤲'],['Family in need','👨‍👩‍👧'],['Feed someone','🍲'],['Water well','💧'],['Zakat','🌙']]},
-  save:{label:'Savings', emoji:'🐷', color:'#9b7bff', doneWord:'saved', todo:'to put aside',
-    emojis:['🐷','✈️','🏠','🌱','💎','🚗'], ideas:[['Savings','🐷'],['Holiday','✈️'],['Emergency fund','🌱'],['Future home','🏠']]},
+  save:{label:'Savings', emoji:'💎', color:'#9b7bff', doneWord:'saved', todo:'to put aside',
+    emojis:['💎','✈️','🏠','🌱','🌸','🚗'], ideas:[['Savings','💎'],['Holiday','✈️'],['Emergency fund','🌱'],['Future home','🏠']]},
   bills:{label:'Bills', emoji:'🧾', color:'#6f84ff', doneWord:'paid', todo:'to pay',
     emojis:['🧾','🏠','📶','💡','🚆','🩺','📺'], ideas:[['Rent','🏠'],['Phone','📶'],['Electricity','💡'],['Transport','🚆'],['Subscriptions','📺']]},
   debts:{label:'Debts', emoji:'💳', color:'#c46bff', doneWord:'paid back', todo:'to pay back',
     emojis:['💳','🤝','🏦','📄','🚗','🎓'], ideas:[['Credit card','💳'],['Loan','🏦'],['Pay back a friend','🤝'],['Car loan','🚗'],['Student loan','🎓']]},
 };
-const ORDER = ['food','spend','buy','projects','save','sadaqa','bills','debts'];
+const ORDER = ['debts','sadaqa','bills','food','spend','buy','projects','save'];
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 /* ---------- helpers ---------- */
@@ -357,7 +357,7 @@ function sanitize(d){
     if(i.cat==='income'){ if(!d.incomeSet) income += Math.max(0,Number(i.amount)||0); continue; } // migrate old format
     if(!CATS[i.cat]) continue;
     items.push({id:String(i.id||uid()), cat:i.cat, name:String(i.name||'').slice(0,60),
-      amount:Math.max(0,Number(i.amount)||0), emoji:String(i.emoji||CATS[i.cat].emoji).slice(0,8), done:!!i.done});
+      amount:Math.max(0,Number(i.amount)||0), emoji:String(i.emoji||CATS[i.cat].emoji).replace(/🐷|🐖|🐽/g,'💎').slice(0,8), done:!!i.done});
   }
   return {income, incomeSet: !!d.incomeSet || income>0, items};
 }
@@ -555,7 +555,7 @@ function renderLists(){
 /* ---------- render: savings ---------- */
 async function renderSavings(){
   const box = $('#savingsView');
-  box.innerHTML = `<div class="loading">counting your piggy bank… 🐷</div>`;
+  box.innerHTML = `<div class="loading">counting your savings… ✨</div>`;
   const all = await Store.loadAll();
   all[curKey] = data; // freshest copy of the open month
   if(tab!=='savings') return;
@@ -582,7 +582,7 @@ async function renderSavings(){
     <div class="sv-row"><div><small>This month</small><b>${fmt(thisMonth)}</b></div><div><small>Ticked as saved</small><b>${fmt(ticked)}</b></div></div>
   </section>`;
   if(!total){
-    html += `<div class="empty"><div class="big">🐷</div><h3>Your piggy bank is empty</h3><p>In “My month”, add an item and choose 🐷 Savings. It comes out of your salary and shows up here.</p><div class="btns"><button class="primary" data-act="add-save">+ Save something this month</button></div></div>`;
+    html += `<div class="empty"><div class="big">💎</div><h3>No savings yet</h3><p>In “My month”, add an item and choose 💎 Savings. It comes out of your salary and shows up here.</p><div class="btns"><button class="primary" data-act="add-save">+ Save something this month</button></div></div>`;
   } else {
     html += `<div class="listhead"><h3>Your pots</h3></div><div class="card">${potList.map(p=>`
       <div class="pot"><div class="em" style="--c:#9b7bff">${esc(p.emoji)}</div><div class="txt"><div class="nm">${esc(p.name)}</div><div class="pbar"><i style="width:${p.amt/potList[0].amt*100}%"></i></div></div><div class="amt">${fmt(p.amt)}</div></div>`).join('')}</div>`;
