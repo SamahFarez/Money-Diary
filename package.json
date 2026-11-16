@@ -8,5 +8,8 @@
     "@capacitor/app": "^7.1.0",
     "@capacitor/cli": "^7.6.0",
     "@capacitor/core": "^7.6.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5"
   }
 }
