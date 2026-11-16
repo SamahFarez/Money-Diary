@@ -2,18 +2,11 @@
   "name": "money-diary",
   "version": "1.0.0",
   "private": true,
-  "description": "Money Diary - a cute monthly budget organizer",
-  "scripts": {
-    "android:add": "cap add android",
-    "android:sync": "cap sync android"
-  },
+  "description": "Money Diary - monthly budget, pay estimate and savings",
   "dependencies": {
-    "@capacitor/android": "^6.2.0",
-    "@capacitor/app": "^6.0.0",
-    "@capacitor/core": "^6.2.0"
-  },
-  "devDependencies": {
-    "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^6.2.0"
+    "@capacitor/android": "^7.6.0",
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/cli": "^7.6.0",
+    "@capacitor/core": "^7.6.0"
   }
 }

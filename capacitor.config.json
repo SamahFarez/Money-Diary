@@ -2,8 +2,5 @@
   "appId": "com.moneydiary.app",
   "appName": "Money Diary",
   "webDir": "www",
-  "backgroundColor": "#ffe2f1",
-  "android": {
-    "allowMixedContent": false
-  }
+  "backgroundColor": "#ffe2f1"
 }
