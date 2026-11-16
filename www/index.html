@@ -447,7 +447,7 @@ input{font:inherit;color:inherit}
 
 <main class="app">
   <header class="top">
-    <div class="brand">money diary <span>✿</span> <small class="ver">v1.6</small></div>
+    <div class="brand">money diary <span>✿</span> <small class="ver">v1.7</small></div>
     <div class="top-r"><div class="sync" id="sync">on this device</div><button class="themebtn" id="themeBtn" aria-label="Switch light or dark mode"></button></div>
   </header>
 
@@ -1084,7 +1084,8 @@ $('#hero').addEventListener('click', e=>{
 $('#lists').addEventListener('click', e=>{
   const a = e.target.closest('[data-add]'); if(a){ openSheet({cat:a.dataset.add}); return; }
   const act = e.target.closest('[data-act]'); if(act){ copyLast(); return; }
-  const chk = e.target.closest('.chk'); if(chk){ toggleDone(chk.closest('.item').dataset.id); }
+  const chk = e.target.closest('.chk'); if(chk){ toggleDone(chk.closest('.item').dataset.id); return; }
+  const fg = e.target.closest('.item-fg'); if(fg && !suppressTap){ openSheet({id: fg.parentElement.dataset.id}); }
 });
 $('#savingsView').addEventListener('click', e=>{
   const m = e.target.closest('[data-month]'); if(m){ setTab('budget'); filter='save'; goMonth(m.dataset.month, m.dataset.month>curKey?1:-1); return; }
@@ -1092,7 +1093,7 @@ $('#savingsView').addEventListener('click', e=>{
 });
 
 /* swipe items */
-let drag = null;
+let drag = null, suppressTap = false;
 $('#lists').addEventListener('pointerdown', e=>{
   const fg = e.target.closest('.item-fg'); if(!fg || e.target.closest('.chk') || e.button>0) return;
   drag = {fg, item:fg.parentElement, x:e.clientX, y:e.clientY, dx:0, active:false, pid:e.pointerId};
@@ -1114,7 +1115,8 @@ window.addEventListener('pointermove', e=>{
 function endDrag(e, cancelled){
   if(!drag || (e && e.pointerId!==drag.pid)) return;
   const {fg,item,dx,active} = drag; const id=item.dataset.id; drag=null;
-  if(!active){ if(!cancelled) openSheet({id}); return; }
+  if(!active) return;            // a plain tap is handled by the click event
+  suppressTap = true; setTimeout(()=>suppressTap=false, 350);
   fg.style.transition='';
   if(!cancelled && dx>90){ fg.style.transform=''; item.classList.remove('to-r','armed'); toggleDone(id); }
   else if(!cancelled && dx<-90){ fg.style.transform='translateX(-110%)'; removeItem(id, item); }
