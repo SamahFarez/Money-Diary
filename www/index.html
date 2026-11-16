@@ -362,6 +362,9 @@ input{font:inherit;color:inherit}
 .fhint{text-align:right;font-size:12px;font-weight:700;color:var(--ink3);margin:4px 6px 0}
 
 .ver{font-family:Nunito;font-size:10.5px;font-weight:800;color:var(--ink3);margin-left:2px;padding:2px 7px;border-radius:99px;background:var(--glass2);border:1px solid var(--stroke);vertical-align:2px}
+.mname.rng{font-size:28px;white-space:nowrap}
+.cc .mlab{position:absolute;top:3px;left:0;right:0;text-align:center;font-style:normal;font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;opacity:.75}
+.cc:has(.mlab) b{margin-top:6px}
 /* ---------- dark mode ---------- */
 :root[data-theme="dark"]{--ink:#f4ecff;--ink2:#c6b6e0;--ink3:#8e7fac;--glass:rgba(48,36,74,.55);--glass2:rgba(48,36,74,.4);--stroke:rgba(255,255,255,.09);--shadow:0 12px 30px -14px rgba(0,0,0,.6);--surf:#2b2244;--surf2:#33284f;--line:#43365f;color-scheme:dark}
 :root[data-theme="dark"] body{background:linear-gradient(160deg,#21142f 0%,#1b1736 48%,#0f1d33 100%);background-attachment:fixed}
@@ -444,7 +447,7 @@ input{font:inherit;color:inherit}
 
 <main class="app">
   <header class="top">
-    <div class="brand">money diary <span>✿</span> <small class="ver">v1.3</small></div>
+    <div class="brand">money diary <span>✿</span> <small class="ver">v1.6</small></div>
     <div class="top-r"><div class="sync" id="sync">on this device</div><button class="themebtn" id="themeBtn" aria-label="Switch light or dark mode"></button></div>
   </header>
 
@@ -507,8 +510,10 @@ input{font:inherit;color:inherit}
   <div class="label">Also taken off</div>
   <div class="frow"><span>Mutuelle (health insurance)</span><span class="fin">€ <input id="psMut" inputmode="decimal" placeholder="0"></span></div>
   <div class="frow"><span>Other</span><span class="fin">€ <input id="psOther" inputmode="decimal" placeholder="0"></span></div>
-  <div class="label">My pay for a month arrives</div>
-  <div class="segs" id="psWhen"></div>
+  <div class="label">My work period</div>
+  <div class="segs" id="psCycle"></div>
+  <div id="psWhenWrap"><div class="label">I get paid for a month's work</div>
+  <div class="segs" id="psWhen"></div></div>
   <div class="sheet-actions"><button class="primary" id="psSave">Save ✿</button></div>
 </div>
 
@@ -534,7 +539,7 @@ input{font:inherit;color:inherit}
 <div class="sheet" id="salSheet" role="dialog" aria-modal="true" aria-labelledby="salTitle">
   <div class="grab"></div>
   <h2 id="salTitle">My money this month</h2>
-  <p class="sal-sub">Your salary or everything you have to live on this month. Every item you add is taken from it.</p>
+  <p class="sal-sub" id="salSub"></p>
   <label class="amount-field" id="salWrap"><span>€</span><input id="salAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
   <div class="ideas" id="salIdeas" style="justify-content:center"></div>
   <div class="sheet-actions"><button class="primary" id="salSave">Save ✿</button></div>
@@ -603,8 +608,8 @@ const sleep = ms => new Promise(r=>setTimeout(r,ms));
 const keyOf = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const shiftKey = (k,n) => { const [y,m]=k.split('-').map(Number); return keyOf(new Date(y,m-1+n,1)); };
 const monthName = k => { const [y,m]=k.split('-').map(Number); return MONTHS[m-1]; };
-let PAYDAY = (()=>{ try{ const v=JSON.parse(localStorage.getItem('moneydiary-settings')||'{}'); return Math.min(31,Math.max(1,Number(v.payday)||1)); }catch(e){ return 1; } })();
-let PAYDAY_SET = (()=>{ try{ return !!JSON.parse(localStorage.getItem('moneydiary-settings')||'{}').payday; }catch(e){ return false; } })();
+let PAYDAY = (()=>{ try{ const v=JSON.parse(localStorage.getItem('moneydiary-settings')||'{}'); return Math.min(31,Math.max(1,Number(v.payday)||15)); }catch(e){ return 15; } })();
+let PAYDAY_SET = true;
 const DAY_MS = 864e5;
 const daysIn = (y,m) => new Date(y,m,0).getDate();           // m is 1-12
 const payDate = (y,m,pd=PAYDAY) => new Date(y,m-1,Math.min(pd,daysIn(y,m)));
@@ -769,9 +774,9 @@ function renderHero(){
   const t = totals();
   const hasSal = t.income>0;
   const salBtn = hasSal
-    ? `<button class="salary" data-act="salary"><span class="sl">${ic('wallet')}My money this month</span><b>${fmt(t.income)}</b><span class="pen">✎</span></button>`
-    : `<button class="salary empty" data-act="salary"><span class="sl">${ic('wallet','g')}Tap to add your salary</span><b>＋</b></button>`;
-  const reuse = (!hasSal && payHint>0 ? `<button class="reuse" data-act="usepay">${ic('coins')} Use my estimated pay: ${fmt(payHint)}</button>` : '') + ((!hasSal && prevIncome>0) ? `<button class="reuse" data-act="reuse">↺ Same as last month: ${fmt(prevIncome)}</button>` : '');
+    ? `<button class="salary" data-act="salary"><span class="sl">${ic('wallet')}My pay of ${dshort(periodOf(curKey)[0])}</span><b>${fmt(t.income)}</b><span class="pen">✎</span></button>`
+    : `<button class="salary empty" data-act="salary"><span class="sl">${ic('wallet','g')}Add my pay of ${dshort(periodOf(curKey)[0])}</span><b>＋</b></button>`;
+  const reuse = (payHint>0 && Math.abs(payHint-t.income)>=0.005 ? `<button class="reuse" data-act="usepay">${ic('coins')} ${hasSal?'Estimate':'Use estimate'} for ${monthName(workKeyFor(curKey))}'s work: ${fmt(payHint)}${hasSal?' · use it':''}</button>` : '') + ((!hasSal && prevIncome>0) ? `<button class="reuse" data-act="reuse">↺ Same as last month: ${fmt(prevIncome)}</button>` : '');
   const money = n => n<0 ? '−'+fmt(-n) : fmt(n);
   let badge;
   if(!hasSal) badge = ic('flower')+'new month';
@@ -962,7 +967,8 @@ function closeSheet(){ $('#scrim').classList.remove('on'); document.querySelecto
 
 function openSalary(){
   $('#salAmount').value = data.income ? String(data.income).replace('.',',') : '';
-  $('#salTitle').textContent = 'My money for '+monthName(curKey);
+  $('#salTitle').textContent = 'My pay of '+dshort(periodOf(curKey)[0]);
+  { const [s,e]=periodOf(curKey); $('#salSub').textContent = `What you receive on ${dshort(s)} (for ${monthName(workKeyFor(curKey))}'s work). It's your money from ${dshort(s)} to ${dshort(e)}: every item you add is taken from it.`; }
   $('#salIdeas').innerHTML = (prevIncome>0 && prevIncome!==data.income) ? `<button class="idea" data-v="${prevIncome}">↺ Same as last month · ${fmt(prevIncome)}</button>` : '';
   showSheet($('#salSheet'));
   setTimeout(()=>$('#salAmount').focus({preventScroll:true}), 280);
@@ -1031,6 +1037,7 @@ function openPay(){ payPick = PAYDAY; renderPay(); showSheet($('#paySheet')); }
 async function savePay(){
   PAYDAY = payPick; PAYDAY_SET = true; closeSheet();
   NOW_KEY = currentKey();
+  payKey = curWorkKey(); work = mergeWork(monthsIn(payKey).map(mk=>Store.lsGet('w:'+mk)));
   await Store.saveSettings(settingsObj());
   goMonth(NOW_KEY, 0);
   toast(`Payday set to the ${ordinal(PAYDAY)} ✿`);
@@ -1148,7 +1155,7 @@ const CONTRACTS = {
   appr:{label:'Apprenticeship', sub:'signed before 1 March 2025', thr:.79, csg:false},
   pro:{label:'Regular contract', sub:'contrat pro, CDD, CDI…', thr:0, csg:true},
 };
-const PAY_DEFAULT = {contract:'appr25', mode:'pct', pct:65, gross:1213.56, weekly:35, start:'09:00', end:'17:00', brk:60, mutuelle:0, other:0, paidWhen:'auto'};
+const PAY_DEFAULT = {cycle:'payday', contract:'appr25', mode:'pct', pct:65, gross:1213.56, weekly:35, start:'09:00', end:'17:00', brk:60, mutuelle:0, other:0, paidWhen:'auto'};
 let PAY = (()=>{ try{ return Object.assign({}, PAY_DEFAULT, JSON.parse(localStorage.getItem('moneydiary-settings')||'{}').pay||{}); }catch(e){ return Object.assign({}, PAY_DEFAULT); } })();
 const settingsObj = () => ({payday: PAYDAY_SET ? PAYDAY : null, pay: PAY});
 
@@ -1172,7 +1179,11 @@ const monthlyH = () => PAY.weekly*52/12;
 
 function smicFor(k){ const d=k+'-01'; let r=SMIC_TABLE[0]; for(const e of SMIC_TABLE) if(e[0]<=d) r=e; return {v:r[1], est:r[2]}; }
 function grossFor(k){ return PAY.mode==='pct' ? r2(smicFor(k).v*PAY.pct/100) : Number(PAY.gross)||0; }
-function paidSame(){ return PAY.paidWhen==='same' || (PAY.paidWhen==='auto' && PAYDAY_SET && PAYDAY>=20); }
+const cycPay = () => PAY.cycle!=='calendar' && PAYDAY!==1;          // work period follows the payday (15th → 14th)
+function workRange(k){ if(cycPay()) return periodOf(k); const [y,m]=k.split('-').map(Number); return [new Date(y,m-1,1), new Date(y,m,0)]; }
+function monthsIn(k){ const [s,e]=workRange(k); const a=keyOf(s), b=keyOf(e); return a===b?[a]:[a,b]; }
+const curWorkKey = () => cycPay() ? currentKey() : keyOf(new Date());
+function paidSame(){ if(cycPay()) return false; return PAY.paidWhen==='same' || (PAY.paidWhen==='auto' && PAYDAY_SET && PAYDAY>=20); }
 const budgetKeyFor = wk => paidSame() ? wk : shiftKey(wk,1);
 const workKeyFor = bk => paidSame() ? bk : shiftKey(bk,-1);
 
@@ -1196,13 +1207,12 @@ function sanitizeWork(d){
 }
 
 function computeMonth(k, work){
-  const [y,m]=k.split('-').map(Number);
-  const n=new Date(y,m,0).getDate(), hol=frHolidays(y), today=ymd(new Date()), DH=dailyH();
-  const gross=grossFor(k), sm=smicFor(k), hourly=gross/monthlyH();
+  const [rs,re]=workRange(k), today=ymd(new Date()), DH=dailyH();
+  const gk=keyOf(rs), gross=grossFor(gk), sm=smicFor(gk), hourly=gross/monthlyH();
   const days=[]; const weeks=[]; let wk=null;
   let worked=0, expected=0, unpaidH=0, notFilled=0, otHours=0, otPay=0;
-  for(let d=1; d<=n; d++){
-    const dt=new Date(y,m-1,d), key=ymd(dt), dow=dt.getDay(), weekend=dow===0||dow===6, isHol=hol.has(key);
+  for(let dt=new Date(rs.getFullYear(),rs.getMonth(),rs.getDate()); dt<=re; dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
+    const d=dt.getDate(), mo=dt.getMonth(), key=ymd(dt), dow=dt.getDay(), weekend=dow===0||dow===6, isHol=frHolidays(dt.getFullYear()).has(key);
     const rec=work.days[key];
     let status = rec ? rec.s : (weekend ? 'weekend' : isHol ? 'holiday' : 'auto');
     let h=0, counted=0, live=false;
@@ -1221,7 +1231,7 @@ function computeMonth(k, work){
     if(!weekend && status!=='sick' && status!=='absent') wk.limit+=DH;
     else if(!weekend) wk.limit+=0;
     wk.counted+=counted;
-    const day={key, d, dow, weekend, isHol, status, rec, h, live};
+    const day={key, d, mo, dow, weekend, isHol, status, rec, h, live};
     wk.days.push(day); days.push(day);
   }
   for(const w of weeks){
@@ -1236,24 +1246,32 @@ function computeMonth(k, work){
   const csg=C.csg ? CSG_RATE*CSG_BASE*Math.max(0,base+otPay-thr) : 0;
   const mut=Number(PAY.mutuelle)||0, other=Number(PAY.other)||0;
   const net=base+otPay-soc-csg-mut-other;
-  return {k, gross, smic:sm.v, smicEst:sm.est, hourly, days, weeks, worked, expected, unpaidH, absDeduct, otHours, otPay, soc, csg, mut, other, net:r2(net), notFilled, C};
+  return {k, rs, re, gross, smic:sm.v, smicEst:sm.est, hourly, days, weeks, worked, expected, unpaidH, absDeduct, otHours, otPay, soc, csg, mut, other, net:r2(net), notFilled, C};
 }
 
 /* ---------- state ---------- */
-let payKey = keyOf(new Date());
-let work = sanitizeWork(Store.lsGet('w:'+payKey));
+let payKey = curWorkKey();
+const mergeWork = docs => ({days: Object.assign({}, ...docs.map(d=>sanitizeWork(d).days))});
+let work = mergeWork(monthsIn(payKey).map(mk=>Store.lsGet('w:'+mk)));
 let payTok = 0;
 let payView = (()=>{ try{ return localStorage.getItem('moneydiary-payview')||'cal'; }catch(e){ return 'cal'; } })();
 async function goPay(k, dir){
   payKey=k; const tok=++payTok;
-  work=sanitizeWork(Store.lsGet('w:'+k)); renderPayTab(dir);
-  const d=await Store.load('w:'+k); if(tok!==payTok) return;
-  work=sanitizeWork(d); renderPayTab();
+  const ms=monthsIn(k);
+  work=mergeWork(ms.map(mk=>Store.lsGet('w:'+mk))); renderPayTab(dir);
+  const docs=await Promise.all(ms.map(mk=>Store.load('w:'+mk))); if(tok!==payTok) return;
+  work=mergeWork(docs); renderPayTab();
 }
-function commitWork(){ Store.save('w:'+payKey, work); renderPayTab(); }
+function commitWork(){
+  for(const mk of monthsIn(payKey)){
+    const days={}; for(const [k,v] of Object.entries(work.days)) if(k.startsWith(mk+'-')) days[k]=v;
+    Store.save('w:'+mk, {days});
+  }
+  renderPayTab();
+}
 async function estimateForBudget(bk){
   const wk=workKeyFor(bk);
-  const w = wk===payKey ? work : sanitizeWork(await Store.load('w:'+wk));
+  const w = wk===payKey ? work : mergeWork(await Promise.all(monthsIn(wk).map(mk=>Store.load('w:'+mk))));
   return computeMonth(wk, w).net;
 }
 
@@ -1261,16 +1279,16 @@ async function estimateForBudget(bk){
 function payRow(label, v, sign){ return `<div class="prow"><span>${label}</span><b>${sign}${fmt(Math.abs(v))}</b></div>`; }
 function renderPayTab(dir){
   if(tab!=='pay') return;
-  const R=computeMonth(payKey, work), [y,m]=payKey.split('-').map(Number);
+  const R=computeMonth(payKey, work), y=R.re.getFullYear(), m=R.rs.getMonth()+1;
   const bk=budgetKeyFor(payKey), today=ymd(new Date());
   const taken=R.soc+R.csg;
   const inBudget = (bk===curKey ? data.income : (sanitize(Store.lsGet(bk)).income));
   const sent = Math.abs((inBudget||0)-R.net)<0.005;
   let html = `
   <div class="month">
-    <button class="mbtn" data-pnav="-1" aria-label="Previous month">‹</button>
-    <div class="mlabel"><div class="mname">${MONTHS[m-1]}</div><div class="myear">${y}</div><div class="psub">${ic('briefcase','g')}work month</div></div>
-    <button class="mbtn" data-pnav="1" aria-label="Next month">›</button>
+    <button class="mbtn" data-pnav="-1" aria-label="Previous period">‹</button>
+    <div class="mlabel">${cycPay() ? `<div class="mname rng">${dshort(R.rs)} – ${dshort(R.re)}</div>` : `<div class="mname">${MONTHS[m-1]}</div>`}<div class="myear">${y}</div><div class="psub">${ic('briefcase','g')}work · paid ${dshort(periodOf(bk)[0])}</div></div>
+    <button class="mbtn" data-pnav="1" aria-label="Next period">›</button>
   </div>
   <section class="hero pay-hero">
     <div class="hero-top"><span class="hero-k">estimated net pay</span><button class="badge gear" data-pact="settings">${ic('file')}${R.C.label} ✎</button></div>
@@ -1286,7 +1304,7 @@ function renderPayTab(dir){
       ${R.other? payRow('Other', R.other, '−') : ''}
     </div>
     <div class="endbox">
-      <div><span class="ek">${ic('wallet')}Goes into ${monthName(bk)}</span><small>${sent?'already set as your money for '+monthName(bk):'as your money for that month'}</small></div>
+      <div><span class="ek">${ic('wallet')}Paid on ${dshort(periodOf(bk)[0])}</span><small>${sent?'added to your budget ✓':'your money from '+dshort(periodOf(bk)[0])+' to '+dshort(periodOf(bk)[1])}</small></div>
       <button class="usebtn" data-pact="send" ${sent?'disabled':''}>${sent?ic('check')+'Done':'Use it'}</button>
     </div>
   </section>`;
@@ -1309,7 +1327,7 @@ function renderPayTab(dir){
 
   html += `<div class="segs viewsw"><button class="seg ${payView==='cal'?'on':''}" data-pview="cal">${ic('calendar')}Calendar</button><button class="seg ${payView==='list'?'on':''}" data-pview="list">${ic('book')}List</button></div>`;
   if(payView==='cal'){
-    const lead = (new Date(y,m-1,1).getDay()+6)%7;
+    const lead = (R.rs.getDay()+6)%7;
     let cells = '';
     for(let i=0;i<lead;i++) cells += '<span class="cc blank"></span>';
     for(const d of R.days){
@@ -1322,7 +1340,8 @@ function renderPayTab(dir){
       else if(st==='sick') sub='sick';
       else if(st==='absent') sub='absent';
       const S = STATUSES[st];
-      cells += `<button class="cc s-${st} ${past?'past':''} ${d.key===today?'today':''} ${d.live?'live':''}" data-day="${d.key}" ${S?`style="--c:${S.color}"`:''}><b>${d.d}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+      const firstOfMo = d.d===1 || d.key===R.days[0].key;
+      cells += `<button class="cc s-${st} ${past?'past':''} ${d.key===today?'today':''} ${d.live?'live':''}" data-day="${d.key}" ${S?`style="--c:${S.color}"`:''}>${firstOfMo?`<i class="mlab">${SHORT[d.mo]}</i>`:''}<b>${d.d}</b>${sub?`<small>${sub}</small>`:''}</button>`;
     }
     const used = new Set(R.days.map(d=>d.status));
     const legend = Object.entries(STATUSES).filter(([k])=>used.has(k)||k==='work').map(([k,S])=>`<span class="lgc" style="--c:${S.color}"><i></i>${S.label}</span>`).join('')
@@ -1331,7 +1350,7 @@ function renderPayTab(dir){
   }
   if(payView==='list') for(const w of R.weeks){
     const first=w.days[0];
-    html += `<div class="weekhead"><span>Week of ${first.d} ${SHORT[m-1]}</span><span>${hm(w.counted)} / ${hm(w.limit)}${w.over>0.01?` <em>+${hm(w.over)}</em>`:''}</span></div><div class="card days-card">`;
+    html += `<div class="weekhead"><span>Week of ${first.d} ${SHORT[first.mo]}</span><span>${hm(w.counted)} / ${hm(w.limit)}${w.over>0.01?` <em>+${hm(w.over)}</em>`:''}</span></div><div class="card days-card">`;
     for(const d of w.days){
       const S = STATUSES[d.status];
       let right, sub;
@@ -1394,7 +1413,10 @@ function renderPaySet(){
   $('#psWeekly').value=e.weekly; $('#psStart').value=e.start; $('#psEnd').value=e.end; $('#psBrk').value=e.brk;
   $('#psMut').value = e.mutuelle ? String(e.mutuelle).replace('.',',') : ''; $('#psOther').value = e.other ? String(e.other).replace('.',',') : '';
   const same = e.paidWhen==='same' || (e.paidWhen==='auto' && PAYDAY_SET && PAYDAY>=20);
-  $('#psWhen').innerHTML = `<button class="seg ${same?'on':''}" data-w="same">End of that month</button><button class="seg ${!same?'on':''}" data-w="next">The next month</button>`;
+  const cyc = e.cycle!=='calendar';
+  $('#psCycle').innerHTML = `<button class="seg ${cyc?'on':''}" data-cy="payday">${ordinal(PAYDAY)} → ${PAYDAY>1?ordinal(PAYDAY-1):'end'}</button><button class="seg ${!cyc?'on':''}" data-cy="calendar">1st → end of month</button>`;
+  $('#psWhenWrap').hidden = cyc && PAYDAY!==1;
+  $('#psWhen').innerHTML = `<button class="seg ${same?'on':''}" data-w="same">Same month · ${ordinal(PAYDAY)}</button><button class="seg ${!same?'on':''}" data-w="next">Next month · ${ordinal(PAYDAY)}</button>`;
 }
 function readPaySet(){
   const e=pEdit;
@@ -1405,7 +1427,8 @@ function readPaySet(){
   e.mutuelle = Math.max(0, parseAmt($('#psMut').value)||0); e.other = Math.max(0, parseAmt($('#psOther').value)||0);
 }
 async function savePaySet(){
-  readPaySet(); PAY = Object.assign({}, pEdit); closeSheet();
+  readPaySet(); const cycChanged = (PAY.cycle||'payday')!==(pEdit.cycle||'payday'); PAY = Object.assign({}, pEdit); closeSheet();
+  if(cycChanged){ payKey = curWorkKey(); goPay(payKey); }
   await Store.saveSettings(settingsObj());
   renderPayTab(); renderHero(); refreshPayHint();
   toast('Pay settings saved ✿');
@@ -1418,7 +1441,7 @@ async function sendPay(){
   const R=computeMonth(payKey, work), bk=budgetKeyFor(payKey);
   if(bk===curKey){ setIncome(R.net); }
   else { const d=sanitize(await Store.load(bk)); d.income=R.net; d.incomeSet=true; Store.save(bk,d); }
-  renderPayTab(); toast(`${fmt(R.net)} set as your money for ${monthName(bk)}`);
+  renderPayTab(); toast(`${fmt(R.net)} added as your pay of ${dshort(periodOf(bk)[0])}`);
 }
 
 let payHint = 0;
@@ -1443,6 +1466,7 @@ $('#paySetSheet').addEventListener('click', e=>{
   const c=e.target.closest('[data-c]'); if(c){ readPaySet(); pEdit.contract=c.dataset.c; renderPaySet(); return; }
   const m=e.target.closest('[data-m]'); if(m){ readPaySet(); pEdit.mode=m.dataset.m; renderPaySet(); return; }
   const w=e.target.closest('[data-w]'); if(w){ readPaySet(); pEdit.paidWhen=w.dataset.w; renderPaySet(); return; }
+  const cy=e.target.closest('[data-cy]'); if(cy){ readPaySet(); pEdit.cycle=cy.dataset.cy; renderPaySet(); return; }
 });
 $('#psPct').addEventListener('input', ()=>{ $('#psPctHint').textContent = `= ${fmt(r2(smicFor(payKey).v*(parseAmt($('#psPct').value)||0)/100))} gross in ${monthName(payKey)}`; });
 $('#psSave').onclick = savePaySet;
