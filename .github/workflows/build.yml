@@ -20,6 +20,7 @@ jobs:
           packages: 'platform-tools'
       - run: npm install
       - run: npx cap add android
+      - run: npx capacitor-assets generate --android --iconBackgroundColor '#e9b8f0' --iconBackgroundColorDark '#2b1d44' --splashBackgroundColor '#ffe2f1' --splashBackgroundColorDark '#21142f'
       - run: npx cap sync android
       - run: chmod +x android/gradlew
       - run: cd android && ./gradlew assembleDebug
