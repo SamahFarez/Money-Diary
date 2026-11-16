@@ -361,6 +361,7 @@ input{font:inherit;color:inherit}
 .fin input[type=time]{width:122px;font-size:16px}
 .fhint{text-align:right;font-size:12px;font-weight:700;color:var(--ink3);margin:4px 6px 0}
 
+.ver{font-family:Nunito;font-size:10.5px;font-weight:800;color:var(--ink3);margin-left:2px;padding:2px 7px;border-radius:99px;background:var(--glass2);border:1px solid var(--stroke);vertical-align:2px}
 /* ---------- dark mode ---------- */
 :root[data-theme="dark"]{--ink:#f4ecff;--ink2:#c6b6e0;--ink3:#8e7fac;--glass:rgba(48,36,74,.55);--glass2:rgba(48,36,74,.4);--stroke:rgba(255,255,255,.09);--shadow:0 12px 30px -14px rgba(0,0,0,.6);--surf:#2b2244;--surf2:#33284f;--line:#43365f;color-scheme:dark}
 :root[data-theme="dark"] body{background:linear-gradient(160deg,#21142f 0%,#1b1736 48%,#0f1d33 100%);background-attachment:fixed}
@@ -400,6 +401,39 @@ input{font:inherit;color:inherit}
 .themebtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:var(--glass2);border:1px solid var(--stroke);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s}
 .themebtn:active{transform:rotate(-30deg) scale(.9)}
 .top-r{display:flex;align-items:center;gap:8px}
+/* calendar */
+.viewsw{margin-top:16px}
+.viewsw .seg{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.viewsw .seg .ic{font-size:15px}
+.calcard{margin-top:12px;padding:12px 10px 12px}
+.calhead{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:6px}
+.calhead span{text-align:center;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--ink3)}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cc{min-width:0;padding:0;aspect-ratio:1/1.08;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;position:relative;
+  background:rgba(255,255,255,.75);border:1.5px solid transparent;color:var(--ink);transition:transform .12s}
+.cc:active{transform:scale(.92)}
+.cc.blank{background:none}
+.cc b{font-family:Fredoka;font-weight:600;font-size:16px;line-height:1}
+.cc small{font-size:9.5px;font-weight:800;line-height:1.1;opacity:.95;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.cc.s-work,.cc.s-school,.cc.s-leave,.cc.s-holiday,.cc.s-sick,.cc.s-absent{color:#fff;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 55%,#ffc6e4),var(--c) 60%,color-mix(in srgb,var(--c) 70%,#7fc3ff));
+  box-shadow:0 5px 12px -7px color-mix(in srgb,var(--c) 80%,transparent)}
+.cc.s-auto{background:rgba(255,255,255,.75);color:var(--ink2)}
+.cc.s-auto.past{background:transparent;border:1.5px dashed #c9b6e6;color:var(--ink3)}
+.cc.s-auto small{display:none}
+.cc.s-weekend{background:rgba(201,182,230,.18);color:var(--ink3)}
+.cc.today{outline:2.5px solid #ff7eb9;outline-offset:2px}
+.cc.live::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #7fe3bd}
+.calleg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding:0 4px}
+.lgc{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--ink2)}
+.lgc i{width:12px;height:12px;border-radius:4px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 55%,#ffc6e4),var(--c) 60%,color-mix(in srgb,var(--c) 70%,#7fc3ff))}
+.lgc.usual i{background:#fff;border:1.5px solid #e2d6ee}
+.lgc.wkd i{background:rgba(201,182,230,.35)}
+:root[data-theme="dark"] .cc.s-auto{background:var(--surf)}
+:root[data-theme="dark"] .cc.s-auto.past{background:transparent;border-color:#5b4a80}
+:root[data-theme="dark"] .cc.s-weekend{background:rgba(255,255,255,.04)}
+:root[data-theme="dark"] .lgc.usual i{background:var(--surf);border-color:var(--line)}
+:root[data-theme="dark"] .lgc.wkd i{background:rgba(255,255,255,.08)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.hero-big{font-size:42px}.mname{font-size:30px}.legend .t{font-size:9.5px}}
 </style>
@@ -410,7 +444,7 @@ input{font:inherit;color:inherit}
 
 <main class="app">
   <header class="top">
-    <div class="brand">money diary <span>✿</span></div>
+    <div class="brand">money diary <span>✿</span> <small class="ver">v1.3</small></div>
     <div class="top-r"><div class="sync" id="sync">on this device</div><button class="themebtn" id="themeBtn" aria-label="Switch light or dark mode"></button></div>
   </header>
 
@@ -1209,6 +1243,7 @@ function computeMonth(k, work){
 let payKey = keyOf(new Date());
 let work = sanitizeWork(Store.lsGet('w:'+payKey));
 let payTok = 0;
+let payView = (()=>{ try{ return localStorage.getItem('moneydiary-payview')||'cal'; }catch(e){ return 'cal'; } })();
 async function goPay(k, dir){
   payKey=k; const tok=++payTok;
   work=sanitizeWork(Store.lsGet('w:'+k)); renderPayTab(dir);
@@ -1272,7 +1307,29 @@ function renderPayTab(dir){
     <div><small>Not filled</small><b>${R.notFilled}</b><i>${R.notFilled?'counted as usual':'all good'}</i></div>
   </div>`;
 
-  for(const w of R.weeks){
+  html += `<div class="segs viewsw"><button class="seg ${payView==='cal'?'on':''}" data-pview="cal">${ic('calendar')}Calendar</button><button class="seg ${payView==='list'?'on':''}" data-pview="list">${ic('book')}List</button></div>`;
+  if(payView==='cal'){
+    const lead = (new Date(y,m-1,1).getDay()+6)%7;
+    let cells = '';
+    for(let i=0;i<lead;i++) cells += '<span class="cc blank"></span>';
+    for(const d of R.days){
+      const st = d.status, past = d.key<today;
+      let sub = '';
+      if(st==='work'){ const r=d.rec; sub = r.in&&r.out ? hm(d.h) : d.live ? 'in' : '7h'; if(r.in&&r.out) sub=hm(d.h); }
+      else if(st==='school') sub='school';
+      else if(st==='leave') sub='leave';
+      else if(st==='holiday') sub='holiday';
+      else if(st==='sick') sub='sick';
+      else if(st==='absent') sub='absent';
+      const S = STATUSES[st];
+      cells += `<button class="cc s-${st} ${past?'past':''} ${d.key===today?'today':''} ${d.live?'live':''}" data-day="${d.key}" ${S?`style="--c:${S.color}"`:''}><b>${d.d}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+    }
+    const used = new Set(R.days.map(d=>d.status));
+    const legend = Object.entries(STATUSES).filter(([k])=>used.has(k)||k==='work').map(([k,S])=>`<span class="lgc" style="--c:${S.color}"><i></i>${S.label}</span>`).join('')
+      + `<span class="lgc usual"><i></i>Usual day</span><span class="lgc wkd"><i></i>Weekend</span>`;
+    html += `<div class="card calcard"><div class="calhead">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span>${x}</span>`).join('')}</div><div class="calgrid">${cells}</div><div class="calleg">${legend}</div></div>`;
+  }
+  if(payView==='list') for(const w of R.weeks){
     const first=w.days[0];
     html += `<div class="weekhead"><span>Week of ${first.d} ${SHORT[m-1]}</span><span>${hm(w.counted)} / ${hm(w.limit)}${w.over>0.01?` <em>+${hm(w.over)}</em>`:''}</span></div><div class="card days-card">`;
     for(const d of w.days){
@@ -1368,6 +1425,7 @@ let payHint = 0;
 async function refreshPayHint(){ const k=curKey; const v=await estimateForBudget(k); if(k===curKey){ payHint=v; renderHero(); } }
 
 $('#payView').addEventListener('click', e=>{
+  const pv=e.target.closest('[data-pview]'); if(pv){ payView=pv.dataset.pview; try{ localStorage.setItem('moneydiary-payview', payView); }catch(_){} renderPayTab(); return; }
   const nav=e.target.closest('[data-pnav]'); if(nav){ const dir=Number(nav.dataset.pnav); goPay(shiftKey(payKey,dir),dir); return; }
   const a=e.target.closest('[data-pact]');
   if(a){ const t=a.dataset.pact; if(t==='settings') openPaySet(); else if(t==='in') clockIn(); else if(t==='out') clockOut(); else if(t==='send') sendPay(); return; }
