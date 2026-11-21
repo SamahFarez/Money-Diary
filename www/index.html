@@ -84,7 +84,7 @@ input{font:inherit;color:inherit}
 .hero-sub{font-size:14px;font-weight:700;opacity:.95;margin-top:2px}
 .bar{display:flex;height:12px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;margin:16px 0 12px;gap:2px}
 .bar i{display:block;height:100%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .lg{background:rgba(255,255,255,.2);border-radius:14px;padding:7px 6px;text-align:center;cursor:pointer;transition:background .2s}
 .lg:hover{background:rgba(255,255,255,.3)}
 .lg .d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;border:1.5px solid #fff}
@@ -195,7 +195,7 @@ input{font:inherit;color:inherit}
 .sheet.on{transform:translate(-50%,0)}
 .grab{width:44px;height:5px;border-radius:99px;background:#e2d6ee;margin:2px auto 12px}
 .sheet h2{font-family:Fredoka;font-weight:600;font-size:21px;margin:0 0 14px;text-align:center}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .cat{padding:9px 2px 7px;border-radius:16px;background:#fff;border:2px solid transparent;text-align:center;transition:all .18s;box-shadow:0 4px 12px -8px rgba(120,80,170,.4)}
 
 .cat .cl{font-size:11px;font-weight:800;color:var(--ink2);margin-top:3px;display:block}
@@ -235,7 +235,7 @@ input{font:inherit;color:inherit}
 @keyframes inR{from{opacity:0;transform:translateX(-30px)}}
 
 /* tabs */
-.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;padding:5px;margin:10px 0 6px;border-radius:20px;background:var(--glass2);border:1px solid var(--stroke);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr 1.25fr 1.1fr;padding:5px;margin:10px 0 6px;border-radius:20px;background:var(--glass2);border:1px solid var(--stroke);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .tab{position:relative;z-index:1;padding:10px 6px;font-weight:800;font-size:14.5px;color:var(--ink2);border-radius:15px;transition:color .25s}
 .tab.on{color:#fff}
 .tab-pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 3);border-radius:15px;background:var(--grad);box-shadow:0 8px 18px -8px rgba(170,100,210,.7);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -319,6 +319,7 @@ input{font:inherit;color:inherit}
 .weekhead{display:flex;justify-content:space-between;align-items:baseline;padding:18px 4px 8px;font-weight:800;font-size:13px;color:var(--ink2)}
 .weekhead span:first-child{font-family:Fredoka;font-weight:600;font-size:16px;color:var(--ink)}
 .weekhead em{font-style:normal;color:#1f9e70}
+.weekhead em.neg{color:#e0436f}
 .days-card{padding:4px 8px}
 .dayrow{display:flex;align-items:center;gap:12px;width:100%;padding:9px 4px;text-align:left;border-bottom:1px solid rgba(160,130,200,.14)}
 .dayrow:last-child{border-bottom:0}
@@ -365,6 +366,113 @@ input{font:inherit;color:inherit}
 .mname.rng{font-size:28px;white-space:nowrap}
 .cc .mlab{position:absolute;top:3px;left:0;right:0;text-align:center;font-style:normal;font-size:8.5px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;opacity:.75}
 .cc:has(.mlab) b{margin-top:6px}
+.cc.s-before{background:transparent!important;color:var(--ink3);opacity:.4;border:0}
+.fin input[type=date]{width:150px;font-size:16px}
+#psPayday{width:40px}
+.tab{font-size:13px!important;gap:5px!important;padding:10px 3px!important;white-space:nowrap}
+.tab .ic{font-size:15px!important}
+.tab-pill{transform:none!important;transition:left .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1)!important}
+.biz-hero{margin-top:14px;padding:22px 20px;border-radius:28px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#ff8a7a 0%,#ff7eb9 50%,#c9a8ff 100%);box-shadow:0 18px 40px -16px rgba(230,90,130,.5)}
+.biz-hero .sv-deco{stroke:#fff}
+.bizrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.bizrow div{background:rgba(255,255,255,.22);border-radius:14px;padding:9px 10px}
+.bizrow small{display:block;font-size:10.5px;font-weight:800;opacity:.92;text-transform:uppercase;letter-spacing:.6px}
+.bizrow b{font-family:Fredoka;font-weight:600;font-size:17px}
+.bal{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:14px 16px;border-radius:var(--r);background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bal .bk{font-weight:800;font-size:14px;display:flex;flex-direction:column;gap:1px}
+.bal .bk .ic{display:none}
+.bal .bk small{display:block;font-size:12px;font-weight:700;color:var(--ink3)}
+.bal b{font-family:Fredoka;font-weight:600;font-size:24px}
+.bal.up b{color:#1f9e70} .bal.down b{color:#e0436f}
+.bizbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.bizbtns button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;padding:12px 10px}
+.bmrow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;border-bottom:1px solid rgba(160,130,200,.15);text-align:left}
+.bmrow:last-child{border-bottom:0}
+.bmrow .mn{flex:1;font-weight:800;font-size:14px}
+.bmrow .mn small{display:block;font-size:11.5px;color:var(--ink3);font-weight:700}
+.bmrow .v{text-align:right;font-family:Fredoka;font-weight:600;font-size:14.5px;line-height:1.3}
+.bmrow .v .in{color:#e0436f} .bmrow .v .out{color:#1f9e70}
+.bmrow .ed{font-size:15px;color:var(--ink3)}
+:root[data-theme="dark"] .biz-hero{background:linear-gradient(135deg,#c95a6a 0%,#c95a9c 50%,#8a63d2 100%)}
+:root[data-theme="dark"] .bal.up b{color:#7fe3bd} :root[data-theme="dark"] .bal.down b{color:#ff9dbb}
+:root[data-theme="dark"] .bmrow .v .in{color:#ff9dbb} :root[data-theme="dark"] .bmrow .v .out{color:#7fe3bd}
+:root[data-theme="dark"] .bmrow{border-bottom-color:rgba(255,255,255,.06)}
+.segs3{grid-template-columns:1fr 1fr 1fr}
+.scard{padding:4px 12px}
+.sitem{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(160,130,200,.15)}
+.sitem:last-child{border-bottom:0}
+.sbody{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0;text-align:left}
+.sitem.sold .nm{color:var(--ink2)}
+.ptag{display:block;font-family:Nunito;font-size:11.5px;font-weight:900;text-align:right;text-decoration:none!important}
+.ptag.up{color:#1f9e70} .ptag.down{color:#e0436f}
+.sellbtn{flex:none;display:inline-flex;align-items:center;gap:5px;padding:9px 12px;border-radius:13px;font-weight:800;font-size:13.5px;color:#fff;background:linear-gradient(135deg,#ff8a7a,#ff7eb9)}
+.sellbtn .ic{font-size:14px}
+:root[data-theme="dark"] .ptag.up{color:#7fe3bd} :root[data-theme="dark"] .ptag.down{color:#ff9dbb}
+:root[data-theme="dark"] .sitem{border-bottom-color:rgba(255,255,255,.06)}
+.cc.s-sold,.cc.s-bought{color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 55%,#ffc6e4),var(--c) 60%,color-mix(in srgb,var(--c) 70%,#7fc3ff));box-shadow:0 5px 12px -7px color-mix(in srgb,var(--c) 80%,transparent)}
+.cc.both::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#ef5f67;box-shadow:0 0 0 2px #fff}
+.cc.s-sold small,.cc.s-bought small{font-size:9px}
+.cc.sun.s-auto{background:color-mix(in srgb,var(--c) 12%,white);border:1.5px dashed color-mix(in srgb,var(--c) 55%,white);color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.cc.sun.s-auto.past{background:color-mix(in srgb,var(--c) 8%,transparent);border:1.5px dashed color-mix(in srgb,var(--c) 45%,white);color:color-mix(in srgb,var(--c) 60%,var(--ink3));opacity:.85}
+:root[data-theme="dark"] .cc.sun.s-auto.past{border-color:color-mix(in srgb,var(--c) 45%,var(--surf))}
+.cc.sun.s-auto small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.5px}
+.lgc.sunlg i{background:color-mix(in srgb,var(--c) 15%,white);border:1.5px dashed color-mix(in srgb,var(--c) 60%,white)}
+:root[data-theme="dark"] .cc.sun.s-auto{background:color-mix(in srgb,var(--c) 16%,var(--surf));border-color:color-mix(in srgb,var(--c) 55%,var(--surf));color:color-mix(in srgb,var(--c) 60%,white)}
+:root[data-theme="dark"] .lgc.sunlg i{background:color-mix(in srgb,var(--c) 18%,var(--surf))}
+.bdlist{border-radius:18px;background:#fff;padding:2px 12px}
+.bdrow{display:flex;align-items:center;gap:8px;width:100%;border-bottom:1px solid rgba(160,130,200,.15)}
+.bdmain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0;text-align:left}
+.bdrow:last-child{border-bottom:0}
+.bdrow .em{width:38px;height:38px;border-radius:13px;font-size:18px}
+.bdrow .txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.bdrow .amt{font-family:Fredoka;font-weight:600;font-size:16px;text-align:right}
+:root[data-theme="dark"] .bdlist{background:var(--surf)}
+:root[data-theme="dark"] .bdrow{border-bottom-color:rgba(255,255,255,.06)}
+.revtile{background:rgba(255,255,255,.22);border-radius:14px;padding:9px 10px;text-align:left;color:#fff;font:inherit;border:1px dashed rgba(255,255,255,.55)}
+.revtile small{display:block;font-size:10.5px;font-weight:800;opacity:.92;text-transform:uppercase;letter-spacing:.6px}
+.revtile b{font-family:Fredoka;font-weight:600;font-size:17px}
+.revtile:active{transform:scale(.97)}
+.wkadd{margin-left:6px;font-family:Nunito;font-size:11.5px;font-weight:800;color:#fff;padding:3px 9px;border-radius:99px;background:linear-gradient(135deg,#ff8a7a,#ff7eb9);vertical-align:2px}
+.wchart{margin-top:12px;padding:12px 12px 8px}
+.wch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 4px 4px;font-weight:800;font-size:14px}
+.wch span:first-child{display:inline-flex;align-items:center;gap:6px;font-family:Fredoka;font-weight:600;font-size:16px}
+.wch .up{color:#1f9e70;font-family:Fredoka;font-weight:600} .wch .dn{color:#e0436f;font-family:Fredoka;font-weight:600}
+.wch small{font-family:Nunito;font-size:11px;color:var(--ink3);font-weight:700}
+.wsvg{width:100%;height:auto;display:block;overflow:visible}
+.wbar{cursor:pointer}
+.waxis{stroke:rgba(160,130,200,.35);stroke-width:1.5;stroke-dasharray:3 4}
+.wzero{fill:rgba(160,130,200,.3)}
+.wval{font-family:Fredoka;font-weight:600;font-size:11.5px}
+.wval.up{fill:#1f9e70} .wval.dn{fill:#e0436f}
+.wlab{font-family:Fredoka;font-weight:600;font-size:12px;fill:var(--ink2)}
+.wlab2{font-family:Nunito;font-weight:800;font-size:8.5px;fill:var(--ink3);text-transform:uppercase;letter-spacing:.5px}
+.wbar.cur .wlab{fill:#ff6fae}
+.wnote{text-align:center;font-size:11px;font-weight:700;color:var(--ink3);margin-top:2px}
+:root[data-theme="dark"] .wch .up,:root[data-theme="dark"] .wval.up{color:#7fe3bd;fill:#7fe3bd}
+:root[data-theme="dark"] .wch .dn,:root[data-theme="dark"] .wval.dn{color:#ff9dbb;fill:#ff9dbb}
+:root[data-theme="dark"] .waxis{stroke:rgba(255,255,255,.15)}
+:root[data-theme="dark"] .wzero{fill:rgba(255,255,255,.12)}
+.donut{margin-top:16px;padding:12px 12px 10px}
+.dwrap{display:flex;align-items:center;gap:12px}
+.dsvg{width:132px;height:132px;flex:none}
+.darc{cursor:pointer;transition:stroke-width .2s,opacity .2s}
+.darc.dim{opacity:.3}
+.dc1{font-family:Fredoka;font-weight:600;font-size:17px;fill:var(--ink)}
+.dc2{font-family:Nunito;font-weight:800;font-size:9.5px;fill:var(--ink3)}
+.dlegs{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dleg{display:grid;grid-template-columns:12px 1fr auto 34px;align-items:center;gap:7px;padding:5px 6px;border-radius:10px;text-align:left;font-size:13px;font-weight:800;color:var(--ink)}
+.dleg i{width:10px;height:10px;border-radius:4px;background:var(--c)}
+.dleg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dleg b{font-family:Fredoka;font-weight:600;font-size:14px}
+.dleg small{text-align:right;font-size:11px;color:var(--ink3);font-weight:800}
+.dleg.on{background:color-mix(in srgb,var(--c) 15%,transparent)}
+.dleg.dim{opacity:.45}
+.dall{font-size:12px;font-weight:800;color:#b08cff}
+.hgoal{fill:rgba(160,130,200,.14);stroke:rgba(160,130,200,.45);stroke-width:1.2;stroke-dasharray:3 3}
+.lgc.goal i{background:rgba(160,130,200,.14);border:1.2px dashed rgba(160,130,200,.6)}
+.sdot{fill:#fff;stroke:#a68bff;stroke-width:2.5}
+:root[data-theme="dark"] .hgoal{fill:rgba(255,255,255,.04);stroke:rgba(255,255,255,.2)}
+:root[data-theme="dark"] .sdot{fill:#261a3d}
 /* ---------- dark mode ---------- */
 :root[data-theme="dark"]{--ink:#f4ecff;--ink2:#c6b6e0;--ink3:#8e7fac;--glass:rgba(48,36,74,.55);--glass2:rgba(48,36,74,.4);--stroke:rgba(255,255,255,.09);--shadow:0 12px 30px -14px rgba(0,0,0,.6);--surf:#2b2244;--surf2:#33284f;--line:#43365f;color-scheme:dark}
 :root[data-theme="dark"] body{background:linear-gradient(160deg,#21142f 0%,#1b1736 48%,#0f1d33 100%);background-attachment:fixed}
@@ -447,13 +555,14 @@ input{font:inherit;color:inherit}
 
 <main class="app">
   <header class="top">
-    <div class="brand">money diary <span>✿</span> <small class="ver">v1.7</small></div>
+    <div class="brand">Money Diary <span>✿</span> <small class="ver">v1.20</small></div>
     <div class="top-r"><div class="sync" id="sync">on this device</div><button class="themebtn" id="themeBtn" aria-label="Switch light or dark mode"></button></div>
   </header>
 
   <nav class="tabs" id="tabs">
     <button class="tab on" data-tab="budget"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2v4M16 2v4"/></svg>Month</button>
     <button class="tab" data-tab="pay"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><path d="M15.4 9.6a6 6 0 1 1-5.8 5.8M9 6.5v5M7 8h3"/></svg>Pay</button>
+    <button class="tab" data-tab="biz"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 11.5V21h14v-9.5M10 21v-5h4v5"/></svg>Business</button>
     <button class="tab" data-tab="savings"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3 8 9l4 12 4-12-2-6"/></svg>Savings</button>
     <i class="tab-pill" id="tabPill"></i>
   </nav>
@@ -474,8 +583,44 @@ input{font:inherit;color:inherit}
   </div>
 
   <div id="payView" hidden></div>
+  <div id="bizView" hidden></div>
   <div id="savingsView" hidden></div>
 </main>
+
+<div class="sheet" id="bdaySheet" role="dialog" aria-modal="true" aria-labelledby="bdTitle">
+  <div class="grab"></div>
+  <h2 id="bdTitle" style="display:flex;align-items:center;justify-content:center"></h2>
+  <p class="sal-sub" id="bdSub"></p>
+  <div id="bdList"></div>
+  <div class="sheet-actions"><button class="primary" id="bdAdd" style="display:inline-flex;align-items:center;justify-content:center;gap:7px"></button></div>
+</div>
+
+<div class="sheet" id="stockSheet" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="grab"></div>
+  <h2 id="stTitle">I bought an item</h2>
+  <input id="stName" class="name" placeholder="What is it? e.g. Nike hoodie" autocomplete="off" maxlength="60">
+  <div class="frow" id="stCostRow"><span>Bought for</span><span class="fin">€ <input id="stCost" inputmode="decimal" placeholder="0"></span></div>
+  <div class="frow"><span>Bought on</span><span class="fin"><input type="date" id="stBuy"></span></div>
+  <div class="label">Paid with</div>
+  <div class="segs segs3" id="stSrc"></div>
+  <div class="frow" id="stBothRow"><span>From my pay</span><span class="fin">€ <input id="stFromPay" inputmode="decimal" placeholder="0"></span></div>
+  <div class="label">Pick an icon</div>
+  <div class="emojis" id="stIcons"></div>
+  <div class="donetoggle"><span>Sold</span><button class="sw" id="stSoldSw" aria-label="Sold"></button></div>
+  <div id="stSoldBox">
+    <div class="frow"><span>Sold for</span><span class="fin">€ <input id="stPrice" inputmode="decimal" placeholder="0"></span></div>
+    <div class="frow"><span>Sold on</span><span class="fin"><input type="date" id="stSoldOn"></span></div>
+  </div>
+  <div class="sheet-actions"><button class="ghost danger" id="stDelete">Delete</button><button class="primary" id="stSave">Save ✿</button></div>
+</div>
+
+<div class="sheet" id="bizSheet" role="dialog" aria-modal="true" aria-labelledby="bizTitle">
+  <div class="grab"></div>
+  <h2 id="bizTitle">My Revolut balance</h2>
+  <p class="sal-sub" id="bizSub"></p>
+  <label class="amount-field" id="bizWrap"><span>€</span><input id="bizAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <div class="sheet-actions"><button class="primary" id="bizSave">Save ✿</button></div>
+</div>
 
 <div class="sheet" id="daySheet" role="dialog" aria-modal="true" aria-labelledby="dayTitle">
   <div class="grab"></div>
@@ -497,6 +642,8 @@ input{font:inherit;color:inherit}
   <h2 id="psTitle">My contract</h2>
   <div class="label">Contract</div>
   <div class="opts" id="psContract"></div>
+  <div class="frow"><span>I'm paid on the</span><span class="fin"><input id="psPayday" inputmode="numeric"> of the month</span></div>
+  <div class="frow"><span>Started on</span><span class="fin"><input type="date" id="psSince"></span></div>
   <div class="label">Gross pay</div>
   <div class="segs" id="psMode"></div>
   <div class="frow" id="psPctRow"><span>Percent of the SMIC</span><span class="fin"><input id="psPct" inputmode="decimal"> %</span></div>
@@ -588,12 +735,20 @@ const CATS = {
     emojis:['receipt','home','wifi','bulb','train','pulse','tv'], ideas:[['Rent','home'],['Phone','wifi'],['Electricity','bulb'],['Transport','train'],['Subscriptions','tv']]},
   debts:{label:'Debts', emoji:'card', color:'#c46bff', doneWord:'paid back', todo:'to pay back',
     emojis:['card','coins','bank','file','car','cap'], ideas:[['Credit card','card'],['Loan','bank'],['Pay back a friend','coins'],['Car loan','car'],['Student loan','cap']]},
+  business:{label:'Business', emoji:'store', color:'#ef5f67', doneWord:'invested', todo:'to invest',
+    emojis:['store','box','megaphone','laptop','camera','car','briefcase','trend'], ideas:[['Stock','box'],['Ads','megaphone'],['Website','laptop'],['Photos','camera'],['Shipping','car'],['Tools','briefcase']]},
 };
 const ICONS = {"card": "<rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"3\"/><path d=\"M2 10h20M6 15h4\"/>", "give": "<path d=\"M12 13.2 8.7 10a2.2 2.2 0 0 1 3.3-2.9A2.2 2.2 0 0 1 15.3 10z\"/><path d=\"M3 12.5c1.2 0 2 .6 2.6 1.4L8 17h8l2.4-3.1c.6-.8 1.4-1.4 2.6-1.4M5 20.5h14\"/>", "receipt": "<path d=\"M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z\"/><path d=\"M9 8h6M9 12h6M9 16h3\"/>", "utensils": "<path d=\"M5 3v5a2 2 0 0 0 4 0V3M7 3v18\"/><path d=\"M18 21V3c-2.2 1.4-3.5 4-3.5 7.5H18\"/>", "bag": "<path d=\"M5 8h14l-1 13H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "gift": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M5 12v9h14v-9M12 8v13M12 8C10.5 4.5 7 4 7 6.2 7 8 10 8 12 8zM12 8c1.5-3.5 5-4 5-1.8C17 8 14 8 12 8z\"/>", "rocket": "<path d=\"M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z\"/><path d=\"M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/><path d=\"M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5\"/>", "gem": "<path d=\"M6 3h12l4 6-10 12L2 9z\"/><path d=\"M2 9h20M10 3 8 9l4 12 4-12-2-6\"/>", "cart": "<circle cx=\"9\" cy=\"20\" r=\"1.4\"/><circle cx=\"18\" cy=\"20\" r=\"1.4\"/><path d=\"M2 3h3l2.6 12.5h11L21 7H6\"/>", "coffee": "<path d=\"M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v3M12 2.5v3\"/>", "pizza": "<path d=\"M12 21 3 6.5a15 15 0 0 1 18 0z\"/><path d=\"M5 9.5a12.5 12.5 0 0 1 14 0\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"10\" cy=\"16\" r=\"1\"/><circle cx=\"14.5\" cy=\"15\" r=\".6\"/>", "apple": "<path d=\"M12 7.5c-2-1.5-7-1-7 5 0 4 3 8.5 5 8.5 1 0 1.3-.5 2-.5s1 .5 2 .5c2 0 5-4.5 5-8.5 0-6-5-6.5-7-5z\"/><path d=\"M12 7.5c0-2 1-4 3.5-4.5\"/>", "cup": "<path d=\"M6 8h12l-1.5 13h-9z\"/><path d=\"M4.5 8h15M13 8l2.5-6\"/><circle cx=\"10\" cy=\"17\" r=\".9\"/><circle cx=\"13.5\" cy=\"15.5\" r=\".9\"/>", "shirt": "<path d=\"M8.5 3 3 6l2 4.5 2.2-1.2V21h9.6V9.3L19 10.5 21 6l-5.5-3c0 1.6-1.6 3-3.5 3S8.5 4.6 8.5 3z\"/>", "sparkles": "<path d=\"M11 3.5l1.8 5.2L18 10.5l-5.2 1.8L11 17.5l-1.8-5.2L4 10.5l5.2-1.8z\"/><path d=\"M19 3v4M17 5h4M18 17v4M16 19h4\"/>", "palette": "<path d=\"M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z\"/><circle cx=\"7.5\" cy=\"11\" r=\"1\"/><circle cx=\"10.5\" cy=\"7\" r=\"1\"/><circle cx=\"15.5\" cy=\"7.5\" r=\"1\"/>", "film": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M7.5 3v18M16.5 3v18M3 8h4.5M3 16h4.5M16.5 8H21M16.5 16H21M3 12h18\"/>", "car": "<path d=\"M5 17H3v-5l2.2-5h13.6l2.2 5v5h-2M3 12h18M9 17h6\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>", "phone": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"3\"/><path d=\"M10.5 18h3\"/>", "laptop": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"11\" rx=\"2\"/><path d=\"M2 19h20\"/>", "headphones": "<path d=\"M3 18v-6a9 9 0 0 1 18 0v6\"/><rect x=\"3\" y=\"14\" width=\"4.5\" height=\"7\" rx=\"2\"/><rect x=\"16.5\" y=\"14\" width=\"4.5\" height=\"7\" rx=\"2\"/>", "book": "<path d=\"M20 16V2H7a3 3 0 0 0-3 3v14\"/><path d=\"M20 16H7a3 3 0 0 0 0 6h13zM9 7h7\"/>", "shoe": "<path d=\"M3 17V7l4 1 2 3 6 1.5c3 .7 6 2 6 4.5v1z\"/><path d=\"M3 20h18M10 11l-1.5 2M13 12l-1.5 2\"/>", "plant": "<path d=\"M7 15h10l-1.5 6.5h-7z\"/><path d=\"M12 15v-5M12 10C12 7 10 4.5 5.5 4.5c0 3.5 2.5 5.5 6.5 5.5zM12 10c0-3 2-5.5 6.5-5.5C18.5 8 16 10 12 10z\"/>", "cap": "<path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6\"/>", "briefcase": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20\"/>", "plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>", "camera": "<path d=\"M3 8.5a2 2 0 0 1 2-2h2.5l2-3h5l2 3H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "home": "<path d=\"M3 11 12 3l9 8\"/><path d=\"M5 9.5V21h14V9.5M10 21v-6h4v6\"/>", "sprout": "<path d=\"M12 21v-9\"/><path d=\"M12 12C12 8 9.5 5 4.5 5c0 4 3 7 7.5 7zM12 10c0-3.5 2.5-6 7-6 0 3.5-2.5 6-7 6z\"/>", "flower": "<circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M12 9.5C10 6 10.5 3 12 3s2 3 0 6.5zM12 14.5c2 3.5 1.5 6.5 0 6.5s-2-3 0-6.5zM9.5 12C6 14 3 13.5 3 12s3-2 6.5 0zM14.5 12c3.5-2 6.5-1.5 6.5 0s-3 2-6.5 0z\"/>", "mosque": "<path d=\"M3 21h18M6 21v-7a6 6 0 0 1 12 0v7M12 8V3.5M12 3.5l2 1.2M10 21v-3a2 2 0 0 1 4 0v3\"/>", "drop": "<path d=\"M12 3c3.5 4.5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 2.5-6.5 6-11z\"/>", "bowl": "<path d=\"M3 12h18a9 9 0 0 1-18 0zM8 21.5h8\"/><path d=\"M9 3c-1 1.5 1 2.5 0 4.5M13 3c-1 1.5 1 2.5 0 4.5\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6\"/>", "moon": "<path d=\"M20 14.5A8.5 8.5 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z\"/>", "heart": "<path d=\"M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z\"/>", "wifi": "<path d=\"M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0\"/><circle cx=\"12\" cy=\"19.5\" r=\".9\"/>", "bulb": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>", "train": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"14\" rx=\"3\"/><path d=\"M5 10.5h14M9 21l-2-2.5M15 21l2-2.5\"/><circle cx=\"9\" cy=\"13.8\" r=\".9\"/><circle cx=\"15\" cy=\"13.8\" r=\".9\"/>", "pulse": "<path d=\"M3 12h4l2.2-5 4 10 2.3-5H21\"/>", "tv": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 2l4 4 4-4\"/>", "coins": "<circle cx=\"9\" cy=\"9\" r=\"6\"/><path d=\"M15.4 9.6a6 6 0 1 1-5.8 5.8M9 6.5v5M7 8h3\"/>", "bank": "<path d=\"M3 10 12 4l9 6zM5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 21h18\"/>", "file": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/>", "wallet": "<path d=\"M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5\"/><circle cx=\"16.5\" cy=\"14\" r=\"1.2\"/>", "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"17\" rx=\"3\"/><path d=\"M3 9.5h18M8 2v4M16 2v4\"/>", "flag": "<path d=\"M5 21V4M5 4h12l-2.5 4L17 12H5\"/>", "alert": "<path d=\"M12 3.5 2.5 20h19z\"/><path d=\"M12 10v4.5M12 17.2v.1\"/>", "check": "<path d=\"M5 12.5 10 17 19 7\"/>", "down": "<path d=\"M3 7l6 6 4-4 8 8M15 17h6v-6\"/>", "scissors": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M8.2 8.2 20 20M8.2 15.8 20 4\"/>"};
+Object.assign(ICONS,{
+ store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 11.5V21h14v-9.5M10 21v-5h4v5"/>',
+ box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+ megaphone:'<path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
+});
 const EMOJI2ICON = {"🍽️": "utensils", "🛒": "cart", "🍔": "utensils", "🍣": "bowl", "☕": "coffee", "🍕": "pizza", "🥗": "apple", "🧋": "cup", "🛍️": "bag", "👗": "shirt", "💅": "sparkles", "💄": "palette", "🎬": "film", "🚕": "car", "✨": "sparkles", "🎁": "gift", "📱": "phone", "💻": "laptop", "👟": "shoe", "🎧": "headphones", "📚": "book", "👜": "bag", "🪴": "plant", "🚀": "rocket", "🎓": "cap", "💼": "briefcase", "🧳": "plane", "📸": "camera", "🎨": "palette", "🤲": "give", "🕌": "mosque", "💧": "drop", "🍲": "bowl", "👨‍👩‍👧": "users", "🌙": "moon", "💛": "heart", "💎": "gem", "✈️": "plane", "🏠": "home", "🌱": "sprout", "🌸": "flower", "🚗": "car", "🐷": "gem", "🧾": "receipt", "📶": "wifi", "💡": "bulb", "🚆": "train", "🩺": "pulse", "📺": "tv", "💳": "card", "🤝": "coins", "🏦": "bank", "📄": "file", "💰": "wallet"};
 const ic = (n, cls='') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||ICONS.sparkles}</svg>`;
 const toIcon = (v, cat) => ICONS[v] ? v : (EMOJI2ICON[v] || EMOJI2ICON[String(v).replace(/️/g,'')+'️'] || EMOJI2ICON[String(v).replace(/️/g,'')] || CATS[cat].emoji);
-const ORDER = ['debts','sadaqa','bills','food','spend','buy','projects','save'];
+const ORDER = ['debts','sadaqa','bills','business','food','spend','buy','projects','save'];
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 /* ---------- helpers ---------- */
@@ -634,7 +789,10 @@ function sanitize(d){
       amount:Math.max(0,Number(i.amount)||0), emoji:toIcon(i.emoji||'', i.cat), done:!!i.done,
       actual: i.done ? (isFinite(Number(i.actual)) && i.actual!==null && i.actual!=='' ? Math.max(0,Number(i.actual)) : Math.max(0,Number(i.amount)||0)) : null});
   }
-  return {income, incomeSet: !!d.incomeSet || income>0, items};
+  const bizEarned = Math.max(0, Number(d.bizEarned)||0);
+  const bizBalance = (d.bizBalance===null||d.bizBalance===undefined||d.bizBalance==='') ? null : (isFinite(Number(d.bizBalance)) ? Number(d.bizBalance) : null);
+  const bizBalanceAt = typeof d.bizBalanceAt==='string' ? d.bizBalanceAt.slice(0,10) : '';
+  return {income, incomeSet: !!d.incomeSet || income>0, items, bizEarned, bizBalance, bizBalanceAt};
 }
 
 /* ---------- storage (private cloud per person, with on-device fallback) ---------- */
@@ -744,7 +902,7 @@ async function goMonth(k, dir){
 
 /* ---------- totals ---------- */
 function totals(){
-  const t = {food:0,spend:0,save:0,buy:0,bills:0,debts:0,projects:0,sadaqa:0, planned:0, expected:0, used:0, usedPlanned:0, pending:0};
+  const t = {business:0,food:0,spend:0,save:0,buy:0,bills:0,debts:0,projects:0,sadaqa:0, planned:0, expected:0, used:0, usedPlanned:0, pending:0};
   for(const i of data.items){
     const v = val(i); t[i.cat]+=v; t.expected+=v; t.planned+=i.amount;
     if(i.done){ t.used+=i.actual; t.usedPlanned+=i.amount; } else t.pending+=i.amount;
@@ -797,8 +955,6 @@ function renderHero(){
       <div><span class="ek">${ic('flag')}Left at the end</span><small>${t.pending? 'if the rest goes as planned ('+fmt(t.pending)+' to go)' : 'everything is ticked off'}</small></div>
       <b>${money(t.end)}</b>
     </div>
-    <div class="bar">${segs}</div>
-    <div class="legend">${legend}</div>
     ${t.expected?`<div class="doneline"><span>${fmt(t.used)} used of ${fmt(t.expected)}</span><span class="mini"><i style="width:${Math.min(100,pct)}%"></i></span><span>${pct}%</span></div>`:''}`;
 }
 
@@ -837,7 +993,7 @@ function renderLists(){
   const items = filter==='all' ? data.items : data.items.filter(i=>i.cat===filter);
   const tot = items.reduce((s,i)=>s+val(i),0);
   const title = filter==='all' ? 'Going out this month' : `<span class="em sm" style="--c:${CATS[filter].color}">${ic(CATS[filter].emoji)}</span>${CATS[filter].label}`;
-  let html = `<div class="listhead"><h3>${title}</h3><span>−${fmt(tot)}</span></div>`;
+  let html = donutHTML() + `<div class="listhead"><h3>${title}</h3><span>−${fmt(tot)}</span></div>`;
   html += items.map(itemHTML).join('');
   if(filter!=='all' && !items.length) html += `<div class="hint" style="margin:6px 0 14px">No ${CATS[filter].label.toLowerCase()} yet this month</div>`;
   html += `<div class="hint">swipe right to tick ✓ · swipe left to delete · tap to edit</div>`;
@@ -876,6 +1032,7 @@ async function renderSavings(){
   if(!total){
     html += `<div class="empty"><div class="big">${ic('gem')}</div><h3>No savings yet</h3><p>In “My month”, add an item and choose Savings. It comes out of your salary and shows up here.</p><div class="btns"><button class="primary" data-act="add-save">+ Save something this month</button></div></div>`;
   } else {
+    html += savingsChartHTML(perMonth);
     html += `<div class="listhead"><h3>Your pots</h3></div><div class="card">${potList.map(p=>`
       <div class="pot"><div class="em" style="--c:#9b7bff">${ic(p.emoji)}</div><div class="txt"><div class="nm">${esc(p.name)}</div><div class="pbar"><i style="width:${p.amt/potList[0].amt*100}%"></i></div></div><div class="amt">${fmt(p.amt)}</div></div>`).join('')}</div>`;
     html += `<div class="listhead"><h3>Month by month</h3></div><div class="card">${perMonth.map(([k,s])=>`
@@ -889,12 +1046,16 @@ function setTab(t){
   tab = t;
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===t));
   $('#tabs').classList.toggle('t1', t==='pay');
-  $('#tabs').classList.toggle('t2', t==='savings');
+  $('#tabs').classList.toggle('t2', t==='biz');
+  $('#tabs').classList.toggle('t3', t==='savings');
+  $('#bizView').hidden = t!=='biz';
+  setTimeout(movePill, 0);
   $('#budgetView').hidden = t!=='budget';
   $('#payView').hidden = t!=='pay';
   $('#savingsView').hidden = t!=='savings';
   $('#fab').hidden = t!=='budget';
   if(t==='savings') renderSavings();
+  if(t==='biz') renderBusiness();
   if(t==='pay') goPay(payKey);
   if(t==='budget'){ render(); refreshPayHint(); }
   window.scrollTo({top:0,behavior:'smooth'});
@@ -1082,6 +1243,7 @@ $('#hero').addEventListener('click', e=>{
   const l=e.target.closest('.lg'); if(l){ filter=l.dataset.f; renderChips(); renderLists(); }
 });
 $('#lists').addEventListener('click', e=>{
+  const df = e.target.closest('.donut [data-f]'); if(df){ const f=df.dataset.f; filter = (f===filter && f!=='all') ? 'all' : f; renderChips(); renderLists(); return; }
   const a = e.target.closest('[data-add]'); if(a){ openSheet({cat:a.dataset.add}); return; }
   const act = e.target.closest('[data-act]'); if(act){ copyLast(); return; }
   const chk = e.target.closest('.chk'); if(chk){ toggleDone(chk.closest('.item').dataset.id); return; }
@@ -1157,9 +1319,14 @@ const CONTRACTS = {
   appr:{label:'Apprenticeship', sub:'signed before 1 March 2025', thr:.79, csg:false},
   pro:{label:'Regular contract', sub:'contrat pro, CDD, CDI…', thr:0, csg:true},
 };
-const PAY_DEFAULT = {cycle:'payday', contract:'appr25', mode:'pct', pct:65, gross:1213.56, weekly:35, start:'09:00', end:'17:00', brk:60, mutuelle:0, other:0, paidWhen:'auto'};
-let PAY = (()=>{ try{ return Object.assign({}, PAY_DEFAULT, JSON.parse(localStorage.getItem('moneydiary-settings')||'{}').pay||{}); }catch(e){ return Object.assign({}, PAY_DEFAULT); } })();
+const PAY_DEFAULT = {cycle:'calendar', since:'2026-10-23', contract:'appr25', mode:'pct', pct:65, gross:1213.56, weekly:35, start:'09:00', end:'17:00', brk:60, mutuelle:0, other:0, paidWhen:'auto'};
+function migratePay(p){ if(!p.mig2){ p.cycle='calendar'; p.paidWhen='next'; if(!/^\d{4}-\d{2}-\d{2}$/.test(p.since||'')) p.since='2026-10-23'; p.mig2=true; } return p; }
+let PAY = (()=>{ try{ return migratePay(Object.assign({}, PAY_DEFAULT, JSON.parse(localStorage.getItem('moneydiary-settings')||'{}').pay||{})); }catch(e){ return Object.assign({}, PAY_DEFAULT); } })();
 const settingsObj = () => ({payday: PAYDAY_SET ? PAYDAY : null, pay: PAY});
+if(!PAY.mig3){   // one-time fix: paid on the 15th
+  PAYDAY=15; PAYDAY_SET=true; PAY.mig3=true; NOW_KEY=currentKey(); curKey=NOW_KEY; data=sanitize(Store.lsGet(curKey));
+  try{ localStorage.setItem('moneydiary-settings', JSON.stringify(settingsObj())); }catch(e){}
+}
 
 const STATUSES = {
   work:{label:'Work', icon:'briefcase', color:'#b08cff'},
@@ -1210,15 +1377,18 @@ function sanitizeWork(d){
 
 function computeMonth(k, work){
   const [rs,re]=workRange(k), today=ymd(new Date()), DH=dailyH();
-  const gk=keyOf(rs), gross=grossFor(gk), sm=smicFor(gk), hourly=gross/monthlyH();
+  const gk=keyOf(rs), grossFull=grossFor(gk), sm=smicFor(gk), hourly=grossFull/monthlyH(), since=PAY.since||'';
+  let gross=grossFull, totalWD=0, preWD=0;
   const days=[]; const weeks=[]; let wk=null;
   let worked=0, expected=0, unpaidH=0, notFilled=0, otHours=0, otPay=0;
   for(let dt=new Date(rs.getFullYear(),rs.getMonth(),rs.getDate()); dt<=re; dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
     const d=dt.getDate(), mo=dt.getMonth(), key=ymd(dt), dow=dt.getDay(), weekend=dow===0||dow===6, isHol=frHolidays(dt.getFullYear()).has(key);
     const rec=work.days[key];
-    let status = rec ? rec.s : (weekend ? 'weekend' : isHol ? 'holiday' : 'auto');
+    const before = since && key<since;
+    if(!weekend){ totalWD++; if(before) preWD++; }
+    let status = before ? 'before' : rec ? rec.s : (weekend ? 'weekend' : isHol ? 'holiday' : 'auto');
     let h=0, counted=0, live=false;
-    if(!weekend) expected+=DH;
+    if(!weekend && !before) expected+=DH;
     if(status==='work'){
       const a=toMin(rec.in), b=toMin(rec.out);
       if(a!==null && b!==null){ let t=b-a; if(t<0) t+=1440; h=Math.max(0,(t-(rec.brk||0))/60); counted=h; }
@@ -1230,7 +1400,7 @@ function computeMonth(k, work){
     else if(status==='sick' || status==='absent'){ if(!weekend){ unpaidH+=DH; } }
     else if(status==='auto'){ counted=DH; if(key<today) notFilled++; }
     if(!wk || dow===1){ wk={start:key, days:[], counted:0, limit:0}; weeks.push(wk); }
-    if(!weekend && status!=='sick' && status!=='absent') wk.limit+=DH;
+    if(!weekend && !before && status!=='sick' && status!=='absent') wk.limit+=DH;
     else if(!weekend) wk.limit+=0;
     wk.counted+=counted;
     const day={key, d, mo, dow, weekend, isHol, status, rec, h, live};
@@ -1242,13 +1412,15 @@ function computeMonth(k, work){
     otPay += hourly*(Math.min(over,8)*1.25 + Math.max(0,over-8)*1.5);
   }
   const C=CONTRACTS[PAY.contract]||CONTRACTS.appr25;
+  const ratio = totalWD ? (totalWD-preWD)/totalWD : 1;
+  gross = r2(grossFull*ratio);
   const absDeduct=Math.min(gross, unpaidH*hourly);
-  const base=Math.max(0,gross-absDeduct), thr=C.thr*sm.v;
+  const base=Math.max(0,gross-absDeduct), thr=C.thr*sm.v*ratio;
   const soc=SOC_RATE*Math.max(0,base-thr);
   const csg=C.csg ? CSG_RATE*CSG_BASE*Math.max(0,base+otPay-thr) : 0;
   const mut=Number(PAY.mutuelle)||0, other=Number(PAY.other)||0;
   const net=base+otPay-soc-csg-mut-other;
-  return {k, rs, re, gross, smic:sm.v, smicEst:sm.est, hourly, days, weeks, worked, expected, unpaidH, absDeduct, otHours, otPay, soc, csg, mut, other, net:r2(net), notFilled, C};
+  return {k, rs, re, grossFull, ratio, totalWD, preWD, since, gross, smic:sm.v, smicEst:sm.est, hourly, days, weeks, worked, expected, unpaidH, absDeduct, otHours, otPay, soc, csg, mut, other, net:r2(net), notFilled, C};
 }
 
 /* ---------- state ---------- */
@@ -1297,7 +1469,7 @@ function renderPayTab(dir){
     <div class="hero-big">${fmt(R.net)}</div>
     <div class="hero-math">${fmt(R.gross)} gross − ${fmt(taken+R.mut+R.other)} taken off${R.otPay?` + ${fmt(R.otPay)} extra`:''}</div>
     <div class="pbreak">
-      ${payRow('Gross pay'+(PAY.mode==='pct'?` · ${PAY.pct}% of SMIC`:''), R.gross, '')}
+      ${R.ratio<1 ? payRow(`Gross · from ${dshort(new Date(R.since+'T12:00:00'))} (${R.totalWD-R.preWD} of ${R.totalWD} days)`, R.gross, '') : payRow('Gross pay'+(PAY.mode==='pct'?` · ${PAY.pct}% of SMIC`:''), R.gross, '')}
       ${R.otPay? payRow(`Extra hours · ${hm(R.otHours)}`, R.otPay, '+') : ''}
       ${R.absDeduct? payRow(`Unpaid absences · ${hm(R.unpaidH)}`, R.absDeduct, '−') : ''}
       ${payRow('Pension contributions', R.soc, '−')}
@@ -1327,6 +1499,7 @@ function renderPayTab(dir){
     <div><small>Not filled</small><b>${R.notFilled}</b><i>${R.notFilled?'counted as usual':'all good'}</i></div>
   </div>`;
 
+  html += hoursChartHTML(R);
   html += `<div class="segs viewsw"><button class="seg ${payView==='cal'?'on':''}" data-pview="cal">${ic('calendar')}Calendar</button><button class="seg ${payView==='list'?'on':''}" data-pview="list">${ic('book')}List</button></div>`;
   if(payView==='cal'){
     const lead = (R.rs.getDay()+6)%7;
@@ -1341,9 +1514,10 @@ function renderPayTab(dir){
       else if(st==='holiday') sub='holiday';
       else if(st==='sick') sub='sick';
       else if(st==='absent') sub='absent';
+      else if(st==='before') sub='';
       const S = STATUSES[st];
       const firstOfMo = d.d===1 || d.key===R.days[0].key;
-      cells += `<button class="cc s-${st} ${past?'past':''} ${d.key===today?'today':''} ${d.live?'live':''}" data-day="${d.key}" ${S?`style="--c:${S.color}"`:''}>${firstOfMo?`<i class="mlab">${SHORT[d.mo]}</i>`:''}<b>${d.d}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+      cells += `<button class="cc s-${st} ${past?'past':''} ${d.key===today?'today':''} ${d.live?'live':''}" ${st==='before'?'disabled':`data-day="${d.key}"`} ${S?`style="--c:${S.color}"`:''}>${firstOfMo?`<i class="mlab">${SHORT[d.mo]}</i>`:''}<b>${d.d}</b>${sub?`<small>${sub}</small>`:''}</button>`;
     }
     const used = new Set(R.days.map(d=>d.status));
     const legend = Object.entries(STATUSES).filter(([k])=>used.has(k)||k==='work').map(([k,S])=>`<span class="lgc" style="--c:${S.color}"><i></i>${S.label}</span>`).join('')
@@ -1363,10 +1537,11 @@ function renderPayTab(dir){
       } else if(d.status==='school'){ sub='school day · paid'; right=hm(dailyH()); }
       else if(d.status==='auto'){ sub = d.key<today ? 'not filled · counted as usual' : 'usual day'; right=''; }
       else if(d.status==='weekend'){ sub='weekend'; right=''; }
+      else if(d.status==='before'){ sub='before you started'; right=''; }
       else { sub = d.status==='holiday'?'paid':d.status==='leave'?'paid':'unpaid'; right=''; }
       html += `<button class="dayrow ${d.status} ${d.key===today?'is-today':''}" data-day="${d.key}" style="--c:${S?S.color:'#c9b8e0'}">
         <span class="dnum"><small>${WD[d.dow]}</small>${d.d}</span>
-        <span class="dtxt"><b>${S?S.label:(d.status==='weekend'?'Weekend':'Workday')}</b><small>${sub}</small></span>
+        <span class="dtxt"><b>${S?S.label:(d.status==='weekend'?'Weekend':d.status==='before'?'Not started':'Workday')}</b><small>${sub}</small></span>
         <span class="dh">${right}</span>
         ${S?`<span class="dic">${ic(S.icon)}</span>`:''}
       </button>`;
@@ -1412,6 +1587,8 @@ function renderPaySet(){
   $('#psPctRow').hidden = e.mode!=='pct'; $('#psGrossRow').hidden = e.mode!=='fixed';
   $('#psPct').value = e.pct; $('#psGross').value = String(e.gross).replace('.',',');
   $('#psPctHint').textContent = `= ${fmt(r2(smicFor(payKey).v*(parseAmt($('#psPct').value)||0)/100))} gross in ${monthName(payKey)}`;
+  $('#psPayday').value=e._payday||PAYDAY;
+  $('#psSince').value=e.since||'';
   $('#psWeekly').value=e.weekly; $('#psStart').value=e.start; $('#psEnd').value=e.end; $('#psBrk').value=e.brk;
   $('#psMut').value = e.mutuelle ? String(e.mutuelle).replace('.',',') : ''; $('#psOther').value = e.other ? String(e.other).replace('.',',') : '';
   const same = e.paidWhen==='same' || (e.paidWhen==='auto' && PAYDAY_SET && PAYDAY>=20);
@@ -1426,10 +1603,15 @@ function readPaySet(){
   const g=parseAmt($('#psGross').value); if(g>=0) e.gross=g;
   e.weekly = Math.max(1, Math.min(60, parseAmt($('#psWeekly').value)||35));
   e.start=$('#psStart').value||'09:00'; e.end=$('#psEnd').value||'17:00'; e.brk=Math.max(0,Number($('#psBrk').value)||0);
+  e.since = $('#psSince').value||'';
+  { const pd=Math.round(parseAmt($('#psPayday').value)); e._payday = pd>=1&&pd<=31 ? pd : PAYDAY; }
   e.mutuelle = Math.max(0, parseAmt($('#psMut').value)||0); e.other = Math.max(0, parseAmt($('#psOther').value)||0);
 }
 async function savePaySet(){
-  readPaySet(); const cycChanged = (PAY.cycle||'payday')!==(pEdit.cycle||'payday'); PAY = Object.assign({}, pEdit); closeSheet();
+  readPaySet(); const cycChanged = (PAY.cycle||'payday')!==(pEdit.cycle||'payday');
+  const newPd = pEdit._payday; delete pEdit._payday;
+  PAY = Object.assign({}, pEdit); closeSheet();
+  if(newPd && newPd!==PAYDAY){ PAYDAY=newPd; PAYDAY_SET=true; NOW_KEY=currentKey(); goMonth(NOW_KEY); payKey=curWorkKey(); goPay(payKey); }
   if(cycChanged){ payKey = curWorkKey(); goPay(payKey); }
   await Store.saveSettings(settingsObj());
   renderPayTab(); renderHero(); refreshPayHint();
@@ -1474,6 +1656,370 @@ $('#psPct').addEventListener('input', ()=>{ $('#psPctHint').textContent = `= ${f
 $('#psSave').onclick = savePaySet;
 
 
+
+/* ---------- business ---------- */
+function movePill(){
+  const on=document.querySelector('.tab.on'), pill=$('#tabPill'); if(!on||!pill) return;
+  pill.style.left=on.offsetLeft+'px'; pill.style.width=on.offsetWidth+'px';
+}
+window.addEventListener('resize', movePill);
+let bizKey = null;
+/* ---------- reselling: items bought on Sunday, sold during the week ---------- */
+let stock = {items:[]};
+let bizWeek = null;
+let lastBalCache = null;
+let bizView = (()=>{ try{ const v=localStorage.getItem('moneydiary-bizview'); return v==='list'?'list':'cal'; }catch(e){ return 'cal'; } })();
+let bizMonth = keyOf(new Date());                         // ymd of the Sunday shown
+const STOCK_ICONS = ['box','shirt','shoe','bag','phone','headphones','laptop','book','gift','camera','sparkles','palette','home','store'];
+const sundayOf = d => { const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-x.getDay()); return x; };
+const addDays = (d,n) => new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fromYmd = s => new Date(s+'T12:00:00');
+function budgetKeyOfDate(d){ const k=keyOf(d); const [y,m]=k.split('-').map(Number); return d>=payDate(y,m) ? k : shiftKey(k,-1); }
+function sanitizeStock(d){
+  const src = Array.isArray(d&&d.items) ? d.items : [];
+  return {items: src.filter(i=>i && /^\d{4}-\d{2}-\d{2}$/.test(i.buy||'')).map(i=>({
+    id:String(i.id||uid()), name:String(i.name||'').slice(0,60), icon: ICONS[i.icon]?i.icon:'box',
+    cost:Math.max(0,Number(i.cost)||0), buy:i.buy, src: ['pay','both'].includes(i.src)?i.src:'revolut', fromPay:Math.max(0,Number(i.fromPay)||0),
+    sold:!!i.sold, price:Math.max(0,Number(i.price)||0), soldOn: /^\d{4}-\d{2}-\d{2}$/.test(i.soldOn||'') ? i.soldOn : ''
+  }))};
+}
+async function loadStock(){ stock = sanitizeStock(Store.lsGet('bizstock')); const d = await Store.load('bizstock'); stock = sanitizeStock(d); }
+function saveStock(){ Store.save('bizstock', stock); }
+async function editBudget(k, fn){
+  if(k===curKey){ fn(data); commit(); }
+  else { const d=sanitize(await Store.load(k)); fn(d); Store.save(k,d); }
+}
+const payPart = it => it.src==='pay' ? it.cost : it.src==='both' ? Math.min(it.cost, it.fromPay||0) : 0;
+async function syncBudget(oldIt, newIt){
+  const bid = it => 'stk-'+it.id;
+  if(oldIt && payPart(oldIt)>0){
+    const k=budgetKeyOfDate(fromYmd(oldIt.buy));
+    if(!(newIt && payPart(newIt)>0 && budgetKeyOfDate(fromYmd(newIt.buy))===k))
+      await editBudget(k, d=>{ d.items = d.items.filter(x=>x.id!==bid(oldIt)); });
+  }
+  if(newIt && payPart(newIt)>0){
+    const k=budgetKeyOfDate(fromYmd(newIt.buy));
+    await editBudget(k, d=>{
+      const rec={id:bid(newIt), cat:'business', name:(newIt.name||'Stock')+(newIt.src==='both'?' (part)':''), amount:payPart(newIt), emoji:newIt.icon, done:true, actual:payPart(newIt)};
+      const i=d.items.findIndex(x=>x.id===rec.id); if(i>=0) d.items[i]=rec; else d.items.push(rec);
+    });
+  }
+}
+
+async function renderBusiness(dir){
+  const box=$('#bizView');
+  if(!box.innerHTML) box.innerHTML = `<div class="loading">adding up your business…</div>`;
+  await loadStock();
+  const all = await Store.loadAll(); all[curKey] = data;
+  if(tab!=='biz') return;
+  const [y,m]=bizMonth.split('-').map(Number), first=new Date(y,m-1,1), last=new Date(y,m,0), n=last.getDate(), today=ymd(new Date());
+  const money = v => v<0 ? '−'+fmt(-v) : '+'+fmt(v);
+  // totals
+  const allSold = stock.items.filter(i=>i.sold);
+  const itemsProfit = allSold.reduce((a,i)=>a+i.price-i.cost,0);
+  const unsold = stock.items.filter(i=>!i.sold);
+  const stockVal = unsold.reduce((a,i)=>a+i.cost,0);
+  let other=0, lastBal=null;
+  for(const k of Object.keys(all).sort()){ const d=sanitize(all[k]);
+    other += d.items.filter(x=>x.cat==='business' && !String(x.id).startsWith('stk-')).reduce((a,x)=>a+val(x),0);
+    if(d.bizBalance!==null) lastBal=d.bizBalance; }
+  lastBalCache = lastBal;
+  const total = itemsProfit - other;
+  // this month
+  const day={}; const D=k=>day[k]||(day[k]={b:0,bn:0,s:0,sn:0,p:0});
+  let mb=0, ms=0, mp=0, msn=0;
+  for(const i of stock.items){
+    if(i.buy.startsWith(bizMonth+'-')){ const o=D(i.buy); o.b+=i.cost; o.bn++; mb+=i.cost; }
+    if(i.sold && (i.soldOn||'').startsWith(bizMonth+'-')){ const o=D(i.soldOn); o.s+=i.price; o.sn++; o.p+=i.price-i.cost; ms+=i.price; mp+=i.price-i.cost; msn++; }
+  }
+  const row = i => { const p=i.price-i.cost; return `<div class="sitem ${i.sold?'sold':''}">
+      <button class="sbody" data-sedit="${esc(i.id)}">
+        <div class="em" style="--c:${CATS.business.color}">${ic(i.icon)}</div>
+        <div class="txt"><div class="nm">${esc(i.name||'Item')}</div><div class="st">bought ${fmt(i.cost)} · ${dshort(fromYmd(i.buy))} · ${i.src==='pay'?'my pay':i.src==='both'?'Vinted + '+fmt(payPart(i))+' pay':'Vinted money'}</div></div>
+        ${i.sold?`<div class="amt">${fmt(i.price)}<small class="ptag ${p>=0?'up':'down'}">${money(p)}</small></div>`:''}
+      </button>
+      ${i.sold?'':`<button class="sellbtn" data-ssell="${esc(i.id)}">${ic('check')}Sold</button>`}
+    </div>`; };
+
+  let html = `
+  <div class="month">
+    <button class="mbtn" data-cnav="-1" aria-label="Previous month">‹</button>
+    <div class="mlabel"><div class="mname">${MONTHS[m-1]}</div><div class="myear">${y}</div><div class="psub">${ic('store','g')}my business</div></div>
+    <button class="mbtn" data-cnav="1" aria-label="Next month">›</button>
+  </div>
+  <section class="biz-hero">${ic('store','sv-deco')}
+    <div class="sv-k">Profit in ${MONTHS[m-1]}</div>
+    <div class="sv-big">${money(mp)}</div>
+    <div class="sv-sub">${msn} item${msn===1?'':'s'} sold · bought ${fmt(mb)} · sold ${fmt(ms)}</div>
+    <div class="bizrow"><div><small>Total<br>profit</small><b>${money(total)}</b></div><div><small>Still<br>for sale</small><b>${unsold.length} · ${fmt(stockVal)}</b></div><button class="revtile" data-bact="bal"><small>Revolut<br>balance ✎</small><b>${lastBal!==null?fmt(lastBal):'＋ add'}</b></button></div>
+  </section>
+  ${weekChartHTML(new Date(Math.min(Date.now(), last.getTime())))}
+  <div class="segs viewsw"><button class="seg ${bizView==='cal'?'on':''}" data-bview="cal">${ic('calendar')}Calendar</button><button class="seg ${bizView==='list'?'on':''}" data-bview="list">${ic('book')}List</button></div>`;
+
+  if(bizView==='cal'){
+    const lead=(first.getDay()+6)%7;
+    let cells=''; for(let i=0;i<lead;i++) cells+='<span class="cc blank"></span>';
+    for(let d=1; d<=n; d++){
+      const k=ymd(new Date(y,m-1,d)), o=day[k];
+      let cls='s-auto', sub='', style='';
+      const isSun = new Date(y,m-1,d).getDay()===0;
+      if(isSun){ cls='s-auto sun'; style=`style="--c:${CATS.business.color}"`; sub='buy'; }
+      if(o && o.sn){ cls='s-sold'; style='style="--c:#22b07d"'; sub=money(o.p); }
+      else if(o && o.bn){ cls='s-bought'; style=`style="--c:${CATS.business.color}"`; sub=fmt(o.b); }
+      cells += `<button class="cc ${cls} ${k<today?'past':''} ${k===today?'today':''} ${o&&o.sn&&o.bn?'both':''}" ${style} data-bday="${k}"><b>${d}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+    }
+    html += `<div class="card calcard"><div class="calhead">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span>${x}</span>`).join('')}</div><div class="calgrid">${cells}</div>
+      <div class="calleg"><span class="lgc" style="--c:${CATS.business.color}"><i></i>Bought</span><span class="lgc" style="--c:#22b07d"><i></i>Sold (profit)</span><span class="lgc sunlg" style="--c:${CATS.business.color}"><i></i>Sunday · buying day</span></div></div>`;
+  } else {
+    let sun = sundayOf(first);
+    const firstSun = ymd(sun);
+    while(sun<=last){
+      const ws=ymd(sun), sat=addDays(sun,6), we=ymd(sat);
+      const its = stock.items.filter(i=>i.buy>=ws && i.buy<=we).sort((a,b)=>a.buy.localeCompare(b.buy));
+      const sold = its.filter(i=>i.sold), wp = sold.reduce((a,i)=>a+i.price-i.cost,0);
+      html += `<div class="weekhead" id="wk-${ws}"><span>Week of ${dshort(sun)} <button class="wkadd" data-bday="${ws}">＋ buy</button></span><span>${sold.length}/${its.length} sold${its.length?` · <em class="${wp>=0?'':'neg'}">${money(wp)}</em>`:''}</span></div>`;
+      html += its.length ? `<div class="card scard">${its.map(row).join('')}</div>` : `<div class="hint" style="margin:0 0 4px">Nothing bought this week</div>`;
+      sun = addDays(sun,7);
+    }
+    const older = unsold.filter(i=>i.buy<firstSun).sort((a,b)=>a.buy.localeCompare(b.buy));
+    if(older.length) html += `<div class="weekhead"><span>Still for sale from before</span><span>${fmt(older.reduce((a,i)=>a+i.cost,0))}</span></div><div class="card scard">${older.map(row).join('')}</div>`;
+  }
+  html += `<div class="bizbtns" style="grid-template-columns:1fr;margin-top:14px"><button class="ghost" data-bact="other">${ic('megaphone')}Other business cost (ads, tools…)</button></div>
+  <p class="pnote">Profit = what you sold − what those items cost${other?` − other costs (${fmt(other)})`:''}. The part paid with your pay also comes out of your budget in the Month tab. ${bizView==='cal'?'Tap a day to see its week.':''}</p>`;
+  box.innerHTML = html;
+  if(dir){ box.classList.remove('swap-l','swap-r'); void box.offsetWidth; box.classList.add(dir>0?'swap-l':'swap-r'); }
+}
+
+
+/* ---------- charts ---------- */
+function donutHTML(){
+  const t = totals(); const cats = ORDER.filter(c=>t[c]>0);
+  if(!cats.length) return '';
+  const total = cats.reduce((a,c)=>a+t[c],0);
+  const R=52, C=2*Math.PI*R; let off=0, arcs='';
+  for(const c of cats){
+    const len = t[c]/total*C, gap = cats.length>1 ? Math.min(3, len*.3) : 0;
+    arcs += `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${CATS[c].color}" stroke-width="${filter===c?24:19}" stroke-dasharray="${Math.max(len-gap,0.01)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)" stroke-linecap="butt" class="darc ${filter!=='all'&&filter!==c?'dim':''}" data-f="${c}"/>`;
+    off += len;
+  }
+  const pct = t.income ? Math.round(total/t.income*100) : null;
+  const leg = cats.sort((a,b)=>t[b]-t[a]).map(c=>`<button class="dleg ${filter===c?'on':''} ${filter!=='all'&&filter!==c?'dim':''}" data-f="${c}" style="--c:${CATS[c].color}"><i></i><span>${CATS[c].label}</span><b>${fmt(t[c])}</b><small>${Math.round(t[c]/total*100)}%</small></button>`).join('');
+  return `<div class="card donut"><div class="wch" style="padding:2px 4px 6px"><span>${ic('palette','g')}Where my money goes</span>${filter!=='all'?'<button class="dall" data-f="all">show all</button>':''}</div>
+    <div class="dwrap"><svg viewBox="0 0 140 140" class="dsvg" role="img" aria-label="Spending by category">${arcs}
+      <text x="70" y="68" text-anchor="middle" class="dc1">${fmt(total)}</text>
+      <text x="70" y="86" text-anchor="middle" class="dc2">${pct!==null?pct+'% of my pay':'going out'}</text></svg>
+    <div class="dlegs">${leg}</div></div></div>`;
+}
+function hoursChartHTML(R){
+  const today = ymd(new Date());
+  const weeks = R.weeks.filter(w=>w.limit>0 || w.days.some(d=>d.status==='work'));
+  if(!weeks.length) return '';
+  const data = weeks.map(w=>{
+    let worked=0; for(const d of w.days){ if(d.status==='work' || d.status==='school') worked+=d.h; else if(d.status==='leave'||d.status==='holiday') worked+=d.weekend?0:dailyH(); }
+    return {w, worked, limit:w.limit, future: w.days[0].key>today};
+  });
+  const W=340, H=170, top=22, bot=34, left=8, right=8, ch=H-top-bot;
+  const max = Math.max(1, ...data.map(x=>Math.max(x.worked,x.limit)));
+  const bw=(W-left-right)/data.length, barW=Math.min(30,bw*.56), Y=v=>top+ch-(v/max*ch);
+  let g='';
+  data.forEach((x,i)=>{
+    const cx=left+bw*i+bw/2, base=Math.min(x.worked,x.limit), over=Math.max(0,x.worked-x.limit);
+    g += `<rect x="${cx-barW/2}" y="${Y(x.limit)}" width="${barW}" height="${Math.max(0,top+ch-Y(x.limit))}" rx="8" class="hgoal"/>`;
+    if(x.worked>0) g += `<rect x="${cx-barW/2}" y="${Y(base)}" width="${barW}" height="${Math.max(2,top+ch-Y(base))}" rx="8" fill="url(#hgW)"/>`;
+    if(over>0) g += `<rect x="${cx-barW/2}" y="${Y(x.worked)}" width="${barW}" height="${Math.max(2,Y(base)-Y(x.worked)+6)}" rx="8" fill="url(#hgO)"/>`;
+    g += `<text x="${cx}" y="${Y(Math.max(x.worked,x.limit))-6}" text-anchor="middle" class="wval ${over>0?'up':''}" style="${over>0?'':'fill:var(--ink2)'}">${x.worked>0?hm(x.worked):''}</text>
+      <text x="${cx}" y="${H-16}" text-anchor="middle" class="wlab">${x.w.days[0].d}</text><text x="${cx}" y="${H-4}" text-anchor="middle" class="wlab2">${SHORT[x.w.days[0].mo]}</text>`;
+  });
+  return `<div class="card wchart"><div class="wch"><span>${ic('briefcase','g')}Hours per week</span><span style="color:var(--ink3);font-size:12px">${hm(R.worked)} worked</span></div>
+    <svg viewBox="0 0 ${W} ${H}" class="wsvg" role="img" aria-label="Hours worked per week">
+      <defs><linearGradient id="hgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a8ff"/><stop offset="1" stop-color="#8fb4ff"/></linearGradient>
+      <linearGradient id="hgO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd8a8"/><stop offset="1" stop-color="#22b07d"/></linearGradient></defs>${g}</svg>
+    <div class="calleg" style="justify-content:center;margin-top:4px"><span class="lgc" style="--c:#b08cff"><i></i>Worked</span><span class="lgc" style="--c:#22b07d"><i></i>Extra hours</span><span class="lgc goal"><i></i>Expected</span></div></div>`;
+}
+function savingsChartHTML(perMonth){
+  const asc = perMonth.slice().sort((a,b)=>a[0].localeCompare(b[0]));
+  if(asc.filter(x=>x[1]>0).length<1) return '';
+  let cum=0; const pts = asc.map(([k,s])=>{ cum+=s; return {k, s, cum}; });
+  const W=340, H=170, top=26, bot=30, left=14, right=14, ch=H-top-bot, max=Math.max(1,cum);
+  const X=i=> pts.length===1 ? W/2 : left+(W-left-right)*i/(pts.length-1), Y=v=>top+ch-(v/max*ch);
+  const line = pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p.cum).toFixed(1)}`).join(' ');
+  const area = `${line} L${X(pts.length-1).toFixed(1)} ${top+ch} L${X(0).toFixed(1)} ${top+ch} Z`;
+  const dots = pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.cum)}" r="4.5" class="sdot"/>${(i===pts.length-1||pts.length<=6)?`<text x="${X(i)}" y="${Y(p.cum)-10}" text-anchor="middle" class="wval up" style="fill:#8a63d2">${fmt(p.cum)}</text>`:''}<text x="${X(i)}" y="${H-8}" text-anchor="middle" class="wlab2">${SHORT[Number(p.k.slice(5))-1]}</text>`).join('');
+  return `<div class="card wchart"><div class="wch"><span>${ic('trend','g')}My savings growing</span><span class="up">${fmt(cum)}</span></div>
+    <svg viewBox="0 0 ${W} ${H}" class="wsvg" role="img" aria-label="Savings over time"><defs><linearGradient id="sgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a8ff" stop-opacity=".55"/><stop offset="1" stop-color="#8ccbff" stop-opacity=".05"/></linearGradient></defs>
+      <path d="${area}" fill="url(#sgA)"/><path d="${line}" fill="none" stroke="#a68bff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg></div>`;
+}
+
+/* ---------- weekly profit chart ---------- */
+function weekChartHTML(endDate){
+  const N=8, endSun=sundayOf(endDate), weeks=[];
+  for(let i=N-1;i>=0;i--){ const s=addDays(endSun,-7*i); weeks.push({s, k:ymd(s), e:ymd(addDays(s,6)), p:0, n:0}); }
+  for(const it of stock.items){ if(!it.sold||!it.soldOn) continue; const w=weeks.find(w=>it.soldOn>=w.k && it.soldOn<=w.e); if(w){ w.p+=it.price-it.cost; w.n++; } }
+  const W=340, H=182, top=24, bot=50, left=6, right=6, ch=H-top-bot;
+  const max=Math.max(1,...weeks.map(w=>w.p)), min=Math.min(0,...weeks.map(w=>w.p)), span=max-min||1;
+  const y0 = top + ch*(max/span);
+  const bw=(W-left-right)/N, barW=Math.min(26,bw*.58);
+  const thisSun = ymd(sundayOf(new Date()));
+  const short = v => { const a=Math.abs(v); return (v<0?'−':v>0?'+':'')+'€'+(a>=1000?(a/1000).toFixed(1)+'k':Math.round(a)); };
+  let bars='';
+  weeks.forEach((w,i)=>{
+    const cx=left+bw*i+bw/2, hgt=Math.abs(w.p)/span*ch, y = w.p>=0 ? y0-hgt : y0;
+    const pos=w.p>=0;
+    bars += `<g class="wbar ${w.k===thisSun?'cur':''}" data-wchart="${w.k}">
+      <rect x="${cx-bw/2}" y="${top-14}" width="${bw}" height="${H-top+14}" fill="transparent"/>
+      ${w.n ? `<rect x="${cx-barW/2}" y="${y}" width="${barW}" height="${Math.max(hgt,2)}" rx="7" fill="url(#${pos?'wgUp':'wgDn'})"/>` : `<rect x="${cx-barW/2}" y="${y0-1.5}" width="${barW}" height="3" rx="1.5" class="wzero"/>`}
+      ${w.n ? `<text x="${cx}" y="${pos ? y-6 : y+hgt+13}" text-anchor="middle" class="wval ${pos?'up':'dn'}">${short(w.p)}</text>` : ''}
+      <text x="${cx}" y="${H-16}" text-anchor="middle" class="wlab">${w.s.getDate()}</text>
+      <text x="${cx}" y="${H-4}" text-anchor="middle" class="wlab2">${SHORT[w.s.getMonth()]}</text>
+    </g>`;
+  });
+  const sum = weeks.reduce((a,w)=>a+w.p,0), sumTxt = (sum<0?'−':'+')+fmt(Math.abs(sum));
+  return `<div class="card wchart"><div class="wch"><span>${ic('trend','g')}Profit per week</span><span class="${sum>=0?'up':'dn'}">${sumTxt} <small>in ${N} weeks</small></span></div>
+    <svg viewBox="0 0 ${W} ${H}" class="wsvg" role="img" aria-label="Profit per week, last ${N} weeks">
+      <defs><linearGradient id="wgUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd8a8"/><stop offset="1" stop-color="#22b07d"/></linearGradient>
+      <linearGradient id="wgDn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef5f67"/><stop offset="1" stop-color="#ff9a9f"/></linearGradient></defs>
+      <line x1="${left}" x2="${W-right}" y1="${y0}" y2="${y0}" class="waxis"/>
+      ${bars}
+    </svg><div class="wnote">week starting Sunday · tap a bar to open it</div></div>`;
+}
+
+/* ---------- one day: what I bought / sold ---------- */
+let bdayKey = null;
+function openBizDay(k){
+  bdayKey = k;
+  const dt=fromYmd(k), isSun=dt.getDay()===0;
+  const money = v => v<0 ? '−'+fmt(-v) : '+'+fmt(v);
+  const bought = stock.items.filter(i=>i.buy===k);
+  const sold = stock.items.filter(i=>i.sold && i.soldOn===k);
+  const forSale = stock.items.filter(i=>!i.sold && i.buy<=k).sort((a,b)=>a.buy.localeCompare(b.buy));
+  const tot = bought.reduce((a,i)=>a+i.cost,0), prof = sold.reduce((a,i)=>a+i.price-i.cost,0);
+  $('#bdTitle').innerHTML = `<span class="em sm" style="--c:${isSun?CATS.business.color:'#22b07d'}">${ic(isSun?'cart':'coins')}</span>${WDL[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
+  $('#bdSub').textContent = isSun
+    ? (bought.length ? `Buying day · ${bought.length} item${bought.length===1?'':'s'} for ${fmt(tot)}` : 'Buying day · add what you bought')
+    : (sold.length ? `Selling day · ${sold.length} sold · ${money(prof)} profit` : 'Selling day · tap “Sold” on what you sold');
+  const row = (i, mode) => `<div class="bdrow"><button class="bdmain" data-bdedit="${esc(i.id)}"><span class="em" style="--c:${mode==='sold'?'#22b07d':CATS.business.color}">${ic(i.icon)}</span>
+    <span class="txt"><span class="nm">${esc(i.name||'Item')}</span><span class="st">${mode==='sold' ? 'bought '+fmt(i.cost)+' · '+dshort(fromYmd(i.buy)) : mode==='sale' ? 'bought '+fmt(i.cost)+' · '+dshort(fromYmd(i.buy)) : (i.sold ? 'sold '+fmt(i.price)+' ✓' : 'for sale')}</span></span>
+    <span class="amt">${mode==='sold' ? `${fmt(i.price)}<small class="ptag ${(i.price-i.cost)>=0?'up':'down'}">${money(i.price-i.cost)}</small>` : mode==='sale' ? '' : fmt(i.cost)}</span></button>
+    ${mode==='sale' ? `<button class="sellbtn" data-bdsell="${esc(i.id)}">${ic('check')}Sold</button>` : ''}</div>`;
+  let html = '';
+  if(isSun){
+    if(bought.length) html += `<div class="label">Bought</div><div class="bdlist">${bought.map(i=>row(i,'bought')).join('')}</div>`;
+    if(sold.length) html += `<div class="label">Sold this day</div><div class="bdlist">${sold.map(i=>row(i,'sold')).join('')}</div>`;
+  } else {
+    if(sold.length) html += `<div class="label">Sold this day</div><div class="bdlist">${sold.map(i=>row(i,'sold')).join('')}</div>`;
+    html += forSale.length ? `<div class="label">Still for sale</div><div class="bdlist">${forSale.map(i=>row(i,'sale')).join('')}</div>`
+                           : `<div class="hint" style="margin:14px 0 4px">Nothing left for sale ✿</div>`;
+  }
+  $('#bdList').innerHTML = html;
+  $('#bdAdd').hidden = !isSun;
+  $('#bdAdd').innerHTML = `${ic('box')}${bought.length ? 'Add another item' : 'Add an item I bought'}`;
+  showSheet($('#bdaySheet'));
+}
+$('#bdAdd').onclick = ()=>{ const k=bdayKey; closeSheet(); setTimeout(()=>openStock(null,false,k), 200); };
+$('#bdaySheet').addEventListener('click', e=>{
+  const s=e.target.closest('[data-bdsell]'); if(s){ const k=bdayKey; closeSheet(); setTimeout(()=>openStock(s.dataset.bdsell,true,k), 200); return; }
+  const r=e.target.closest('[data-bdedit]'); if(r){ const k=bdayKey; closeSheet(); setTimeout(()=>openStock(r.dataset.bdedit,false,k), 200); }
+});
+
+/* ---------- item sheet ---------- */
+let sEdit = null;
+let stockReturnDay = null;
+function openStock(id, sell, presetDay){
+  stockReturnDay = presetDay || null;
+  const it = id && stock.items.find(i=>i.id===id);
+  const thisSun = ymd(sundayOf(new Date()));
+  const defBuy = bizMonth===keyOf(new Date()) ? thisSun : (bizMonth<keyOf(new Date()) ? ymd(sundayOf(new Date(...bizMonth.split('-').map((v,i)=>i?Number(v)-1:Number(v)),15))) : thisSun);
+  sEdit = it ? Object.assign({}, it) : {id:null, name:'', icon:'box', cost:0, buy:presetDay||defBuy, src:'revolut', fromPay:0, sold:false, price:0, soldOn:''};
+  if(sell){ sEdit.sold=true; sEdit.soldOn = presetDay || sEdit.soldOn || ymd(new Date()); }
+  $('#stTitle').textContent = it ? (sell ? 'Sold! For how much?' : 'Edit item') : 'I bought an item';
+  $('#stName').value = sEdit.name; $('#stCost').value = sEdit.cost ? String(sEdit.cost).replace('.',',') : '';
+  $('#stBuy').value = sEdit.buy; $('#stPrice').value = sEdit.price ? String(sEdit.price).replace('.',',') : ''; $('#stSoldOn').value = sEdit.soldOn || ymd(new Date());
+  $('#stDelete').hidden = !it;
+  renderStockSheet(); showSheet($('#stockSheet'));
+  setTimeout(()=>{ (sell ? $('#stPrice') : (it ? $('#stName') : $('#stName'))).focus({preventScroll:true}); }, 280);
+}
+function renderStockSheet(){
+  const e=sEdit;
+  $('#stockSheet').style.setProperty('--c', CATS.business.color);
+  $('#stIcons').innerHTML = STOCK_ICONS.map(n=>`<button class="emo ${n===e.icon?'on':''}" data-si="${n}" aria-label="${n}">${ic(n)}</button>`).join('');
+  $('#stSrc').innerHTML = `<button class="seg ${e.src==='revolut'?'on':''}" data-src="revolut">Vinted money</button><button class="seg ${e.src==='pay'?'on':''}" data-src="pay">My pay</button><button class="seg ${e.src==='both'?'on':''}" data-src="both">Both</button>`;
+  $('#stBothRow').hidden = e.src!=='both';
+  $('#stFromPay').value = e.fromPay ? String(e.fromPay).replace('.',',') : '';
+  $('#stSoldSw').classList.toggle('on', e.sold);
+  $('#stSoldBox').hidden = !e.sold;
+}
+function readStock(){ const e=sEdit; e.name=$('#stName').value.trim(); const c=parseAmt($('#stCost').value); e.cost=c>=0?c:0; e.buy=$('#stBuy').value||e.buy; const p=parseAmt($('#stPrice').value); e.price=p>=0?p:0; const fp=parseAmt($('#stFromPay').value); e.fromPay=fp>=0?fp:0; e.soldOn=$('#stSoldOn').value||''; }
+async function saveStockItem(){
+  readStock(); const e=sEdit;
+  if(!(e.cost>0)){ const w=$('#stCostRow'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); return; }
+  if(e.sold && !(e.price>=0 && $('#stPrice').value.trim()!=='')){ const w=$('#stSoldBox'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); return; }
+  if(!e.sold){ e.price=0; e.soldOn=''; }
+  if(e.src!=='both') e.fromPay=0; else e.fromPay=Math.min(e.fromPay,e.cost);
+  const old = e.id ? stock.items.find(i=>i.id===e.id) : null;
+  const rec = Object.assign({}, e, {id: e.id || uid()});
+  if(old) stock.items[stock.items.indexOf(old)] = rec; else stock.items.push(rec);
+  closeSheet(); saveStock();
+  await syncBudget(old ? Object.assign({},old) : null, rec);
+  bizMonth = keyOf(fromYmd(rec.buy));
+  await renderBusiness();
+  if(stockReturnDay) openBizDay(stockReturnDay);
+  toast(rec.sold ? `Sold ${rec.name||'item'}: ${(rec.price-rec.cost)>=0?'+':'−'}${fmt(Math.abs(rec.price-rec.cost))} profit ✿` : `${rec.name||'Item'} added ✿`);
+}
+async function deleteStockItem(){
+  const old = stock.items.find(i=>i.id===sEdit.id); if(!old) return;
+  stock.items = stock.items.filter(i=>i!==old); closeSheet(); saveStock();
+  await syncBudget(old, null); await renderBusiness(); if(stockReturnDay) openBizDay(stockReturnDay);
+  toast(`Removed ${old.name||'item'}`, 'Undo', async ()=>{ stock.items.push(old); saveStock(); await syncBudget(null, old); renderBusiness(); });
+}
+$('#stockSheet').addEventListener('click', e=>{
+  const i=e.target.closest('[data-si]'); if(i){ readStock(); sEdit.icon=i.dataset.si; renderStockSheet(); return; }
+  const s=e.target.closest('[data-src]'); if(s){ readStock(); sEdit.src=s.dataset.src;
+    if(sEdit.src==='both' && !sEdit.fromPay && lastBalCache!==null && sEdit.cost>0) sEdit.fromPay = r2(Math.max(0, sEdit.cost - lastBalCache));
+    renderStockSheet(); return; }
+});
+$('#stSoldSw').onclick = ()=>{ readStock(); sEdit.sold=!sEdit.sold; if(sEdit.sold && !$('#stSoldOn').value) $('#stSoldOn').value=ymd(new Date()); renderStockSheet(); if(sEdit.sold) $('#stPrice').focus(); };
+$('#stSave').onclick = saveStockItem;
+$('#stDelete').onclick = deleteStockItem;
+$('#stockSheet').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveStockItem(); } });
+
+async function openBal(){
+  bizKey = NOW_KEY;
+  const d = NOW_KEY===curKey ? data : sanitize(await Store.load(NOW_KEY));
+  let last = d.bizBalance;
+  if(last===null){ const all=await Store.loadAll(); const ks=Object.keys(all).filter(k=>k<=NOW_KEY).sort().reverse(); for(const k of ks){ const x=sanitize(all[k]); if(x.bizBalance!==null){ last=x.bizBalance; break; } } }
+  $('#bizSub').textContent = 'How much is in your business account right now?';
+  $('#bizAmount').value = last!==null ? String(last).replace('.',',') : '';
+  showSheet($('#bizSheet')); setTimeout(()=>{ $('#bizAmount').focus({preventScroll:true}); $('#bizAmount').select(); }, 280);
+}
+async function saveEarn(){
+  const raw=$('#bizAmount').value.trim(), v = parseAmt(raw);
+  if(raw==='' || !isFinite(v)){ const w=$('#bizWrap'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); return; }
+  closeSheet();
+  const today = ymd(new Date());
+  if(bizKey===curKey){ data.bizBalance=v; data.bizBalanceAt=today; commit(); }
+  else { const d=sanitize(await Store.load(bizKey)); d.bizBalance=v; d.bizBalanceAt=today; Store.save(bizKey,d); }
+  renderBusiness(); toast(`Revolut balance saved: ${fmt(v)} ✿`);
+}
+$('#bizSave').onclick = saveEarn;
+$('#bizSheet').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveEarn(); } });
+$('#bizView').addEventListener('click', async e=>{
+  const bv=e.target.closest('[data-bview]'); if(bv){ bizView=bv.dataset.bview; try{ localStorage.setItem('moneydiary-bizview', bizView); }catch(_){} renderBusiness(); return; }
+  const wc=e.target.closest('[data-wchart]'); if(wc){ const ws=wc.dataset.wchart; bizMonth=keyOf(addDays(fromYmd(ws),3)); bizView='list'; try{ localStorage.setItem('moneydiary-bizview','list'); }catch(_){} await renderBusiness(); const el=document.getElementById('wk-'+ws); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const cn=e.target.closest('[data-cnav]'); if(cn){ const d=Number(cn.dataset.cnav); bizMonth=shiftKey(bizMonth, d); renderBusiness(d); return; }
+  const bd=e.target.closest('[data-bday]'); if(bd){ openBizDay(bd.dataset.bday); return; } if(false){ const ws=ymd(sundayOf(fromYmd(bd.dataset.bday))); bizView='list'; try{ localStorage.setItem('moneydiary-bizview','list'); }catch(_){} await renderBusiness(); const el=document.getElementById('wk-'+ws); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const w=e.target.closest('[data-wnav]'); if(w){ bizWeek=ymd(addDays(fromYmd(bizWeek), Number(w.dataset.wnav))); renderBusiness(); return; }
+  const g=e.target.closest('[data-wgo]'); if(g){ bizWeek=g.dataset.wgo; renderBusiness(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  const sell=e.target.closest('[data-ssell]'); if(sell){ openStock(sell.dataset.ssell, true); return; }
+  const ed=e.target.closest('[data-sedit]'); if(ed){ openStock(ed.dataset.sedit, false); return; }
+  const a=e.target.closest('[data-bact]'); if(!a) return;
+  const t=a.dataset.bact;
+  if(t==='bal') openBal();
+  else if(t==='buy') openStock(null, false);
+  else if(t==='other'){ setTab('budget'); if(curKey!==NOW_KEY) await goMonth(NOW_KEY); openSheet({cat:'business'}); }
+});
+
+setTimeout(movePill, 50);
+
 /* ---------- theme ---------- */
 const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 function applyTheme(t){
@@ -1498,9 +2044,11 @@ refreshPayHint();
   if(ok){
     setSync('','☁︎ synced');
     const s = await Store.loadSettings();
-    if(s && s.pay && typeof s.pay==='object'){ PAY=Object.assign({}, PAY_DEFAULT, s.pay); try{ localStorage.setItem('moneydiary-settings', JSON.stringify(settingsObj())); }catch(e){} }
+    if(s && s.pay && typeof s.pay==='object'){ PAY=migratePay(Object.assign({}, PAY_DEFAULT, s.pay)); try{ localStorage.setItem('moneydiary-settings', JSON.stringify(settingsObj())); }catch(e){} }
     if(s && s.payday){ PAYDAY=Math.min(31,Math.max(1,Number(s.payday)||1)); PAYDAY_SET=true; try{ localStorage.setItem('moneydiary-settings', JSON.stringify(settingsObj())); }catch(e){}
       const nk=currentKey(); if(nk!==NOW_KEY && curKey===NOW_KEY){ NOW_KEY=nk; curKey=nk; } else NOW_KEY=nk; }
+    if(!(s && s.pay && s.pay.mig3)){ PAYDAY=15; PAYDAY_SET=true; PAY.mig3=true; NOW_KEY=currentKey(); curKey=NOW_KEY; Store.saveSettings(settingsObj()); }
+    payKey = curWorkKey();
     goMonth(curKey);
   }
   else setSync('','on this device');
