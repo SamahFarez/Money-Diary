@@ -22,6 +22,10 @@ jobs:
       - run: npx cap add android
       - run: npx capacitor-assets generate --android --iconBackgroundColor '#e9b8f0' --iconBackgroundColorDark '#2b1d44' --splashBackgroundColor '#ffe2f1' --splashBackgroundColorDark '#21142f'
       - run: npx cap sync android
+      - run: mkdir -p ~/.android && cp keystore/debug.keystore ~/.android/debug.keystore
+      - name: Use the same signing key every time
+        run: |
+          echo 'android { signingConfigs { debug { storeFile file("${rootDir}/../keystore/debug.keystore"); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" } } }' >> android/app/build.gradle
       - run: chmod +x android/gradlew
       - run: cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
