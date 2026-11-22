@@ -1,19 +1,24 @@
 # Money Diary ✿
 
-Monthly budget (salary, spending, what remains), pay estimate with daily
-hours, and savings — pink & blue, light and dark mode, works offline.
+Monthly budget, pay estimate, business tracker and savings — pink & blue,
+light and dark mode, works offline.
+
+## Files
+- `www/index.html` — the whole app
+- `assets/` — app icon and splash screen
+- `keystore/debug.keystore` — the app's signing key. Keep it in the repo:
+  every APK is signed with it, so new versions install over the old one.
+- `.github/workflows/build.yml` — the GitHub build (create it separately)
 
 ## Build the APK on GitHub
-1. Upload these files to the root of your repository:
-   `package.json`, `capacitor.config.json`, `www/`, `assets/`, `README.md`.
-2. Create `.github/workflows/build.yml` (Add file → Create new file) and
-   paste the build.yml content.
-3. Open the **Actions** tab and wait for the green check (3–6 min).
-4. Open the run → **Artifacts** → download **MoneyDiary-apk**, unzip,
-   install `app-debug.apk` on your phone.
+1. Upload `package.json`, `capacitor.config.json`, `www/`, `assets/`,
+   `keystore/` and `README.md` to the root of the repository.
+2. Create `.github/workflows/build.yml` and paste the build.yml content.
+3. Open **Actions**, wait for the green check, download **MoneyDiary-apk**.
 
-To update the app later, replace only `www/index.html` — the build runs
-again automatically.
+To update the app later, replace only `www/index.html`.
 
-Your data is stored on the phone inside the app. Uninstalling the app
-deletes it.
+## Your data
+Your data is stored on the phone. Before uninstalling, tap the shield
+button at the top → **Copy my backup** and keep the text. After
+installing, tap the shield → paste → **Restore this backup**.
