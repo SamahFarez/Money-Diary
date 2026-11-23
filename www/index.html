@@ -732,6 +732,26 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
 .bkrem b{display:block;font-size:14.5px}
 .bkrem small{display:block;font-size:12px;font-weight:700;color:var(--ink3)}
 .bkrem em{font-style:normal;font-family:Fredoka;font-size:20px;color:var(--ink3)}
+
+.sofar{margin-top:12px;padding:11px 14px 12px;border-radius:16px;background:color-mix(in srgb,var(--card) 93%,var(--ink) 4%);border:1px solid var(--cardb)}
+:root[data-theme="dark"] .sofar{background:rgba(255,255,255,.04)}
+.sft{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sft span{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14px}
+.sft span .ic{font-size:16px;stroke:var(--acc)}
+.sft b{font-family:Fredoka;font-weight:600;font-size:22px}
+.sofar small{display:block;font-size:12px;font-weight:700;color:var(--ink3);margin-top:1px}
+.sfbar{display:block;height:6px;border-radius:99px;background:color-mix(in srgb,var(--card) 85%,var(--ink) 10%);margin-top:8px;overflow:hidden}
+.sfbar i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.pausebox{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 14px;border-radius:16px;background:#fdf1dc;color:#7a5a1f;font-size:13.5px;font-weight:700}
+.pausebox .ic{font-size:18px;stroke:#c99a3c;flex:none}
+.pausebox small{display:block;font-size:12px;opacity:.8}
+:root[data-theme="dark"] .pausebox{background:rgba(209,167,92,.14);color:#e9cf9a}
+.cc.s-paused{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--card) 90%,var(--ink) 8%) 0 5px,transparent 5px 10px)!important;color:var(--ink3)!important}
+.cc.s-paused small{font-size:9px;text-transform:uppercase}
+.prow2{margin-top:7px;padding:4px 0 2px;border-top:1px dashed var(--cardb)}
+.pnote2{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink3);margin:6px 4px 0}
+.pdel{font-size:12.5px;font-weight:800;color:#d0566f}
+.ksf{color:var(--acc)!important;font-weight:800!important}
 </style>
 </head>
 <body>
@@ -740,7 +760,7 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
 
 <main class="app">
   <header class="top">
-    <div class="brand">Money Diary <span>✿</span> <small class="ver">v1.25</small></div>
+    <div class="brand">Money Diary <span>✿</span> <small class="ver">v1.26</small></div>
     <div class="top-r"><div class="sync" id="sync">on this device</div><button class="themebtn" id="backupBtn" aria-label="Backup my data"><svg class="ic g" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></button><button class="themebtn" id="themeBtn" aria-label="Switch light or dark mode"></button></div>
   </header>
 
@@ -860,6 +880,9 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
   <div class="opts" id="psContract"></div>
   <div class="frow"><span>I'm paid on the</span><span class="fin"><input id="psPayday" inputmode="numeric"> of the month</span></div>
   <div class="frow"><span>Started on</span><span class="fin"><input type="date" id="psSince"></span></div>
+  <div class="label">Contract paused</div>
+  <div id="psPauses"></div>
+  <button class="ghost" id="psAddPause" style="width:100%;margin-top:7px">＋ Pause my contract</button>
   <div class="label">Gross pay</div>
   <div class="segs" id="psMode"></div>
   <div class="frow" id="psPctRow"><span>Percent of the SMIC</span><span class="fin"><input id="psPct" inputmode="decimal"> %</span></div>
@@ -1721,7 +1744,8 @@ const CONTRACTS = {
   pro:{label:'Regular contract', sub:'contrat pro, CDD, CDI…', thr:0, csg:true},
 };
 const PAY_DEFAULT = {cycle:'calendar', since:'2026-10-23', contract:'appr25', mode:'pct', pct:65, gross:1213.56, weekly:35, start:'09:00', end:'17:00', brk:60, mutuelle:0, other:0, paidWhen:'auto'};
-function migratePay(p){ if(!p.mig2){ p.cycle='calendar'; p.paidWhen='next'; if(!/^\d{4}-\d{2}-\d{2}$/.test(p.since||'')) p.since='2026-10-23'; p.mig2=true; } return p; }
+function cleanPauses(p){ const ok=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||''); p.pauses = Array.isArray(p.pauses) ? p.pauses.filter(x=>x&&ok(x.from)).map(x=>({from:x.from, to:ok(x.to)?x.to:''})) : []; return p; }
+function migratePay(p){ cleanPauses(p); if(!p.mig2){ p.cycle='calendar'; p.paidWhen='next'; if(!/^\d{4}-\d{2}-\d{2}$/.test(p.since||'')) p.since='2026-10-23'; p.mig2=true; } return p; }
 let PAY = (()=>{ try{ return migratePay(Object.assign({}, PAY_DEFAULT, JSON.parse(localStorage.getItem('moneydiary-settings')||'{}').pay||{})); }catch(e){ return Object.assign({}, PAY_DEFAULT); } })();
 const settingsObj = () => ({payday: PAYDAY_SET ? PAYDAY : null, pay: PAY});
 if(!PAY.mig3){   // one-time fix: paid on the 15th
@@ -1779,17 +1803,20 @@ function sanitizeWork(d){
 function computeMonth(k, work){
   const [rs,re]=workRange(k), today=ymd(new Date()), DH=dailyH();
   const gk=keyOf(rs), grossFull=grossFor(gk), sm=smicFor(gk), hourly=grossFull/monthlyH(), since=PAY.since||'';
-  let gross=grossFull, totalWD=0, preWD=0;
+  let gross=grossFull, totalWD=0, preWD=0, pausedWD=0, elapsedWD=0, unpaidSoFarH=0;
+  const pauses = (PAY.pauses||[]).filter(p=>p.from);
+  const isPaused = key => pauses.some(p => key>=p.from && (!p.to || key<=p.to));
   const days=[]; const weeks=[]; let wk=null;
   let worked=0, expected=0, unpaidH=0, notFilled=0, otHours=0, otPay=0;
   for(let dt=new Date(rs.getFullYear(),rs.getMonth(),rs.getDate()); dt<=re; dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
     const d=dt.getDate(), mo=dt.getMonth(), key=ymd(dt), dow=dt.getDay(), weekend=dow===0||dow===6, isHol=frHolidays(dt.getFullYear()).has(key);
     const rec=work.days[key];
     const before = since && key<since;
-    if(!weekend){ totalWD++; if(before) preWD++; }
-    let status = before ? 'before' : rec ? rec.s : (weekend ? 'weekend' : isHol ? 'holiday' : 'auto');
+    const paused = !before && isPaused(key);
+    if(!weekend){ totalWD++; if(before) preWD++; else if(paused) pausedWD++; else if(key<=today) elapsedWD++; }
+    let status = before ? 'before' : paused ? 'paused' : rec ? rec.s : (weekend ? 'weekend' : isHol ? 'holiday' : 'auto');
     let h=0, counted=0, live=false;
-    if(!weekend && !before) expected+=DH;
+    if(!weekend && !before && !paused) expected+=DH;
     if(status==='work'){
       const a=toMin(rec.in), b=toMin(rec.out);
       if(a!==null && b!==null){ let t=b-a; if(t<0) t+=1440; h=Math.max(0,(t-(rec.brk||0))/60); counted=h; }
@@ -1798,10 +1825,10 @@ function computeMonth(k, work){
       worked+=h;
     } else if(status==='school'){ h=DH; counted=DH; worked+=DH; }
     else if(status==='leave' || status==='holiday'){ counted = weekend?0:DH; }
-    else if(status==='sick' || status==='absent'){ if(!weekend){ unpaidH+=DH; } }
+    else if(status==='sick' || status==='absent'){ if(!weekend){ unpaidH+=DH; if(key<=today) unpaidSoFarH+=DH; } }
     else if(status==='auto'){ counted=DH; if(key<today) notFilled++; }
     if(!wk || dow===1){ wk={start:key, days:[], counted:0, limit:0}; weeks.push(wk); }
-    if(!weekend && !before && status!=='sick' && status!=='absent') wk.limit+=DH;
+    if(!weekend && !before && !paused && status!=='sick' && status!=='absent') wk.limit+=DH;
     else if(!weekend) wk.limit+=0;
     wk.counted+=counted;
     const day={key, d, mo, dow, weekend, isHol, status, rec, h, live};
@@ -1813,7 +1840,7 @@ function computeMonth(k, work){
     otPay += hourly*(Math.min(over,8)*1.25 + Math.max(0,over-8)*1.5);
   }
   const C=CONTRACTS[PAY.contract]||CONTRACTS.appr25;
-  const ratio = totalWD ? (totalWD-preWD)/totalWD : 1;
+  const ratio = totalWD ? (totalWD-preWD-pausedWD)/totalWD : 1;
   gross = r2(grossFull*ratio);
   const absDeduct=Math.min(gross, unpaidH*hourly);
   const base=Math.max(0,gross-absDeduct), thr=C.thr*sm.v*ratio;
@@ -1821,7 +1848,14 @@ function computeMonth(k, work){
   const csg=C.csg ? CSG_RATE*CSG_BASE*Math.max(0,base+otPay-thr) : 0;
   const mut=Number(PAY.mutuelle)||0, other=Number(PAY.other)||0;
   const net=base+otPay-soc-csg-mut-other;
-  return {k, rs, re, grossFull, ratio, totalWD, preWD, since, gross, smic:sm.v, smicEst:sm.est, hourly, days, weeks, worked, expected, unpaidH, absDeduct, otHours, otPay, soc, csg, mut, other, net:r2(net), notFilled, C};
+  // earned so far: only the days up to today
+  const er = totalWD ? elapsedWD/totalWD : 0;
+  const sfBase = Math.max(0, grossFull*er - unpaidSoFarH*hourly), sfThr = C.thr*sm.v*er;
+  const sfNet = sfBase + otPay - SOC_RATE*Math.max(0,sfBase-sfThr) - (C.csg ? CSG_RATE*CSG_BASE*Math.max(0,sfBase+otPay-sfThr) : 0) - (mut+other)*er;
+  const paidDays = totalWD-preWD-pausedWD;
+  const soFar = {net:r2(Math.max(0,sfNet)), gross:r2(sfBase), days:elapsedWD - Math.round(unpaidSoFarH/DH), of:paidDays, inMonth: today>=ymd(rs) && today<=ymd(re), ended: today>ymd(re)};
+  const pausedNow = pauses.find(p => today>=p.from && (!p.to || today<=p.to)) || null;
+  return {k, rs, re, grossFull, ratio, totalWD, preWD, pausedWD, soFar, pausedNow, since, gross, smic:sm.v, smicEst:sm.est, hourly, days, weeks, worked, expected, unpaidH, absDeduct, otHours, otPay, soc, csg, mut, other, net:r2(net), notFilled, C};
 }
 
 /* ---------- state ---------- */
@@ -1870,9 +1904,11 @@ function renderPayTab(dir){
     <div class="hero-top"><span class="hero-k">estimated net pay</span><button class="badge gear" data-pact="settings">${ic('file')}${R.C.label} ✎</button></div>
     <div class="hero-big">${fmt(R.net)}</div>
     <div class="hero-math">${fmt(R.gross)} gross − ${fmt(taken+R.mut+R.other)} taken off${R.otPay?` + ${fmt(R.otPay)} extra`:''}</div>
+    ${R.pausedNow ? `<div class="pausebox">${ic('alert')}<span><b>Contract paused</b> since ${dshort(new Date(R.pausedNow.from+'T12:00:00'))}${R.pausedNow.to?' until '+dshort(new Date(R.pausedNow.to+'T12:00:00')):' · end not decided'}<small>these days are not paid</small></span></div>` : ''}
+    ${R.soFar.inMonth ? `<div class="sofar"><div class="sft"><span>${ic('briefcase')}Earned so far</span><b>${fmt(R.soFar.net)}</b></div><small>if you stopped today · ${R.soFar.days} of ${R.soFar.of} paid days done</small><span class="sfbar"><i style="width:${R.soFar.of?Math.min(100,R.soFar.days/R.soFar.of*100):0}%"></i></span></div>` : ''}
     <button class="detbtn" data-pact="details">${payDetails?'Hide details ▴':'Details ▾'}</button>
     <div class="pbreak" ${payDetails?'':'hidden'}>
-      ${R.ratio<1 ? payRow(`Gross · from ${dshort(new Date(R.since+'T12:00:00'))} (${R.totalWD-R.preWD} of ${R.totalWD} days)`, R.gross, '') : payRow('Gross pay'+(PAY.mode==='pct'?` · ${PAY.pct}% of SMIC`:''), R.gross, '')}
+      ${R.ratio<1 ? payRow(`Gross · ${R.totalWD-R.preWD-R.pausedWD} of ${R.totalWD} days${R.preWD?' (from '+dshort(new Date(R.since+'T12:00:00'))+')':''}${R.pausedWD?' · '+R.pausedWD+' paused':''}`, R.gross, '') : payRow('Gross pay'+(PAY.mode==='pct'?` · ${PAY.pct}% of SMIC`:''), R.gross, '')}
       ${R.otPay? payRow(`Extra hours · ${hm(R.otHours)}`, R.otPay, '+') : ''}
       ${R.absDeduct? payRow(`Unpaid absences · ${hm(R.unpaidH)}`, R.absDeduct, '−') : ''}
       ${payRow('Pension contributions', R.soc, '−')}
@@ -1917,10 +1953,11 @@ function renderPayTab(dir){
       else if(st==='holiday') sub='holiday';
       else if(st==='sick') sub='sick';
       else if(st==='absent') sub='absent';
+      else if(st==='paused') sub='paused';
       else if(st==='before') sub='';
       const S = STATUSES[st];
       const firstOfMo = d.d===1 || d.key===R.days[0].key;
-      cells += `<button class="cc s-${st} ${past?'past':''} ${d.key===today?'today':''} ${d.live?'live':''}" ${st==='before'?'disabled':`data-day="${d.key}"`} ${S?`style="--c:${S.color}"`:''}>${firstOfMo?`<i class="mlab">${SHORT[d.mo]}</i>`:''}<b>${d.d}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+      cells += `<button class="cc s-${st} ${past?'past':''} ${d.key===today?'today':''} ${d.live?'live':''}" ${st==='before'||st==='paused'?'disabled':`data-day="${d.key}"`} ${S?`style="--c:${S.color}"`:''}>${firstOfMo?`<i class="mlab">${SHORT[d.mo]}</i>`:''}<b>${d.d}</b>${sub?`<small>${sub}</small>`:''}</button>`;
     }
     const used = new Set(R.days.map(d=>d.status));
     const legend = Object.entries(STATUSES).filter(([k])=>used.has(k)||k==='work').map(([k,S])=>`<span class="lgc" style="--c:${S.color}"><i></i>${S.label}</span>`).join('')
@@ -1941,10 +1978,11 @@ function renderPayTab(dir){
       else if(d.status==='auto'){ sub = d.key<today ? 'not filled · counted as usual' : 'usual day'; right=''; }
       else if(d.status==='weekend'){ sub='weekend'; right=''; }
       else if(d.status==='before'){ sub='before you started'; right=''; }
+      else if(d.status==='paused'){ sub='not paid'; right=''; }
       else { sub = d.status==='holiday'?'paid':d.status==='leave'?'paid':'unpaid'; right=''; }
       html += `<button class="dayrow ${d.status} ${d.key===today?'is-today':''}" data-day="${d.key}" style="--c:${S?S.color:'#c9b8e0'}">
         <span class="dnum"><small>${WD[d.dow]}</small>${d.d}</span>
-        <span class="dtxt"><b>${S?S.label:(d.status==='weekend'?'Weekend':d.status==='before'?'Not started':'Workday')}</b><small>${sub}</small></span>
+        <span class="dtxt"><b>${S?S.label:(d.status==='weekend'?'Weekend':d.status==='before'?'Not started':d.status==='paused'?'Contract paused':'Workday')}</b><small>${sub}</small></span>
         <span class="dh">${right}</span>
         ${S?`<span class="dic">${ic(S.icon)}</span>`:''}
       </button>`;
@@ -1992,6 +2030,7 @@ function renderPaySet(){
   $('#psPctHint').textContent = `= ${fmt(r2(smicFor(payKey).v*(parseAmt($('#psPct').value)||0)/100))} gross in ${monthName(payKey)}`;
   $('#psPayday').value=e._payday||PAYDAY;
   $('#psSince').value=e.since||'';
+  renderPauses();
   $('#psWeekly').value=e.weekly; $('#psStart').value=e.start; $('#psEnd').value=e.end; $('#psBrk').value=e.brk;
   $('#psMut').value = e.mutuelle ? String(e.mutuelle).replace('.',',') : ''; $('#psOther').value = e.other ? String(e.other).replace('.',',') : '';
   const same = e.paidWhen==='same' || (e.paidWhen==='auto' && PAYDAY_SET && PAYDAY>=20);
@@ -2007,6 +2046,7 @@ function readPaySet(){
   e.weekly = Math.max(1, Math.min(60, parseAmt($('#psWeekly').value)||35));
   e.start=$('#psStart').value||'09:00'; e.end=$('#psEnd').value||'17:00'; e.brk=Math.max(0,Number($('#psBrk').value)||0);
   e.since = $('#psSince').value||'';
+  readPauses();
   { const pd=Math.round(parseAmt($('#psPayday').value)); e._payday = pd>=1&&pd<=31 ? pd : PAYDAY; }
   e.mutuelle = Math.max(0, parseAmt($('#psMut').value)||0); e.other = Math.max(0, parseAmt($('#psOther').value)||0);
 }
@@ -2020,6 +2060,20 @@ async function savePaySet(){
   renderPayTab(); renderHero(); refreshPayHint();
   toast('Pay settings saved ✿');
 }
+
+function renderPauses(){
+  const ps = pEdit.pauses||[];
+  $('#psPauses').innerHTML = ps.length ? ps.map((p,i)=>`<div class="prow2" data-pi="${i}">
+      <div class="frow"><span>Paused from</span><span class="fin"><input type="date" class="pfrom" value="${p.from||''}"></span></div>
+      <div class="frow"><span>Until</span><span class="fin"><input type="date" class="pto" value="${p.to||''}"></span></div>
+      <div class="pnote2">${p.to?'':'No end date yet: leave “Until” empty.'}<button class="pdel" data-pdel="${i}">Remove</button></div></div>`).join('')
+    : `<p class="hint" style="margin:4px 0 0;text-align:left">If your contract is suspended (for example while waiting for a work permit), add the dates: those days won't be paid.</p>`;
+}
+function readPauses(){
+  pEdit.pauses = [...document.querySelectorAll('#psPauses .prow2')].map(r=>({from:r.querySelector('.pfrom').value||'', to:r.querySelector('.pto').value||''})).filter(p=>p.from).map(p=>({from:p.from, to: p.to && p.to>=p.from ? p.to : ''}));
+}
+$('#psAddPause').onclick = ()=>{ readPaySet(); pEdit.pauses = (pEdit.pauses||[]).concat([{from:ymd(new Date()), to:''}]); renderPauses(); };
+$('#psPauses').addEventListener('click', e=>{ const d=e.target.closest('[data-pdel]'); if(d){ readPaySet(); pEdit.pauses.splice(Number(d.dataset.pdel),1); renderPauses(); } });
 
 /* ---------- actions ---------- */
 function clockIn(){ const k=ymd(new Date()); work.days[k]={s:'work', in:nowHM(), out:'', brk:PAY.brk}; commitWork(); toast(`Clocked in at ${work.days[k].in}`); }
@@ -2508,7 +2562,7 @@ async function renderHome(){
   const [ps,pe] = periodOf(NOW_KEY);
   // next pay
   const wk = curWorkKey(), bk = budgetKeyFor(wk);
-  let net=0; try{ const w = mergeWork(await Promise.all(monthsIn(wk).map(mk=>Store.load('w:'+mk)))); net = computeMonth(wk, w).net; }catch(e){}
+  let net=0, sofar=null, pausedNow=null; try{ const w = mergeWork(await Promise.all(monthsIn(wk).map(mk=>Store.load('w:'+mk)))); const RR = computeMonth(wk, w); net = RR.net; sofar = RR.soFar.inMonth ? RR.soFar.net : null; pausedNow = RR.pausedNow; }catch(e){}
   const payOn = periodOf(bk)[0];
   // business
   await loadStock();
@@ -2533,7 +2587,7 @@ async function renderHome(){
   </div>
   ${donut ? `<div data-go="budget">${donut}</div>` : ''}${donut ? '' : `<button class="card hempty" data-go="budget">${ic('palette','g')} Add your first expenses to see where your money goes</button>`}
   <div class="kpis k3">
-    <button class="kpi" data-go="pay"><small>Next pay</small><b>${fmt(net)}</b><i>on ${dshort(payOn)}</i></button>
+    <button class="kpi" data-go="pay"><small>Next pay</small><b>${fmt(net)}</b><i>on ${dshort(payOn)}${pausedNow?' · paused':''}</i>${sofar!==null?`<i class="ksf">${fmt(sofar)} earned so far</i>`:''}</button>
     <button class="kpi" data-go="biz"><small>Business</small><b class="${bp>=0?'up':'dn'}">${pm(bp)}</b><i>${bn} sold · ${forSale} for sale</i></button>
     <button class="kpi" data-go="savings"><small>${GH.goal?'Goal '+GH.y:'Saved'}</small><b>${GH.goal?GH.pct+'%':fmt(saved)}</b><i>${GH.goal?fmt(GH.s)+' of '+fmt(GH.goal):'in total'}</i>${GH.goal?`<span class="kbar"><i style="width:${GH.pct}%"></i></span>`:''}</button>
   </div>`;
