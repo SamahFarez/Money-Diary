@@ -704,6 +704,34 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
 .salary.empty{background:var(--card)!important;border:1.5px dashed var(--acc)!important}
 .endbox.neg{background:#fbe3e8!important}
 :root[data-theme="dark"] .endbox.neg{background:rgba(230,110,140,.15)!important}
+
+/* ---------- savings goal ---------- */
+.goal{margin-top:12px;padding:14px 16px 14px}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ghead>span{display:inline-flex;align-items:center;gap:7px;font-family:Fredoka;font-weight:600;font-size:17px}
+.gnav{display:flex;align-items:center;gap:4px;font-weight:800;font-size:13.5px;color:var(--ink2)}
+.gn{width:28px;height:28px;border-radius:50%;border:1px solid var(--cardb);font-weight:800;color:var(--ink2)}
+.gnums{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+.gnums b{font-family:Fredoka;font-weight:600;font-size:28px}
+.gnums span{font-weight:700;color:var(--ink2);font-size:14px;flex:1}
+.gnums em{font-style:normal;font-family:Fredoka;font-weight:600;font-size:18px;color:var(--acc)}
+.gbar{position:relative;height:12px;border-radius:99px;background:color-mix(in srgb,var(--card) 88%,var(--ink) 8%);overflow:hidden;margin-top:8px}
+.gbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--acc)}
+.gbar u{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--acc) 35%,transparent) 0 4px,transparent 4px 8px)}
+.goal.done .gbar i{background:#5bae8c}
+.goal.done .gnums em{color:#4f9c7d}
+.gtxt{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--ink2);line-height:1.45}
+.gtxt b{color:var(--ink)}
+.goal .primary{margin-top:12px}
+.gedit{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:8px 12px}
+.kbar{display:block;height:5px;border-radius:99px;background:color-mix(in srgb,var(--card) 85%,var(--ink) 10%);margin-top:6px;overflow:hidden}
+.kbar i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.bkrem{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:12px 14px;text-align:left}
+.bkrem .ic{font-size:20px;flex:none}
+.bkrem span{flex:1}
+.bkrem b{display:block;font-size:14.5px}
+.bkrem small{display:block;font-size:12px;font-weight:700;color:var(--ink3)}
+.bkrem em{font-style:normal;font-family:Fredoka;font-size:20px;color:var(--ink3)}
 </style>
 </head>
 <body>
@@ -712,7 +740,7 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
 
 <main class="app">
   <header class="top">
-    <div class="brand">Money Diary <span>✿</span> <small class="ver">v1.24</small></div>
+    <div class="brand">Money Diary <span>✿</span> <small class="ver">v1.25</small></div>
     <div class="top-r"><div class="sync" id="sync">on this device</div><button class="themebtn" id="backupBtn" aria-label="Backup my data"><svg class="ic g" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></button><button class="themebtn" id="themeBtn" aria-label="Switch light or dark mode"></button></div>
   </header>
 
@@ -745,6 +773,15 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
   <div id="bizView" hidden></div>
   <div id="savingsView" hidden></div>
 </main>
+
+<div class="sheet" id="goalSheet" role="dialog" aria-modal="true" aria-labelledby="goalTitle">
+  <div class="grab"></div>
+  <h2 id="goalTitle">My savings goal</h2>
+  <p class="sal-sub">How much do you want to put aside this year?</p>
+  <label class="amount-field" id="goalWrap"><span>€</span><input id="goalAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <div class="nchips" id="goalChips" style="justify-content:center"></div>
+  <div class="sheet-actions"><button class="ghost danger" id="goalDel">Remove</button><button class="primary" id="goalSave">Save ✿</button></div>
+</div>
 
 <div class="sheet" id="rulesSheet" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
   <div class="grab"></div>
@@ -1227,6 +1264,7 @@ async function renderSavings(){
     <div class="sv-sub">${perMonth.filter(x=>x[1]>0).length} month${perMonth.filter(x=>x[1]>0).length===1?'':'s'} of putting money aside ✿</div>
     <div class="sv-row"><div><small>This month</small><b>${fmt(thisMonth)}</b></div><div><small>Ticked as saved</small><b>${fmt(ticked)}</b></div></div>
   </section>`;
+  html += goalCardHTML(goalInfo(all, goalYear));
   if(!total){
     html += `<div class="empty"><div class="big">${ic('gem')}</div><h3>No savings yet</h3><p>In “My month”, add an item and choose Savings. It comes out of your salary and shows up here.</p><div class="btns"><button class="primary" data-act="add-save">+ Save something this month</button></div></div>`;
   } else {
@@ -1611,6 +1649,8 @@ $('#lists').addEventListener('click', e=>{
   const fg = e.target.closest('.item-fg'); if(fg && !suppressTap){ openSheet({id: fg.parentElement.dataset.id}); }
 });
 $('#savingsView').addEventListener('click', e=>{
+  const gy=e.target.closest('[data-gy]'); if(gy){ goalYear+=Number(gy.dataset.gy); renderSavings(); return; }
+  const gs=e.target.closest('[data-goal]'); if(gs){ openGoal(); return; }
   const m = e.target.closest('[data-month]'); if(m){ setTab('budget'); filter='save'; goMonth(m.dataset.month, m.dataset.month>curKey?1:-1); return; }
   const a = e.target.closest('[data-act="add-save"]'); if(a){ setTab('budget'); if(curKey!==NOW_KEY) goMonth(NOW_KEY); openSheet({cat:'save'}); }
 });
@@ -2399,6 +2439,61 @@ $('#themeBtn').onclick = ()=>{
 try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e=>{ let saved=null; try{ saved=localStorage.getItem('moneydiary-theme'); }catch(_){} if(!saved) applyTheme(e.matches?'dark':'light'); }); }catch(e){}
 
 
+
+/* ---------- yearly savings goal ---------- */
+let GOALS = sanitizeGoals(Store.lsGet('goals'));
+let goalYear = new Date().getFullYear();
+function sanitizeGoals(d){ const out={years:{}}; const src=(d&&d.years&&typeof d.years==='object')?d.years:{}; for(const [y,v] of Object.entries(src)){ const a=Number(v&&v.amount); if(/^\d{4}$/.test(y) && a>0) out.years[y]={amount:a}; } return out; }
+async function loadGoals(){ GOALS = sanitizeGoals(await Store.load('goals')); }
+function savedInYear(all, y){
+  let s=0, planned=0;
+  for(const k of Object.keys(all)){ if(!k.startsWith(y+'-')) continue; const v=sanitize(all[k]).items.filter(i=>i.cat==='save').reduce((a,i)=>a+val(i),0); if(k<=NOW_KEY) s+=v; else planned+=v; }
+  return {s, planned};
+}
+function goalInfo(all, y){
+  const g = GOALS.years[y]; const {s, planned} = savedInYear(all, y);
+  if(!g) return {y, s, planned, goal:0};
+  const nowY = Number(NOW_KEY.slice(0,4));
+  const monthsLeft = y>nowY ? 12 : y<nowY ? 0 : 12 - Number(NOW_KEY.slice(5)) + 1;
+  const left = Math.max(0, g.amount - s);
+  const thisMonth = y===nowY ? sanitize(all[NOW_KEY]||{}).items.filter(i=>i.cat==='save').reduce((a,i)=>a+val(i),0) : 0;
+  const perMonth = monthsLeft>0 ? (y===nowY ? Math.max(0,left)/monthsLeft : left/monthsLeft) : 0;
+  return {y, s, planned, goal:g.amount, left, monthsLeft, perMonth, pct:Math.min(100, Math.round(s/g.amount*100)), done: s>=g.amount, thisMonth};
+}
+function goalCardHTML(G){
+  const nav = `<div class="gnav"><button class="gn" data-gy="-1" aria-label="Previous year">‹</button><span>${G.y}</span><button class="gn" data-gy="1" aria-label="Next year">›</button></div>`;
+  if(!G.goal) return `<div class="card goal"><div class="ghead"><span>${ic('flag','g')}My ${G.y} goal</span>${nav}</div>
+    <p class="gtxt">Set how much you want to save in ${G.y}.${G.s>0?` You've already put aside <b>${fmt(G.s)}</b>.`:''}</p>
+    <button class="primary" data-goal="set" style="width:100%">Set my ${G.y} goal</button></div>`;
+  const msg = G.done ? `Goal reached! ${fmt(G.s-G.goal)} more than planned ✿`
+    : G.monthsLeft>0 ? `Save about <b>${fmt(Math.ceil(G.perMonth))}</b> a month for the next ${G.monthsLeft} month${G.monthsLeft===1?'':'s'} to reach it`
+    : `${fmt(G.left)} short of the goal`;
+  return `<div class="card goal ${G.done?'done':''}"><div class="ghead"><span>${ic('flag','g')}My ${G.y} goal</span>${nav}</div>
+    <div class="gnums"><b>${fmt(G.s)}</b><span>of ${fmt(G.goal)}</span><em>${G.pct}%</em></div>
+    <div class="gbar"><i style="width:${G.pct}%"></i>${G.planned>0?`<u style="left:${G.pct}%;width:${Math.min(100-G.pct, G.planned/G.goal*100)}%"></u>`:''}</div>
+    <p class="gtxt">${msg}${G.planned>0?` · ${fmt(G.planned)} already planned in later months`:''}</p>
+    <button class="ghost gedit" data-goal="set">${ic('flag')}Change goal</button></div>`;
+}
+function openGoal(){
+  const g = GOALS.years[goalYear];
+  $('#goalTitle').textContent = `My ${goalYear} savings goal`;
+  $('#goalAmount').value = g ? String(g.amount).replace('.',',') : '';
+  $('#goalChips').innerHTML = [1000,2000,3000,5000].map(v=>`<button class="nchip" data-gv="${v}">${fmt(v)}</button>`).join('');
+  $('#goalDel').hidden = !g;
+  showSheet($('#goalSheet')); setTimeout(()=>$('#goalAmount').focus({preventScroll:true}), 280);
+}
+function saveGoal(){
+  const v = parseAmt($('#goalAmount').value);
+  if(!(v>0)){ const w=$('#goalWrap'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); return; }
+  GOALS.years[goalYear] = {amount:v}; Store.save('goals', GOALS); closeSheet();
+  if(tab==='savings') renderSavings(); if(tab==='home') renderHome();
+  toast(`Goal set: ${fmt(v)} in ${goalYear} ✿`);
+}
+$('#goalSave').onclick = saveGoal;
+$('#goalSheet').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveGoal(); } });
+$('#goalChips').addEventListener('click', e=>{ const c=e.target.closest('[data-gv]'); if(c) $('#goalAmount').value=c.dataset.gv; });
+$('#goalDel').onclick = ()=>{ const old=GOALS.years[goalYear]; delete GOALS.years[goalYear]; Store.save('goals', GOALS); closeSheet(); renderSavings(); toast('Goal removed', 'Undo', ()=>{ GOALS.years[goalYear]=old; Store.save('goals', GOALS); renderSavings(); }); };
+
 /* ---------- HOME: dashboard ---------- */
 async function renderHome(){
   const box=$('#homeView');
@@ -2423,6 +2518,7 @@ async function renderHome(){
   // savings
   const all = await Store.loadAll(); all[NOW_KEY]=d;
   let saved=0; const per=[];
+  const GH = goalInfo(all, Number(NOW_KEY.slice(0,4)));
   for(const k of Object.keys(all).sort()){ if(k>NOW_KEY) continue; const s=sanitize(all[k]).items.filter(i=>i.cat==='save').reduce((a,i)=>a+val(i),0); saved+=s; if(s>0||k===NOW_KEY) per.push([k,s]); }
   // upcoming prélèvements (next 30 days)
   const today=new Date(), lim=ymd(addDays(today,30));
@@ -2439,8 +2535,11 @@ async function renderHome(){
   <div class="kpis k3">
     <button class="kpi" data-go="pay"><small>Next pay</small><b>${fmt(net)}</b><i>on ${dshort(payOn)}</i></button>
     <button class="kpi" data-go="biz"><small>Business</small><b class="${bp>=0?'up':'dn'}">${pm(bp)}</b><i>${bn} sold · ${forSale} for sale</i></button>
-    <button class="kpi" data-go="savings"><small>Saved</small><b>${fmt(saved)}</b><i>in total</i></button>
+    <button class="kpi" data-go="savings"><small>${GH.goal?'Goal '+GH.y:'Saved'}</small><b>${GH.goal?GH.pct+'%':fmt(saved)}</b><i>${GH.goal?fmt(GH.s)+' of '+fmt(GH.goal):'in total'}</i>${GH.goal?`<span class="kbar"><i style="width:${GH.pct}%"></i></span>`:''}</button>
   </div>`;
+  let lastBk=null; try{ lastBk=localStorage.getItem('moneydiary-lastbackup'); }catch(e){}
+  const bkDays = lastBk ? Math.floor((Date.now()-new Date(lastBk).getTime())/864e5) : null;
+  if(bkDays===null || bkDays>=14) html += `<button class="card bkrem" data-go="backup">${ic('shield','g')}<span><b>${bkDays===null?'Back up your data':'Last backup '+bkDays+' days ago'}</b><small>Copy a backup so you never lose anything</small></span><em>›</em></button>`;
   if(up.length) html += `<div class="card hup"><div class="wch"><span>${ic('repeat','g')}Coming up</span><button class="dall" data-go="rules">see all</button></div>${up.map(({r,nx})=>`<div class="huprow"><span class="em sm" style="--c:${CATS[r.cat].color}">${ic(r.emoji)}</span><span class="hn">${esc(ruleName(r,nx.i))}<small>${dshort(nx.date)}</small></span><b>${fmt(ruleAmt(r,nx.i))}</b></div>`).join('')}</div>`;
   html += `<div data-go="biz">${weekChartHTML(new Date())}</div>`;
   html += savingsChartHTML(per) ? `<div data-go="savings">${savingsChartHTML(per)}</div>` : '';
@@ -2450,6 +2549,7 @@ $('#homeView').addEventListener('click', e=>{
   const g=e.target.closest('[data-go]'); if(!g) return;
   const to=g.dataset.go;
   if(to==='rules'){ setTab('budget'); setTimeout(openRules, 250); return; }
+  if(to==='backup'){ $('#backupBtn').click(); return; }
   if(to==='budget' && curKey!==NOW_KEY) goMonth(NOW_KEY);
   setTab(to);
 });
@@ -2462,6 +2562,7 @@ function backupText(){
 $('#backupBtn').onclick = ()=>{ $('#bkText').value = backupText(); $('#bkIn').value=''; showSheet($('#backupSheet')); };
 $('#bkCopy').onclick = async ()=>{
   const t=$('#bkText').value;
+  try{ localStorage.setItem('moneydiary-lastbackup', new Date().toISOString()); }catch(e){}
   try{ await navigator.clipboard.writeText(t); toast('Backup copied ✿ paste it in your notes'); }
   catch(e){ const a=$('#bkText'); a.focus(); a.select(); toast('Select all the text and copy it'); }
 };
@@ -2496,6 +2597,7 @@ setTab('home');
     if(!(s && s.pay && s.pay.mig3)){ PAYDAY=15; PAYDAY_SET=true; PAY.mig3=true; NOW_KEY=currentKey(); curKey=NOW_KEY; Store.saveSettings(settingsObj()); }
     payKey = curWorkKey();
     await loadRules();
+    await loadGoals();
     goMonth(curKey);
   }
   else setSync('','on this device');
