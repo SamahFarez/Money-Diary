@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,6 +24,10 @@ jobs:
       - run: npx cap add android
       - run: npx capacitor-assets generate --android --iconBackgroundColor '#e9b8f0' --iconBackgroundColorDark '#2b1d44' --splashBackgroundColor '#ffe2f1' --splashBackgroundColorDark '#21142f'
       - run: npx cap sync android
+      - name: versionCode = run number
+        run: |
+          sed -i -E 's/versionCode [0-9]+/versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())/' android/app/build.gradle
+          grep versionCode android/app/build.gradle
       - run: mkdir -p ~/.android && cp keystore/debug.keystore ~/.android/debug.keystore
       - name: Use the same signing key every time
         run: |
@@ -32,3 +38,10 @@ jobs:
         with:
           name: MoneyDiary-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk "${{ github.event.repository.name }}.apk"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Build ${{ github.run_number }}
+          files: ${{ github.event.repository.name }}.apk
+          make_latest: true
