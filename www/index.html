@@ -762,6 +762,40 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
 [dir="rtl"] svg{direction:ltr}
 [dir="rtl"] input[type="time"],[dir="rtl"] input[type="date"],[dir="rtl"] input[inputmode]{direction:ltr}
 [dir="rtl"] .mbtn{transform:scaleX(-1)}
+
+.cursel{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--cardb);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;margin-top:2px}
+.langs.lrow{flex-direction:row}
+.langs.lrow button{flex:1;justify-content:center;padding:12px 6px;font-size:14px;min-height:48px}
+.cur{font-style:normal}
+.setpay{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:12px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:15px}
+.setpay .ic{stroke:#fff}
+.pchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
+.pchips::-webkit-scrollbar{display:none}
+.pchip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:99px;background:var(--card);border:1.5px solid var(--cardb);font-weight:800;font-size:13.5px;color:var(--ink2);max-width:60vw}
+.pchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip .ic{font-size:15px;stroke:var(--c)}
+.pchip.on{border-color:var(--c);color:var(--ink);background:color-mix(in srgb,var(--card) 86%,var(--c) 14%)}
+.pchip.add{color:var(--acc);border-style:dashed}
+.sv-top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative}
+.sv-top .badge{max-width:55%;overflow:hidden;white-space:nowrap}
+.sv-top .badge span{overflow:hidden;text-overflow:ellipsis}
+.bizbtns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 4px}
+.bizbtns.three{grid-template-columns:1fr 1fr 1fr}
+.bizbtns button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 8px;font-size:14px}
+.bizbtns .ic,.bdacts .ic,.setpay .ic,.pchip .ic,.badge .ic{width:1.15em;height:1.15em;flex:none}
+.amt.pin{color:#3e9a73}.amt.pout{color:#c0707a}.amt.pwait{color:var(--ink3)}
+.prjempty{padding:22px 16px;text-align:center}
+.prjempty .big{font-size:34px}
+.prjempty h3{font-family:Fredoka;font-weight:600;font-size:22px;margin:6px 0 4px}
+.prjempty p{color:var(--ink2);font-weight:700;font-size:14px;line-height:1.45;margin:0 0 14px}
+.ptypes{display:flex;flex-direction:column;gap:8px;text-align:start}
+.ptype{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;border:1.5px solid var(--cardb);background:var(--card)}
+.ptype b{display:block;font-size:15px}.ptype small{display:block;font-size:12.5px;font-weight:700;color:var(--ink3)}
+.bdacts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.bdacts button{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 6px;font-size:14px}
+.enideas{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 2px}
+.enideas .chip{padding:7px 12px;border-radius:99px;background:color-mix(in srgb,var(--card) 88%,var(--c) 12%);font-weight:800;font-size:13px;color:var(--ink2)}
+[dir="rtl"] .opt,[dir="rtl"] .ptypes{text-align:right}
 </style>
 </head>
 <body>
@@ -770,7 +804,7 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
 
 <main class="app">
   <header class="top">
-    <div class="brand">Money Diary <span>✿</span> <small class="ver">v1.27</small></div>
+    <div class="brand">Money Diary <span>✿</span> <small class="ver">v1.28</small></div>
     <div class="top-r"><div class="sync" id="sync">on this device</div><button class="themebtn" id="backupBtn" aria-label="Backup my data"><svg class="ic g" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></button><button class="themebtn langbtn" id="langBtn" aria-label="Language"></button><button class="themebtn" id="themeBtn" aria-label="Switch light or dark mode"></button></div>
   </header>
 
@@ -808,7 +842,7 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
   <div class="grab"></div>
   <h2 id="goalTitle">My savings goal</h2>
   <p class="sal-sub">How much do you want to put aside this year?</p>
-  <label class="amount-field" id="goalWrap"><span>€</span><input id="goalAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <label class="amount-field" id="goalWrap"><span class="cur">€</span><input id="goalAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
   <div class="nchips" id="goalChips" style="justify-content:center"></div>
   <div class="sheet-actions"><button class="ghost danger" id="goalDel">Remove</button><button class="primary" id="goalSave">Save ✿</button></div>
 </div>
@@ -829,6 +863,24 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
     <button data-lang="fr"><b>Français</b><small>FR</small></button>
     <button data-lang="ar" dir="rtl"><b>العربية</b><small>AR</small></button>
   </div>
+  <div class="label">Currency</div>
+  <select id="curSel" class="cursel" data-notr></select>
+</div>
+
+<div class="sheet" id="welcomeSheet" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="grab"></div>
+  <h2 id="wTitle">Welcome to Money Diary ✿</h2>
+  <p class="sal-sub">Three little things before we start. You can change them later.</p>
+  <div class="label">Language</div>
+  <div class="langs lrow" data-notr>
+    <button data-wlang="en"><b>English</b></button>
+    <button data-wlang="fr"><b>Français</b></button>
+    <button data-wlang="ar" dir="rtl"><b>العربية</b></button>
+  </div>
+  <div class="label">Currency</div>
+  <select id="wCur" class="cursel" data-notr></select>
+  <div class="frow"><span>I'm paid on the</span><span class="fin"><input id="wPayday" inputmode="numeric" value="1"> of the month</span></div>
+  <div class="sheet-actions"><button class="primary" id="wGo">Let's start ✿</button></div>
 </div>
 
 <div class="sheet" id="backupSheet" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
@@ -848,33 +900,60 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
   <h2 id="bdTitle" style="display:flex;align-items:center;justify-content:center"></h2>
   <p class="sal-sub" id="bdSub"></p>
   <div id="bdList"></div>
-  <div class="sheet-actions"><button class="primary" id="bdAdd" style="display:inline-flex;align-items:center;justify-content:center;gap:7px"></button></div>
+  <div class="sheet-actions bdacts" id="bdActs"></div>
 </div>
 
 <div class="sheet" id="stockSheet" role="dialog" aria-modal="true" aria-labelledby="stTitle">
   <div class="grab"></div>
   <h2 id="stTitle">I bought an item</h2>
-  <input id="stName" class="name" placeholder="What is it? e.g. Nike hoodie" autocomplete="off" maxlength="60">
-  <div class="frow" id="stCostRow"><span>Bought for</span><span class="fin">€ <input id="stCost" inputmode="decimal" placeholder="0"></span></div>
+  <input id="stName" class="name" placeholder="What is it?" autocomplete="off" maxlength="60">
+  <div class="frow" id="stCostRow"><span>Bought for</span><span class="fin"><i class="cur">€</i> <input id="stCost" inputmode="decimal" placeholder="0"></span></div>
   <div class="frow"><span>Bought on</span><span class="fin"><input type="date" id="stBuy"></span></div>
   <div class="label">Paid with</div>
   <div class="segs segs3" id="stSrc"></div>
-  <div class="frow" id="stBothRow"><span>From my pay</span><span class="fin">€ <input id="stFromPay" inputmode="decimal" placeholder="0"></span></div>
+  <div class="frow" id="stBothRow"><span>From my pay</span><span class="fin"><i class="cur">€</i> <input id="stFromPay" inputmode="decimal" placeholder="0"></span></div>
   <div class="label">Pick an icon</div>
   <div class="emojis" id="stIcons"></div>
   <div class="donetoggle"><span>Sold</span><button class="sw" id="stSoldSw" aria-label="Sold"></button></div>
   <div id="stSoldBox">
-    <div class="frow"><span>Sold for</span><span class="fin">€ <input id="stPrice" inputmode="decimal" placeholder="0"></span></div>
+    <div class="frow"><span>Sold for</span><span class="fin"><i class="cur">€</i> <input id="stPrice" inputmode="decimal" placeholder="0"></span></div>
     <div class="frow"><span>Sold on</span><span class="fin"><input type="date" id="stSoldOn"></span></div>
   </div>
   <div class="sheet-actions"><button class="ghost danger" id="stDelete">Delete</button><button class="primary" id="stSave">Save ✿</button></div>
 </div>
 
+<div class="sheet" id="entrySheet" role="dialog" aria-modal="true" aria-labelledby="enTitle">
+  <div class="grab"></div>
+  <h2 id="enTitle">Money in</h2>
+  <input id="enName" class="name" placeholder="What is it?" autocomplete="off" maxlength="60">
+  <div class="enideas" id="enIdeas"></div>
+  <label class="amount-field" id="enWrap"><span class="cur">€</span><input id="enAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <div class="frow"><span>Date</span><span class="fin"><input type="date" id="enDate"></span></div>
+  <div class="donetoggle" id="enPaidRow"><span>Already paid</span><button class="sw" id="enPaidSw" aria-label="Already paid"></button></div>
+  <div id="enSrcWrap"><div class="label">Paid with</div>
+  <div class="segs segs3" id="enSrc"></div>
+  <div class="frow" id="enBothRow"><span>From my pay</span><span class="fin"><i class="cur">€</i> <input id="enFromPay" inputmode="decimal" placeholder="0"></span></div></div>
+  <div class="sheet-actions"><button class="ghost danger" id="enDelete">Delete</button><button class="primary" id="enSave">Save ✿</button></div>
+</div>
+
+<div class="sheet" id="prjSheet" role="dialog" aria-modal="true" aria-labelledby="prTitle">
+  <div class="grab"></div>
+  <h2 id="prTitle">New project</h2>
+  <input id="prName" class="name" placeholder="Name of the project" autocomplete="off" maxlength="40">
+  <div class="label">What kind of project?</div>
+  <div class="opts" id="prType"></div>
+  <div class="label">Where does its money stay? (optional)</div>
+  <input id="prAcct" class="name" placeholder="e.g. business account, cash box" autocomplete="off" maxlength="30" style="font-size:16px">
+  <div class="label">Pick an icon</div>
+  <div class="emojis" id="prIcons"></div>
+  <div class="sheet-actions"><button class="ghost danger" id="prDelete">Delete project</button><button class="primary" id="prSave">Save ✿</button></div>
+</div>
+
 <div class="sheet" id="bizSheet" role="dialog" aria-modal="true" aria-labelledby="bizTitle">
   <div class="grab"></div>
-  <h2 id="bizTitle">My Revolut balance</h2>
+  <h2 id="bizTitle">Project balance</h2>
   <p class="sal-sub" id="bizSub"></p>
-  <label class="amount-field" id="bizWrap"><span>€</span><input id="bizAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <label class="amount-field" id="bizWrap"><span class="cur">€</span><input id="bizAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
   <div class="sheet-actions"><button class="primary" id="bizSave">Save ✿</button></div>
 </div>
 
@@ -903,19 +982,25 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
   <div class="label">Contract paused</div>
   <div id="psPauses"></div>
   <button class="ghost" id="psAddPause" style="width:100%;margin-top:7px">＋ Pause my contract</button>
+  <div id="psSimple">
+  <div class="frow" id="psNetRow"><span>Net pay per month</span><span class="fin"><i class="cur">€</i> <input id="psNet" inputmode="decimal" placeholder="0"></span></div>
+  <div class="frow" id="psRateRow"><span>Net pay per hour</span><span class="fin"><i class="cur">€</i> <input id="psRate" inputmode="decimal" placeholder="0"></span></div>
+  </div>
+  <div id="psFr">
   <div class="label">Gross pay</div>
   <div class="segs" id="psMode"></div>
   <div class="frow" id="psPctRow"><span>Percent of the SMIC</span><span class="fin"><input id="psPct" inputmode="decimal"> %</span></div>
   <div class="fhint" id="psPctHint"></div>
-  <div class="frow" id="psGrossRow"><span>Gross per month</span><span class="fin">€ <input id="psGross" inputmode="decimal"></span></div>
+  <div class="frow" id="psGrossRow"><span>Gross per month</span><span class="fin"><i class="cur">€</i> <input id="psGross" inputmode="decimal"></span></div>
+  </div>
   <div class="label">Hours</div>
   <div class="frow"><span>Hours per week</span><span class="fin"><input id="psWeekly" inputmode="decimal"> h</span></div>
   <div class="frow"><span>Usual start</span><span class="fin"><input type="time" id="psStart"></span></div>
   <div class="frow"><span>Usual end</span><span class="fin"><input type="time" id="psEnd"></span></div>
   <div class="frow"><span>Usual break</span><span class="fin"><input id="psBrk" inputmode="numeric"> min</span></div>
   <div class="label">Also taken off</div>
-  <div class="frow"><span>Mutuelle (health insurance)</span><span class="fin">€ <input id="psMut" inputmode="decimal" placeholder="0"></span></div>
-  <div class="frow"><span>Other</span><span class="fin">€ <input id="psOther" inputmode="decimal" placeholder="0"></span></div>
+  <div class="frow"><span>Health insurance</span><span class="fin"><i class="cur">€</i> <input id="psMut" inputmode="decimal" placeholder="0"></span></div>
+  <div class="frow"><span>Other</span><span class="fin"><i class="cur">€</i> <input id="psOther" inputmode="decimal" placeholder="0"></span></div>
   <div class="label">My work period</div>
   <div class="segs" id="psCycle"></div>
   <div id="psWhenWrap"><div class="label">I get paid for a month's work</div>
@@ -929,7 +1014,7 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
   <p class="sal-sub" id="useQ"></p>
   <button class="primary" id="useExact" style="width:100%;margin-top:16px"></button>
   <div class="label" style="text-align:center;margin-top:18px">or a different amount</div>
-  <label class="amount-field" id="useWrap" style="margin-top:0"><span>€</span><input id="useAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <label class="amount-field" id="useWrap" style="margin-top:0"><span class="cur">€</span><input id="useAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
   <div class="sheet-actions" style="margin-top:6px"><button class="ghost" id="useSave" style="flex:1">Save this amount</button></div>
 </div>
 
@@ -946,7 +1031,7 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
   <div class="grab"></div>
   <h2 id="salTitle">My money this month</h2>
   <p class="sal-sub" id="salSub"></p>
-  <label class="amount-field" id="salWrap"><span>€</span><input id="salAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <label class="amount-field" id="salWrap"><span class="cur">€</span><input id="salAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
   <div class="ideas" id="salIdeas" style="justify-content:center"></div>
   <div class="sheet-actions"><button class="primary" id="salSave">Save ✿</button></div>
 </div>
@@ -960,7 +1045,7 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
   <div class="cats" id="catPick"></div>
   <div class="recbanner" id="recBanner" hidden></div>
   <div class="label" id="fAmtLbl" style="text-align:center;margin-top:16px">Planned</div>
-  <label class="amount-field" id="amtWrap" style="margin-top:0"><span>€</span><input id="fAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+  <label class="amount-field" id="amtWrap" style="margin-top:0"><span class="cur">€</span><input id="fAmount" inputmode="decimal" autocomplete="off" placeholder="0"></label>
   <input id="fName" class="name" placeholder="What is it?" autocomplete="off" maxlength="60">
   <div class="label">Quick ideas</div>
   <div class="ideas" id="ideas"></div>
@@ -978,7 +1063,7 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
     </div>
   </div>
   <div class="donetoggle" id="doneRow" hidden><span id="doneLbl">Done</span><button class="sw" id="doneSw" aria-label="Toggle done"></button></div>
-  <div class="donetoggle" id="actualRow" hidden><span>Really used</span><span class="act-in">€ <input id="fActual" inputmode="decimal" autocomplete="off" placeholder="0"></span></div>
+  <div class="donetoggle" id="actualRow" hidden><span>Really used</span><span class="act-in"><i class="cur">€</i> <input id="fActual" inputmode="decimal" autocomplete="off" placeholder="0"></span></div>
   <div class="sheet-actions">
     <button class="ghost danger" id="fDelete" hidden>Delete</button>
     <button class="ghost" id="fStop" hidden>Stop</button>
@@ -992,14 +1077,23 @@ body{background:linear-gradient(170deg,#fcf8fb 0%,#f6f5fb 50%,#f2f6fb 100%)!impo
 /* ---------- languages (English · Français · العربية) ---------- */
 const LANG = (()=>{ try{ const v=localStorage.getItem('moneydiary-lang'); if(['en','fr','ar'].includes(v)) return v; }catch(e){} const n=(navigator.language||'en').slice(0,2).toLowerCase(); return n==='fr'||n==='ar' ? n : 'en'; })();
 document.documentElement.lang = LANG; document.documentElement.dir = LANG==='ar' ? 'rtl' : 'ltr';
+/* ---------- currency ---------- */
+const CURS = ['EUR','USD','GBP','CAD','CHF','DZD','MAD','TND','EGP','SAR','AED','QAR','KWD','TRY','XOF'];
+const NEW_USER = (()=>{ try{ if(localStorage.getItem('moneydiary-welcomed')) return false; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i)||''; if(k==='moneydiary-settings'||k.startsWith('moneydiary:')) return false; } return true; }catch(e){ return false; } })();
+const CUR = (()=>{ try{ const c=localStorage.getItem('moneydiary-cur'); if(CURS.includes(c)) return c; }catch(e){} return 'EUR'; })();
+const NUMLOC = LANG==='en' ? (CUR==='USD'||CUR==='CAD' ? 'en-US' : 'en-GB') : 'fr-FR';
+const mkNF = (min) => { try{ return new Intl.NumberFormat(NUMLOC,{style:'currency',currency:CUR,currencyDisplay:'narrowSymbol',minimumFractionDigits:min,maximumFractionDigits:2}); }catch(e){ return new Intl.NumberFormat(NUMLOC,{style:'currency',currency:CUR,minimumFractionDigits:min,maximumFractionDigits:2}); } };
+const fmtN = mkNF(0), fmtN2 = mkNF(2);
+const fmt = n => { const v=Math.round(n*100)/100; return (Number.isInteger(v)?fmtN:fmtN2).format(v); };
+const CURSYM = (()=>{ try{ return fmtN.formatToParts(1).find(p=>p.type==='currency').value; }catch(e){ return CUR; } })();
 const I18N = (()=>{
   if(LANG==='en') return null;
   const LI = LANG==='fr' ? 0 : 1;
-  const DICT = [["Money Diary", "Money Diary", "يوميات المال"], ["on this device", "sur cet appareil", "على هذا الجهاز"], ["☁︎ saved", "☁︎ enregistré", "☁︎ محفوظ"], ["☁︎ synced", "☁︎ synchronisé", "☁︎ متزامن"], ["not synced · saved on device", "non synchronisé · enregistré sur l'appareil", "غير متزامن · محفوظ على الجهاز"], ["offline · saved on device", "hors ligne · enregistré sur l'appareil", "بدون إنترنت · محفوظ على الجهاز"], ["offline · showing this device", "hors ligne · données de cet appareil", "بدون إنترنت · بيانات هذا الجهاز"], ["storage full", "stockage plein", "الذاكرة ممتلئة"], ["@Backup my data", "Sauvegarder mes données", "نسخ احتياطي لبياناتي"], ["@Switch light or dark mode", "Mode clair ou sombre", "الوضع الفاتح أو الداكن"], ["@Language", "Langue", "اللغة"], ["Language", "Langue", "اللغة"], ["Undo", "Annuler", "تراجع"], ["Done", "Terminé", "تم"], ["Delete", "Supprimer", "حذف"], ["Remove", "Retirer", "إزالة"], ["Reset", "Réinitialiser", "إعادة ضبط"], ["Add", "Ajouter", "إضافة"], ["@Add", "Ajouter", "إضافة"], ["Add ✿", "Ajouter ✿", "إضافة ✿"], ["Save ✿", "Enregistrer ✿", "حفظ ✿"], ["＋ add", "＋ ajouter", "＋ إضافة"], ["delete ✕", "supprimer ✕", "حذف ✕"], ["show all", "tout afficher", "عرض الكل"], ["Other", "Autre", "أخرى"], ["Total", "Total", "المجموع"], ["Left", "Reste", "المتبقي"], ["Hours", "Heures", "الساعات"], ["h", "h", "س"], ["min", "min", "د"], ["now", "maintenant", "الآن"], ["in", "entrée", "دخول"], ["v{0}", "v{0}", "v{0}"], ["Home", "Accueil", "الرئيسية"], ["Month", "Mois", "الشهر"], ["Pay", "Salaire", "الراتب"], ["Savings", "Épargne", "الادخار"], ["Business", "Business", "المشروع"], ["@Previous month", "Mois précédent", "الشهر السابق"], ["@Next month", "Mois suivant", "الشهر التالي"], ["@Previous period", "Période précédente", "الفترة السابقة"], ["@Next period", "Période suivante", "الفترة التالية"], ["@Previous year", "Année précédente", "السنة السابقة"], ["@Next year", "Année suivante", "السنة التالية"], ["Good morning ✿", "Bonjour ✿", "صباح الخير ✿"], ["Hello ✿", "Coucou ✿", "مرحبا ✿"], ["Good evening ✿", "Bonsoir ✿", "مساء الخير ✿"], ["Good morning", "Bonjour", "صباح الخير"], ["Hello", "Coucou", "مرحبا"], ["Good evening", "Bonsoir", "مساء الخير"], ["{0} {1} · budget {2} – {3}", "{0} {1} · budget du {2} au {3}", "{0} {1} · الميزانية من {2} إلى {3}"], ["In my pocket now", "Dans ma poche", "في جيبي الآن"], ["in my pocket now", "dans ma poche", "في جيبي الآن"], ["Next pay", "Prochaine paie", "الراتب القادم"], ["on {0}", "le {0}", "يوم {0}"], ["on {0} · paused", "le {0} · en pause", "يوم {0} · موقوف"], ["{0} earned so far", "{0} gagnés jusqu'ici", "{0} كسبتِها حتى الآن"], ["My money this month", "Mon argent ce mois-ci", "أموالي هذا الشهر"], ["Where my money goes", "Où va mon argent", "أين يذهب مالي"], ["@Spending by category", "Dépenses par catégorie", "المصاريف حسب الفئة"], ["My savings growing", "Mon épargne qui grandit", "مدخراتي تكبر"], ["@Savings over time", "Épargne dans le temps", "الادخار عبر الوقت"], ["Back up your data", "Sauvegarde tes données", "احفظي نسخة من بياناتك"], ["Copy a backup so you never lose anything", "Copie une sauvegarde pour ne jamais rien perdre", "انسخي نسخة احتياطية حتى لا تفقدي شيئًا"], ["Last backup", "Dernière sauvegarde", "آخر نسخة احتياطية"], ["Last backup {0} days ago", "Dernière sauvegarde il y a {0} jours", "آخر نسخة احتياطية منذ {0} أيام"], ["{0} days ago", "il y a {0} jours", "منذ {0} أيام"], ["my business", "mon business", "مشروعي"], ["everything is ticked off", "tout est coché", "كل شيء مؤشَّر عليه"], ["all good", "tout va bien", "كل شيء بخير"], ["adding up your business…", "calcul de ton business…", "جارٍ حساب مشروعك…"], ["add your salary to start", "ajoute ton salaire pour commencer", "أضيفي راتبك للبدء"], ["nothing used yet", "rien d'utilisé pour l'instant", "لم يُستعمل شيء بعد"], ["new month", "nouveau mois", "شهر جديد"], ["This month", "Ce mois-ci", "هذا الشهر"], ["{0} − {1} already used", "{0} − {1} déjà utilisés", "{0} − {1} مستعملة"], ["{0} used of {1}", "{0} utilisés sur {1}", "{0} مستعملة من {1}"], ["{0} still planned", "{0} encore prévus", "{0} لا تزال مخططة"], ["Left at the end", "Reste à la fin", "المتبقي في النهاية"], ["Planned", "Prévu", "المخطط"], ["Really used", "Vraiment utilisé", "المستعمل فعليًا"], ["All ✿", "Tout ✿", "الكل ✿"], ["swipe right to tick ✓ · swipe left to delete · tap to edit", "glisse à droite pour cocher ✓ · à gauche pour supprimer · touche pour modifier", "اسحبي يمينًا للتأشير ✓ · يسارًا للحذف · اضغطي للتعديل"], ["↺ Same as last month · {0}", "↺ Comme le mois dernier · {0}", "↺ مثل الشهر الماضي · {0}"], ["↺ Same as last month:", "↺ Comme le mois dernier :", "↺ مثل الشهر الماضي:"], ["↺ back to this month", "↺ revenir à ce mois-ci", "↺ العودة إلى هذا الشهر"], ["→ right now you're in", "→ en ce moment tu es en", "→ أنتِ الآن في"], ["Add my pay of", "Ajouter ma paie du", "إضافة راتب"], ["Add my pay of {0}", "Ajouter ma paie du {0}", "إضافة راتب {0}"], ["{0} over plan", "{0} de plus que prévu", "{0} أكثر من المخطط"], ["{0} under plan", "{0} de moins que prévu", "{0} أقل من المخطط"], ["planned {0}", "prévu {0}", "المخطط {0}"], ["on plan", "comme prévu", "كما هو مخطط"], ["✓ right on plan", "✓ pile comme prévu", "✓ تمامًا كما هو مخطط"], ["more than planned", "plus que prévu", "أكثر من المخطط"], ["less than planned", "moins que prévu", "أقل من المخطط"], ["under plan", "sous le prévu", "أقل من المخطط"], ["all ticked ✓", "tout coché ✓", "كل شيء مؤشَّر ✓"], ["Marked as spent", "Marqué comme dépensé", "مُعلَّم كمصروف"], ["Ticked as saved", "Coché comme épargné", "مُعلَّم كمُدَّخر"], ["@Toggle done", "Cocher", "تأشير"], ["✓ spent", "✓ dépensé", "✓ صُرف"], ["✓ saved", "✓ épargné", "✓ ادُّخر"], ["✓ given", "✓ donné", "✓ أُعطي"], ["✓ undo", "✓ annuler", "✓ تراجع"], ["✓ paid", "✓ payé", "✓ دُفع"], ["✓ bought", "✓ acheté", "✓ اشتُري"], ["✓ paid back", "✓ remboursé", "✓ سُدِّد"], ["✓ invested", "✓ investi", "✓ استُثمر"], ["paid ✓", "payé ✓", "مدفوع ✓"], ["paid back ✓", "remboursé ✓", "مُسدَّد ✓"], ["given ✓", "donné ✓", "مُعطى ✓"], ["saved ✓", "épargné ✓", "مُدَّخر ✓"], ["spent ✓", "dépensé ✓", "مصروف ✓"], ["bought ✓", "acheté ✓", "مُشترى ✓"], ["invested ✓", "investi ✓", "مُستثمَر ✓"], ["@Mark as given", "Marquer comme donné", "تعليم كمُعطى"], ["@Mark as paid", "Marquer comme payé", "تعليم كمدفوع"], ["@Mark as paid back", "Marquer comme remboursé", "تعليم كمُسدَّد"], ["@Mark as saved", "Marquer comme épargné", "تعليم كمُدَّخر"], ["@Mark as spent", "Marquer comme dépensé", "تعليم كمصروف"], ["@Mark as bought", "Marquer comme acheté", "تعليم كمُشترى"], ["@Mark as invested", "Marquer comme investi", "تعليم كمُستثمَر"], ["planned", "prévu", "مخطط"], ["to buy", "à acheter", "للشراء"], ["to give", "à donner", "للعطاء"], ["to put aside", "à mettre de côté", "للادخار"], ["to pay", "à payer", "للدفع"], ["to pay back", "à rembourser", "للتسديد"], ["to invest", "à investir", "للاستثمار"], ["spent", "dépensé", "مصروف"], ["saved", "épargné", "مُدَّخر"], ["given", "donné", "مُعطى"], ["paid", "payé", "مدفوع"], ["bought", "acheté", "مُشترى"], ["paid back", "remboursé", "مُسدَّد"], ["invested", "investi", "مُستثمَر"], ["Food", "Nourriture", "الطعام"], ["Shopping", "Shopping", "التسوق"], ["Wishlist", "Envies", "قائمة الأمنيات"], ["Projects", "Projets", "المشاريع"], ["Sadaqa", "Sadaqa", "الصدقة"], ["Bills", "Factures", "الفواتير"], ["Debts", "Dettes", "الديون"], ["Groceries", "Courses", "البقالة"], ["Restaurants", "Restaurants", "المطاعم"], ["Coffee", "Café", "قهوة"], ["Takeaway", "À emporter", "طعام جاهز"], ["Lunch at work", "Déjeuner au travail", "غداء العمل"], ["Bubble tea", "Bubble tea", "بابل تي"], ["Shein", "Shein", "Shein"], ["Clothes", "Vêtements", "ملابس"], ["Nails", "Ongles", "أظافر"], ["Makeup", "Maquillage", "مكياج"], ["Hair", "Cheveux", "شعر"], ["Going out", "Sorties", "خرجات"], ["Tablet", "Tablette", "جهاز لوحي"], ["Sneakers", "Baskets", "أحذية رياضية"], ["Headphones", "Casque", "سماعات"], ["Books", "Livres", "كتب"], ["Bag", "Sac", "حقيبة"], ["Course", "Formation", "دورة"], ["Small business", "Petit business", "مشروع صغير"], ["Room decor", "Déco de chambre", "ديكور الغرفة"], ["Trip", "Voyage", "رحلة"], ["Content creation", "Création de contenu", "صناعة المحتوى"], ["Mosque", "Mosquée", "المسجد"], ["Charity", "Association", "جمعية خيرية"], ["Family in need", "Famille dans le besoin", "عائلة محتاجة"], ["Feed someone", "Nourrir quelqu'un", "إطعام شخص"], ["Water well", "Puits d'eau", "بئر ماء"], ["Zakat", "Zakat", "الزكاة"], ["Holiday", "Vacances", "عطلة"], ["Emergency fund", "Épargne de secours", "صندوق الطوارئ"], ["Future home", "Future maison", "البيت المستقبلي"], ["Rent", "Loyer", "الإيجار"], ["Phone", "Téléphone", "الهاتف"], ["Electricity", "Électricité", "الكهرباء"], ["Transport", "Transport", "المواصلات"], ["Subscriptions", "Abonnements", "الاشتراكات"], ["Credit card", "Carte de crédit", "بطاقة ائتمان"], ["Loan", "Prêt", "قرض"], ["Pay back a friend", "Rembourser une amie", "تسديد دين لصديقة"], ["Car loan", "Crédit auto", "قرض السيارة"], ["Student loan", "Prêt étudiant", "قرض الدراسة"], ["Stock", "Stock", "البضاعة"], ["Ads", "Pubs", "الإعلانات"], ["Website", "Site web", "الموقع"], ["Photos", "Photos", "الصور"], ["Shipping", "Livraison", "الشحن"], ["Tools", "Outils", "الأدوات"], ["Edit item", "Modifier", "تعديل العنصر"], ["Edit prélèvement", "Modifier le prélèvement", "تعديل الاقتطاع"], ["New prélèvement", "Nouveau prélèvement", "اقتطاع جديد"], ["Take out of {0}", "À retirer de {0}", "يُخصم من {0}"], ["@What is it?", "C'est quoi ?", "ما هو؟"], ["@What is it? e.g. Groceries", "C'est quoi ? ex. Courses", "ما هو؟ مثلًا البقالة"], ["@What is it? e.g. Nike hoodie", "C'est quoi ? ex. sweat Nike", "ما هو؟ مثلًا هودي Nike"], ["@What is it? e.g. Shein", "C'est quoi ? ex. Shein", "ما هو؟ مثلًا Shein"], ["Quick ideas", "Idées rapides", "أفكار سريعة"], ["Pick an icon", "Choisis une icône", "اختاري أيقونة"], ["How often", "Fréquence", "كم مرة"], ["Once", "Une fois", "مرة واحدة"], ["Every month", "Chaque mois", "كل شهر"], ["Instalments", "En plusieurs fois", "بالتقسيط"], ["Every year", "Chaque année", "كل سنة"], ["Each year", "Chaque année", "كل سنة"], ["Number of payments", "Nombre de paiements", "عدد الدفعات"], ["First payment", "Premier paiement", "الدفعة الأولى"], ["Last payment", "Dernier paiement", "الدفعة الأخيرة"], ["Payment date", "Date du paiement", "تاريخ الدفع"], ["Total price", "Prix total", "السعر الإجمالي"], ["No end date", "Sans fin", "بدون تاريخ نهاية"], ["Until a date", "Jusqu'à une date", "حتى تاريخ معين"], ["Tick automatically on the day", "Cocher automatiquement le jour J", "تأشير تلقائي في اليوم"], ["@Tick automatically", "Cocher automatiquement", "تأشير تلقائي"], ["Changes here are for this month only.", "Ces changements ne valent que pour ce mois-ci.", "هذه التغييرات لهذا الشهر فقط."], ["Edit all", "Tout modifier", "تعديل الكل"], ["Shorter months use their last day.", "Les mois plus courts utilisent leur dernier jour.", "الأشهر الأقصر تستعمل آخر يوم فيها."], ["Item", "Élément", "عنصر"], ["Goal", "Objectif", "الهدف"], ["How much did you really spend?", "Combien as-tu vraiment dépensé ?", "كم صرفتِ فعلًا؟"], ["How much did you really pay?", "Combien as-tu vraiment payé ?", "كم دفعتِ فعلًا؟"], ["How much did you really save?", "Combien as-tu vraiment épargné ?", "كم ادّخرتِ فعلًا؟"], ["How much did you really give?", "Combien as-tu vraiment donné ?", "كم أعطيتِ فعلًا؟"], ["How much did you really pay back?", "Combien as-tu vraiment remboursé ?", "كم سدّدتِ فعلًا؟"], ["How much did you really invest?", "Combien as-tu vraiment investi ?", "كم استثمرتِ فعلًا؟"], ["✓ Exactly {0}, as planned", "✓ Exactement {0}, comme prévu", "✓ بالضبط {0}، كما هو مخطط"], ["or a different amount", "ou un autre montant", "أو مبلغًا آخر"], ["My pay of {0}", "Ma paie du {0}", "راتبي ليوم {0}"], ["What you receive on {0} (for {1}'s work). It's your money from {2} to {3}: every item you add is taken from it.", "Ce que tu reçois le {0} (pour le travail de {1}). C'est ton argent du {2} au {3} : chaque élément ajouté est pris dessus.", "ما تستلمينه يوم {0} (عن عمل شهر {1}). هذا مالك من {2} إلى {3}: كل عنصر تضيفينه يُخصم منه."], ["Estimate for {0}'s work: {1} · use it", "Estimation pour le travail de {0} : {1} · l'utiliser", "تقدير عمل شهر {0}: {1} · استعمليه"], ["When do you get paid?", "Quand es-tu payée ?", "متى تستلمين راتبك؟"], ["Each month in your diary will run from your payday to the day before the next one.", "Chaque mois de ton diary va de ton jour de paie à la veille du suivant.", "كل شهر في مذكرتك يمتد من يوم الراتب حتى اليوم الذي يسبق الراتب التالي."], ["{0} → {1}", "du {0} au {1}", "من {0} إلى {1}"], ["{0} → end of month", "du {0} à la fin du mois", "من {0} حتى نهاية الشهر"], ["Payday set to the", "Jour de paie fixé au", "تم ضبط يوم الراتب على"], ["Payday set to the {0} ✿", "Jour de paie fixé au {0} ✿", "تم ضبط يوم الراتب على {0} ✿"], ["Save this amount", "Enregistrer ce montant", "حفظ هذا المبلغ"], ["My prélèvements", "Mes prélèvements", "اقتطاعاتي"], ["Prélèvements", "Prélèvements", "الاقتطاعات"], ["Nothing yet. Add your subscriptions or payments in several times.", "Rien pour l'instant. Ajoute tes abonnements ou paiements en plusieurs fois.", "لا شيء بعد. أضيفي اشتراكاتك أو دفعاتك بالتقسيط."], ["＋ Add a prélèvement", "＋ Ajouter un prélèvement", "＋ إضافة اقتطاع"], ["subscriptions, pay in {0}x, yearly…", "abonnements, paiement en {0}x, annuel…", "اشتراكات، دفع على {0} مرات، سنوي…"], ["every month on the {0}", "chaque mois le {0}", "كل شهر يوم {0}"], ["every year on {0}", "chaque année le {0}", "كل سنة يوم {0}"], ["already planned in later months", "déjà prévu les mois suivants", "مخطط مسبقًا في الأشهر القادمة"], ["Prélèvement added ✿", "Prélèvement ajouté ✿", "تمت إضافة الاقتطاع ✿"], ["Prélèvement updated ✿", "Prélèvement modifié ✿", "تم تعديل الاقتطاع ✿"], ["Prélèvement deleted", "Prélèvement supprimé", "تم حذف الاقتطاع"], ["Prélèvement added · next on {0}", "Prélèvement ajouté · prochain le {0}", "تمت إضافة الاقتطاع · التالي يوم {0}"], ["Stops after {0}", "S'arrête après le {0}", "يتوقف بعد {0}"], ["Stops after {0} ✿", "S'arrête après le {0} ✿", "يتوقف بعد {0} ✿"], ["Removed for this month only", "Retiré pour ce mois-ci seulement", "حُذف لهذا الشهر فقط"], ["Copied last month's plan ✿", "Plan du mois dernier copié ✿", "تم نسخ خطة الشهر الماضي ✿"], ["Nothing planned last month yet", "Rien de prévu le mois dernier", "لا شيء مخطط في الشهر الماضي"], ["My pay", "Ma paie", "راتبي"], ["work · paid {0}", "travail · payé le {0}", "العمل · يُدفع يوم {0}"], ["estimated net pay", "salaire net estimé", "الراتب الصافي التقديري"], ["Apprenticeship", "Apprentissage", "تمهين"], ["Apprenticeship ✎", "Apprentissage ✎", "تمهين ✎"], ["Regular contract", "Contrat classique", "عقد عادي"], ["Regular contract ✎", "Contrat classique ✎", "عقد عادي ✎"], ["signed from {0} {1}", "signé à partir du {0} {1}", "موقّع ابتداءً من {0} {1}"], ["signed before {0} {1}", "signé avant le {0} {1}", "موقّع قبل {0} {1}"], ["contrat pro, CDD, CDI…", "contrat pro, CDD, CDI…", "عقد احترافي، CDD، CDI…"], ["{0} gross − {1} taken off + {2} extra", "{0} brut − {1} retenus + {2} en plus", "{0} إجمالي − {1} مقتطعة + {2} إضافية"], ["{0} gross − {1} taken off", "{0} brut − {1} retenus", "{0} إجمالي − {1} مقتطعة"], ["Earned so far", "Gagné jusqu'ici", "المكسوب حتى الآن"], ["if you stopped today · {0} of {1} paid days done", "si tu arrêtais aujourd'hui · {0} jours payés sur {1}", "لو توقفتِ اليوم · {0} من {1} يوم مدفوع"], ["Contract paused", "Contrat suspendu", "العقد موقوف"], ["since {0}", "depuis le {0}", "منذ {0}"], ["since {0} until {1}", "du {0} au {1}", "من {0} حتى {1}"], ["since {0} · end not decided", "depuis le {0} · fin pas encore connue", "منذ {0} · النهاية غير محددة"], ["these days are not paid", "ces jours ne sont pas payés", "هذه الأيام غير مدفوعة"], ["Details ▾", "Détails ▾", "التفاصيل ▾"], ["Hide details ▴", "Masquer ▴", "إخفاء التفاصيل ▴"], ["Use it", "L'utiliser", "استعمليه"], ["Gross pay", "Salaire brut", "الراتب الإجمالي"], ["Gross pay · {0}% of SMIC", "Salaire brut · {0} % du SMIC", "الراتب الإجمالي · {0}% من SMIC"], ["Gross · {0} of {1} days", "Brut · {0} jours sur {1}", "الإجمالي · {0} من {1} يوم"], ["Gross · {0} of {1} days (from {2})", "Brut · {0} jours sur {1} (depuis le {2})", "الإجمالي · {0} من {1} يوم (منذ {2})"], ["Gross · {0} of {1} days · {2} paused", "Brut · {0} jours sur {1} · {2} suspendus", "الإجمالي · {0} من {1} يوم · {2} موقوفة"], ["Gross · {0} of {1} days (from {2}) · {3} paused", "Brut · {0} jours sur {1} (depuis le {2}) · {3} suspendus", "الإجمالي · {0} من {1} يوم (منذ {2}) · {3} موقوفة"], ["Pension contributions", "Cotisations retraite", "اشتراكات التقاعد"], ["CSG-CRDS", "CSG-CRDS", "CSG-CRDS"], ["Mutuelle (health insurance)", "Mutuelle", "التأمين الصحي التكميلي"], ["Also taken off", "Autres retenues", "اقتطاعات أخرى"], ["Extra hours", "Heures sup", "ساعات إضافية"], ["Extra hours · {0}", "Heures sup · {0}", "ساعات إضافية · {0}"], ["Unpaid absences · {0}", "Absences non payées · {0}", "غيابات غير مدفوعة · {0}"], ["Estimate only, based on apprenticeship (signed from {0} {1}) rules and a SMIC of {2}. Your payslip is the final word. Tap a day to change it.", "Simple estimation, selon les règles de l'apprentissage (signé à partir du {0} {1}) et un SMIC de {2}. Ta fiche de paie fait foi. Touche un jour pour le modifier.", "هذا تقدير فقط، حسب قواعد التمهين (موقّع ابتداءً من {0} {1}) وحد أدنى للأجور SMIC قدره {2}. قسيمة راتبك هي المرجع. اضغطي على يوم لتغييره."], ["Estimate only, based on apprenticeship (signed before {0} {1}) rules and a SMIC of {2}. Your payslip is the final word. Tap a day to change it.", "Simple estimation, selon les règles de l'apprentissage (signé avant le {0} {1}) et un SMIC de {2}. Ta fiche de paie fait foi. Touche un jour pour le modifier.", "هذا تقدير فقط، حسب قواعد التمهين (موقّع قبل {0} {1}) وحد أدنى للأجور SMIC قدره {2}. قسيمة راتبك هي المرجع. اضغطي على يوم لتغييره."], ["Estimate only, based on regular contract (contrat pro, CDD, CDI…) rules and a SMIC of {0}. Your payslip is the final word. Tap a day to change it.", "Simple estimation, selon les règles d'un contrat classique (contrat pro, CDD, CDI…) et un SMIC de {0}. Ta fiche de paie fait foi. Touche un jour pour le modifier.", "هذا تقدير فقط، حسب قواعد العقد العادي (عقد احترافي، CDD، CDI…) وحد أدنى للأجور SMIC قدره {0}. قسيمة راتبك هي المرجع. اضغطي على يوم لتغييره."], ["Today · {0} {1}", "Aujourd'hui · {0} {1}", "اليوم · {0} {1}"], ["In since", "Arrivée à", "حاضرة منذ"], ["· {0} so far", "· {0} pour l'instant", "· {0} حتى الآن"], ["Clock out", "Pointer la sortie", "تسجيل الخروج"], ["Clock in", "Pointer l'arrivée", "تسجيل الدخول"], ["Not clocked in yet", "Pas encore pointé", "لم تسجّلي الدخول بعد"], ["Weekend · rest well", "Week-end · repose-toi bien", "عطلة نهاية الأسبوع · ارتاحي جيدًا"], ["Public holiday", "Jour férié", "عطلة رسمية"], ["Clocked in at {0}", "Arrivée pointée à {0}", "سُجّل الدخول على {0}"], ["Clocked out at {0} ✿", "Sortie pointée à {0} ✿", "سُجّل الخروج على {0} ✿"], ["Calendar", "Calendrier", "التقويم"], ["List", "Liste", "القائمة"], ["Worked", "Travaillé", "العمل"], ["Expected", "Prévu", "المتوقع"], ["{0} worked", "{0} travaillées", "{0} عمل"], ["of ~{0}", "sur ~{0}", "من ~{0}"], ["Week of {0}", "Semaine du {0}", "أسبوع {0}"], ["Work", "Travail", "عمل"], ["School", "École", "مدرسة"], ["Paid leave", "Congé payé", "عطلة مدفوعة"], ["Sick", "Malade", "مرض"], ["Unpaid absence", "Absence non payée", "غياب غير مدفوع"], ["Weekend", "Week-end", "عطلة نهاية الأسبوع"], ["Workday", "Jour de travail", "يوم عمل"], ["Not started", "Pas commencé", "لم يبدأ"], ["Not filled", "Non rempli", "غير معبأ"], ["not filled · counted as usual", "non rempli · compté comme d'habitude", "غير معبأ · يُحسب كالعادة"], ["counted as usual", "compté comme d'habitude", "يُحسب كالعادة"], ["usual day", "journée habituelle", "يوم عادي"], ["Usual day", "Journée habituelle", "يوم عادي"], ["school day · paid", "jour d'école · payé", "يوم دراسة · مدفوع"], ["school", "école", "مدرسة"], ["sick", "malade", "مرض"], ["holiday", "férié", "عطلة"], ["weekend", "week-end", "عطلة نهاية الأسبوع"], ["unpaid", "non payé", "غير مدفوع"], ["absent", "absente", "غائبة"], ["paused", "suspendu", "موقوف"], ["not paid", "non payé", "غير مدفوع"], ["before you started", "avant ton début", "قبل أن تبدئي"], ["leave", "congé", "عطلة"], ["{0} → {1} · {2} min break", "{0} → {1} · {2} min de pause", "{0} → {1} · استراحة {2} د"], ["{0} → now", "{0} → maintenant", "{0} → الآن"], ["Arrived", "Arrivée", "الوصول"], ["Left work", "Départ", "المغادرة"], ["Break (min)", "Pause (min)", "الاستراحة (د)"], ["Use my usual hours", "Mes horaires habituels", "استعمال ساعاتي المعتادة"], ["Stop", "Arrêter", "إيقاف"], ["My contract", "Mon contrat", "عقدي"], ["Contract", "Contrat", "العقد"], ["Gross per month", "Brut par mois", "الإجمالي في الشهر"], ["Percent of the SMIC", "Pourcentage du SMIC", "نسبة من SMIC"], ["Fixed amount", "Montant fixe", "مبلغ ثابت"], ["{0}% of the SMIC", "{0} % du SMIC", "{0}% من SMIC"], ["% of the SMIC", "% du SMIC", "% من SMIC"], ["= {0} gross in {1}", "= {0} brut en {1}", "= {0} إجمالي في {1}"], ["Hours per week", "Heures par semaine", "الساعات في الأسبوع"], ["@Hours worked per week", "Heures travaillées par semaine", "ساعات العمل في الأسبوع"], ["Usual start", "Début habituel", "البداية المعتادة"], ["Usual end", "Fin habituelle", "النهاية المعتادة"], ["Usual break", "Pause habituelle", "الاستراحة المعتادة"], ["Other business cost (ads, tools…)", "Autre frais (pubs, outils…)", "تكاليف أخرى (إعلانات، أدوات…)"], ["My work period", "Ma période de travail", "فترة عملي"], ["I get paid for a month's work", "Je suis payée pour un mois de travail", "أتقاضى أجر شهر عمل"], ["Same month · {0}", "Le même mois · le {0}", "في نفس الشهر · يوم {0}"], ["Next month · {0}", "Le mois suivant · le {0}", "في الشهر التالي · يوم {0}"], ["I'm paid on the", "Je suis payée le", "أستلم راتبي يوم"], ["of the month", "du mois", "من الشهر"], ["Started on", "Commencé le", "بدأت يوم"], ["Paid on the", "Payée le", "تُدفع يوم"], ["＋ Pause my contract", "＋ Suspendre mon contrat", "＋ إيقاف عقدي مؤقتًا"], ["Paused from", "Suspendu du", "موقوف من"], ["Until", "Jusqu'au", "حتى"], ["No end date yet: leave “Until” empty.", "Pas encore de date de fin : laisse « Jusqu'au » vide.", "لا يوجد تاريخ نهاية بعد: اتركي خانة «حتى» فارغة."], ["If your contract is suspended (for example while waiting for a work permit), add the dates: those days won't be paid.", "Si ton contrat est suspendu (par exemple en attendant une autorisation de travail), ajoute les dates : ces jours ne seront pas payés.", "إذا كان عقدك موقوفًا (مثلًا في انتظار رخصة العمل)، أضيفي التواريخ: تلك الأيام لن تُدفع."], ["Pay settings saved ✿", "Réglages de paie enregistrés ✿", "تم حفظ إعدادات الراتب ✿"], ["{0} is now your pay of {1} ✿", "{0} est maintenant ta paie du {1} ✿", "{0} أصبح راتبك ليوم {1} ✿"], ["added as your pay of", "ajouté comme ta paie du", "أُضيف كراتبك ليوم"], ["Paid on {0}", "Payée le {0}", "يُدفع يوم {0}"], ["paid {0}", "payé le {0}", "يُدفع {0}"], ["your money from {0} to {1}", "ton argent du {0} au {1}", "مالك من {0} إلى {1}"], ["{0} / {1}", "{0} / {1}", "{0} / {1}"], ["My Revolut balance", "Mon solde Revolut", "رصيدي في Revolut"], ["balance ✎", "solde ✎", "الرصيد ✎"], ["How much is in your business account right now?", "Combien as-tu sur ton compte business maintenant ?", "كم يوجد في حساب مشروعك الآن؟"], ["Revolut balance saved: {0}", "Solde Revolut enregistré : {0}", "تم حفظ رصيد Revolut: {0}"], ["Revolut balance saved: {0} ✿", "Solde Revolut enregistré : {0} ✿", "تم حفظ رصيد Revolut: {0} ✿"], ["Profit in {0}", "Bénéfice en {0}", "الربح في {0}"], ["profit", "bénéfice", "الربح"], ["profit ✿", "bénéfice ✿", "الربح ✿"], ["Profit per week", "Bénéfice par semaine", "الربح في الأسبوع"], ["@Profit per week, last {0} weeks", "Bénéfice par semaine, {0} dernières semaines", "الربح في الأسبوع، آخر {0} أسابيع"], ["in {0} weeks", "en {0} semaines", "في {0} أسابيع"], ["week starting Sunday · tap a bar to open it", "semaine à partir du dimanche · touche une barre pour l'ouvrir", "الأسبوع يبدأ يوم الأحد · اضغطي على عمود لفتحه"], ["{0} item sold · bought {1} · sold {2}", "{0} article vendu · acheté {1} · vendu {2}", "بِيع {0} قطعة · الشراء {1} · البيع {2}"], ["{0} items sold · bought {1} · sold {2}", "{0} articles vendus · achetés {1} · vendus {2}", "بِيعت {0} قطع · الشراء {1} · البيع {2}"], ["{0} sold · {1} for sale", "{0} vendu · {1} en vente", "{0} مُباعة · {1} للبيع"], ["Profit = what you sold − what those items cost. The part paid with your pay also comes out of your budget in the Month tab. Tap a day to see its week.", "Bénéfice = ce que tu as vendu − ce que ces articles ont coûté. La partie payée avec ton salaire sort aussi de ton budget dans l'onglet Mois. Touche un jour pour voir sa semaine.", "الربح = ما بِعتِه − تكلفة تلك القطع. الجزء المدفوع من راتبك يُخصم أيضًا من ميزانيتك في تبويب الشهر. اضغطي على يوم لرؤية أسبوعه."], ["Buying day · {0} item for {1}", "Jour d'achat · {0} article pour {1}", "يوم الشراء · {0} قطعة بـ {1}"], ["Buying day · {0} items for {1}", "Jour d'achat · {0} articles pour {1}", "يوم الشراء · {0} قطع بـ {1}"], ["Buying day · add what you bought", "Jour d'achat · ajoute ce que tu as acheté", "يوم الشراء · أضيفي ما اشتريتِه"], ["Selling day · tap “Sold” on what you sold", "Jour de vente · touche « Vendu » sur ce que tu as vendu", "يوم البيع · اضغطي «بِيع» على ما بِعتِه"], ["{0} · buying day", "{0} · jour d'achat", "{0} · يوم الشراء"], ["{0} · selling day", "{0} · jour de vente", "{0} · يوم البيع"], ["Nothing bought this week", "Rien acheté cette semaine", "لم يُشترَ شيء هذا الأسبوع"], ["Still for sale from before", "Encore en vente d'avant", "لا يزال للبيع من قبل"], ["Still for sale", "Encore en vente", "لا يزال للبيع"], ["Add an item I bought", "Ajouter un article acheté", "إضافة قطعة اشتريتها"], ["Add another item", "Ajouter un autre article", "إضافة قطعة أخرى"], ["I bought an item", "J'ai acheté un article", "اشتريتُ قطعة"], ["＋ buy", "＋ acheter", "＋ شراء"], ["buy", "achat", "شراء"], ["Bought", "Acheté", "الشراء"], ["Bought for", "Acheté pour", "اشتُري بـ"], ["Bought on", "Acheté le", "اشتُري يوم"], ["bought {0} · {1}", "acheté {0} · {1}", "اشتُري بـ {0} · {1}"], ["Paid with", "Payé avec", "الدفع بـ"], ["Vinted money", "Argent Vinted", "مال Vinted"], ["Vinted +", "Vinted +", "Vinted +"], ["From my pay", "Avec ma paie", "من راتبي"], ["Both", "Les deux", "كلاهما"], ["Revolut", "Revolut", "Revolut"], ["Sold", "Vendu", "بِيع"], ["@Sold", "Vendu", "بِيع"], ["Sold (profit)", "Vendu (bénéfice)", "بِيع (الربح)"], ["Sold for", "Vendu pour", "بِيع بـ"], ["Sold on", "Vendu le", "بِيع يوم"], ["Sold! For how much?", "Vendu ! Pour combien ?", "بِيع! بكم؟"], ["for sale", "en vente", "للبيع"], ["Sold {*}", "Vendu : {*}", "بِيع: {*}"], ["added to your budget ✓", "ajouté à ton budget ✓", "أُضيف إلى ميزانيتك ✓"], ["added ✿", "ajouté ✿", "أُضيف ✿"], ["going out", "sorties", "خرجات"], ["You've saved", "Tu as épargné", "ادّخرتِ"], ["in total", "au total", "في المجموع"], ["{0} month of putting money aside ✿", "{0} mois à mettre de l'argent de côté ✿", "{0} شهر من الادخار ✿"], ["{0} months of putting money aside ✿", "{0} mois à mettre de l'argent de côté ✿", "{0} أشهر من الادخار ✿"], ["Your pots", "Tes cagnottes", "حصّالاتك"], ["Month by month", "Mois par mois", "شهرًا بشهر"], ["My {0} goal", "Mon objectif {0}", "هدفي لعام {0}"], ["My {0} savings goal", "Mon objectif d'épargne {0}", "هدف ادخاري لعام {0}"], ["My savings goal", "Mon objectif d'épargne", "هدف ادخاري"], ["Set my {0} goal", "Fixer mon objectif {0}", "تحديد هدفي لعام {0}"], ["How much do you want to put aside this year?", "Combien veux-tu mettre de côté cette année ?", "كم تريدين أن تدّخري هذه السنة؟"], ["Set how much you want to save in {0}. You've already put aside", "Fixe combien tu veux épargner en {0}. Tu as déjà mis de côté", "حدّدي كم تريدين أن تدّخري في {0}. لقد ادّخرتِ بالفعل"], ["if the rest goes as planned ({0} to go)", "si le reste se passe comme prévu (encore {0})", "إذا سار الباقي كما هو مخطط (بقي {0})"], ["{0}% of my pay", "{0} % de ma paie", "{0}% من راتبي"], ["of {0} pay", "de {0} de paie", "من راتب {0}"], ["Goal set: {0}", "Objectif fixé : {0}", "تم تحديد الهدف: {0}"], ["Goal set: {0} ✿", "Objectif fixé : {0} ✿", "تم تحديد الهدف: {0} ✿"], ["Goal removed", "Objectif supprimé", "تم حذف الهدف"], ["Saved", "Épargné", "المُدَّخر"], ["My backup", "Ma sauvegarde", "نسختي الاحتياطية"], ["Copy this text and keep it somewhere safe (notes, email to yourself). Paste it back below to restore everything, for example after reinstalling the app.", "Copie ce texte et garde-le en lieu sûr (notes, mail à toi-même). Colle-le plus bas pour tout restaurer, par exemple après avoir réinstallé l'appli.", "انسخي هذا النص واحتفظي به في مكان آمن (الملاحظات، أو بريد لنفسك). الصقيه في الأسفل لاسترجاع كل شيء، مثلًا بعد إعادة تثبيت التطبيق."], ["Copy my backup", "Copier ma sauvegarde", "نسخ نسختي الاحتياطية"], ["Restore", "Restaurer", "استرجاع"], ["@Paste a backup here", "Colle une sauvegarde ici", "الصقي النسخة الاحتياطية هنا"], ["Restore this backup", "Restaurer cette sauvegarde", "استرجاع هذه النسخة"], ["Backup my data", "Sauvegarder mes données", "نسخ احتياطي لبياناتي"], ["Backup copied ✿ paste it in your notes", "Sauvegarde copiée ✿ colle-la dans tes notes", "تم نسخ النسخة الاحتياطية ✿ الصقيها في ملاحظاتك"], ["Backup restored ✿ reloading…", "Sauvegarde restaurée ✿ rechargement…", "تم الاسترجاع ✿ إعادة التحميل…"], ["Select all the text and copy it", "Sélectionne tout le texte et copie-le", "حدّدي كل النص وانسخيه"], ["This is not a Money Diary backup", "Ce n'est pas une sauvegarde Money Diary", "هذه ليست نسخة احتياطية من يوميات المال"], ["Removed {*}", "Supprimé : {*}", "حُذف: {*}"], ["{*} back to planned", "{*} repassé en prévu", "{*} عاد إلى المخطط"], ["week starting Sunday · tap a bar to open it", "semaine à partir du dimanche · touche une barre pour l'ouvrir", "الأسبوع يبدأ يوم الأحد · اضغطي على عمود لفتحه"], ["Going out this month", "Dépenses de ce mois-ci", "مصاريف هذا الشهر"], ["Still", "Encore", "لا يزال"]];
+  const DICT = [["Money Diary", "Money Diary", "يوميات المال"], ["on this device", "sur cet appareil", "على هذا الجهاز"], ["☁︎ saved", "☁︎ enregistré", "☁︎ محفوظ"], ["☁︎ synced", "☁︎ synchronisé", "☁︎ متزامن"], ["not synced · saved on device", "non synchronisé · enregistré sur l'appareil", "غير متزامن · محفوظ على الجهاز"], ["offline · saved on device", "hors ligne · enregistré sur l'appareil", "بدون إنترنت · محفوظ على الجهاز"], ["offline · showing this device", "hors ligne · données de cet appareil", "بدون إنترنت · بيانات هذا الجهاز"], ["storage full", "stockage plein", "الذاكرة ممتلئة"], ["@Backup my data", "Sauvegarder mes données", "نسخ احتياطي لبياناتي"], ["@Switch light or dark mode", "Mode clair ou sombre", "الوضع الفاتح أو الداكن"], ["@Language", "Langue", "اللغة"], ["Language", "Langue", "اللغة"], ["Undo", "Annuler", "تراجع"], ["Done", "Terminé", "تم"], ["Delete", "Supprimer", "حذف"], ["Remove", "Retirer", "إزالة"], ["Reset", "Réinitialiser", "إعادة ضبط"], ["Add", "Ajouter", "إضافة"], ["@Add", "Ajouter", "إضافة"], ["Add ✿", "Ajouter ✿", "إضافة ✿"], ["Save ✿", "Enregistrer ✿", "حفظ ✿"], ["＋ add", "＋ ajouter", "＋ إضافة"], ["delete ✕", "supprimer ✕", "حذف ✕"], ["show all", "tout afficher", "عرض الكل"], ["Other", "Autre", "أخرى"], ["Total", "Total", "المجموع"], ["Left", "Reste", "المتبقي"], ["Hours", "Heures", "الساعات"], ["h", "h", "س"], ["min", "min", "د"], ["now", "maintenant", "الآن"], ["in", "entrée", "دخول"], ["v{0}", "v{0}", "v{0}"], ["Home", "Accueil", "الرئيسية"], ["Month", "Mois", "الشهر"], ["Pay", "Salaire", "الراتب"], ["Savings", "Épargne", "الادخار"], ["Business", "Business", "المشروع"], ["@Previous month", "Mois précédent", "الشهر السابق"], ["@Next month", "Mois suivant", "الشهر التالي"], ["@Previous period", "Période précédente", "الفترة السابقة"], ["@Next period", "Période suivante", "الفترة التالية"], ["@Previous year", "Année précédente", "السنة السابقة"], ["@Next year", "Année suivante", "السنة التالية"], ["Good morning ✿", "Bonjour ✿", "صباح الخير ✿"], ["Hello ✿", "Coucou ✿", "مرحبا ✿"], ["Good evening ✿", "Bonsoir ✿", "مساء الخير ✿"], ["Good morning", "Bonjour", "صباح الخير"], ["Hello", "Coucou", "مرحبا"], ["Good evening", "Bonsoir", "مساء الخير"], ["{0} {1} · budget {2} – {3}", "{0} {1} · budget du {2} au {3}", "{0} {1} · الميزانية من {2} إلى {3}"], ["In my pocket now", "Dans ma poche", "في جيبي الآن"], ["in my pocket now", "dans ma poche", "في جيبي الآن"], ["Next pay", "Prochaine paie", "الراتب القادم"], ["on {0}", "le {0}", "يوم {0}"], ["on {0} · paused", "le {0} · en pause", "يوم {0} · موقوف"], ["{0} earned so far", "{0} gagnés jusqu'ici", "{0} كسبتِها حتى الآن"], ["My money this month", "Mon argent ce mois-ci", "أموالي هذا الشهر"], ["Where my money goes", "Où va mon argent", "أين يذهب مالي"], ["@Spending by category", "Dépenses par catégorie", "المصاريف حسب الفئة"], ["My savings growing", "Mon épargne qui grandit", "مدخراتي تكبر"], ["@Savings over time", "Épargne dans le temps", "الادخار عبر الوقت"], ["Back up your data", "Sauvegarde tes données", "احفظي نسخة من بياناتك"], ["Copy a backup so you never lose anything", "Copie une sauvegarde pour ne jamais rien perdre", "انسخي نسخة احتياطية حتى لا تفقدي شيئًا"], ["Last backup", "Dernière sauvegarde", "آخر نسخة احتياطية"], ["Last backup {0} days ago", "Dernière sauvegarde il y a {0} jours", "آخر نسخة احتياطية منذ {0} أيام"], ["{0} days ago", "il y a {0} jours", "منذ {0} أيام"], ["my business", "mon business", "مشروعي"], ["everything is ticked off", "tout est coché", "كل شيء مؤشَّر عليه"], ["all good", "tout va bien", "كل شيء بخير"], ["adding up your business…", "calcul de ton business…", "جارٍ حساب مشروعك…"], ["add your salary to start", "ajoute ton salaire pour commencer", "أضيفي راتبك للبدء"], ["nothing used yet", "rien d'utilisé pour l'instant", "لم يُستعمل شيء بعد"], ["new month", "nouveau mois", "شهر جديد"], ["This month", "Ce mois-ci", "هذا الشهر"], ["{0} − {1} already used", "{0} − {1} déjà utilisés", "{0} − {1} مستعملة"], ["{0} used of {1}", "{0} utilisés sur {1}", "{0} مستعملة من {1}"], ["{0} still planned", "{0} encore prévus", "{0} لا تزال مخططة"], ["Left at the end", "Reste à la fin", "المتبقي في النهاية"], ["Planned", "Prévu", "المخطط"], ["Really used", "Vraiment utilisé", "المستعمل فعليًا"], ["All ✿", "Tout ✿", "الكل ✿"], ["swipe right to tick ✓ · swipe left to delete · tap to edit", "glisse à droite pour cocher ✓ · à gauche pour supprimer · touche pour modifier", "اسحبي يمينًا للتأشير ✓ · يسارًا للحذف · اضغطي للتعديل"], ["↺ Same as last month · {0}", "↺ Comme le mois dernier · {0}", "↺ مثل الشهر الماضي · {0}"], ["↺ Same as last month:", "↺ Comme le mois dernier :", "↺ مثل الشهر الماضي:"], ["↺ back to this month", "↺ revenir à ce mois-ci", "↺ العودة إلى هذا الشهر"], ["→ right now you're in", "→ en ce moment tu es en", "→ أنتِ الآن في"], ["Add my pay of", "Ajouter ma paie du", "إضافة راتب"], ["Add my pay of {0}", "Ajouter ma paie du {0}", "إضافة راتب {0}"], ["{0} over plan", "{0} de plus que prévu", "{0} أكثر من المخطط"], ["{0} under plan", "{0} de moins que prévu", "{0} أقل من المخطط"], ["planned {0}", "prévu {0}", "المخطط {0}"], ["on plan", "comme prévu", "كما هو مخطط"], ["✓ right on plan", "✓ pile comme prévu", "✓ تمامًا كما هو مخطط"], ["more than planned", "plus que prévu", "أكثر من المخطط"], ["less than planned", "moins que prévu", "أقل من المخطط"], ["under plan", "sous le prévu", "أقل من المخطط"], ["all ticked ✓", "tout coché ✓", "كل شيء مؤشَّر ✓"], ["Marked as spent", "Marqué comme dépensé", "مُعلَّم كمصروف"], ["Ticked as saved", "Coché comme épargné", "مُعلَّم كمُدَّخر"], ["@Toggle done", "Cocher", "تأشير"], ["✓ spent", "✓ dépensé", "✓ صُرف"], ["✓ saved", "✓ épargné", "✓ ادُّخر"], ["✓ given", "✓ donné", "✓ أُعطي"], ["✓ undo", "✓ annuler", "✓ تراجع"], ["✓ paid", "✓ payé", "✓ دُفع"], ["✓ bought", "✓ acheté", "✓ اشتُري"], ["✓ paid back", "✓ remboursé", "✓ سُدِّد"], ["✓ invested", "✓ investi", "✓ استُثمر"], ["paid ✓", "payé ✓", "مدفوع ✓"], ["paid back ✓", "remboursé ✓", "مُسدَّد ✓"], ["given ✓", "donné ✓", "مُعطى ✓"], ["saved ✓", "épargné ✓", "مُدَّخر ✓"], ["spent ✓", "dépensé ✓", "مصروف ✓"], ["bought ✓", "acheté ✓", "مُشترى ✓"], ["invested ✓", "investi ✓", "مُستثمَر ✓"], ["@Mark as given", "Marquer comme donné", "تعليم كمُعطى"], ["@Mark as paid", "Marquer comme payé", "تعليم كمدفوع"], ["@Mark as paid back", "Marquer comme remboursé", "تعليم كمُسدَّد"], ["@Mark as saved", "Marquer comme épargné", "تعليم كمُدَّخر"], ["@Mark as spent", "Marquer comme dépensé", "تعليم كمصروف"], ["@Mark as bought", "Marquer comme acheté", "تعليم كمُشترى"], ["@Mark as invested", "Marquer comme investi", "تعليم كمُستثمَر"], ["planned", "prévu", "مخطط"], ["to buy", "à acheter", "للشراء"], ["to give", "à donner", "للعطاء"], ["to put aside", "à mettre de côté", "للادخار"], ["to pay", "à payer", "للدفع"], ["to pay back", "à rembourser", "للتسديد"], ["to invest", "à investir", "للاستثمار"], ["spent", "dépensé", "مصروف"], ["saved", "épargné", "مُدَّخر"], ["given", "donné", "مُعطى"], ["paid", "payé", "مدفوع"], ["bought", "acheté", "مُشترى"], ["paid back", "remboursé", "مُسدَّد"], ["invested", "investi", "مُستثمَر"], ["Food", "Nourriture", "الطعام"], ["Shopping", "Shopping", "التسوق"], ["Wishlist", "Envies", "قائمة الأمنيات"], ["Projects", "Projets", "المشاريع"], ["Sadaqa", "Sadaqa", "الصدقة"], ["Bills", "Factures", "الفواتير"], ["Debts", "Dettes", "الديون"], ["Groceries", "Courses", "البقالة"], ["Restaurants", "Restaurants", "المطاعم"], ["Coffee", "Café", "قهوة"], ["Takeaway", "À emporter", "طعام جاهز"], ["Lunch at work", "Déjeuner au travail", "غداء العمل"], ["Bubble tea", "Bubble tea", "بابل تي"], ["Shein", "Shein", "Shein"], ["Clothes", "Vêtements", "ملابس"], ["Nails", "Ongles", "أظافر"], ["Makeup", "Maquillage", "مكياج"], ["Hair", "Cheveux", "شعر"], ["Going out", "Sorties", "خرجات"], ["Tablet", "Tablette", "جهاز لوحي"], ["Sneakers", "Baskets", "أحذية رياضية"], ["Headphones", "Casque", "سماعات"], ["Books", "Livres", "كتب"], ["Bag", "Sac", "حقيبة"], ["Course", "Formation", "دورة"], ["Small business", "Petit business", "مشروع صغير"], ["Room decor", "Déco de chambre", "ديكور الغرفة"], ["Trip", "Voyage", "رحلة"], ["Content creation", "Création de contenu", "صناعة المحتوى"], ["Mosque", "Mosquée", "المسجد"], ["Charity", "Association", "جمعية خيرية"], ["Family in need", "Famille dans le besoin", "عائلة محتاجة"], ["Feed someone", "Nourrir quelqu'un", "إطعام شخص"], ["Water well", "Puits d'eau", "بئر ماء"], ["Zakat", "Zakat", "الزكاة"], ["Holiday", "Vacances", "عطلة"], ["Emergency fund", "Épargne de secours", "صندوق الطوارئ"], ["Future home", "Future maison", "البيت المستقبلي"], ["Rent", "Loyer", "الإيجار"], ["Phone", "Téléphone", "الهاتف"], ["Electricity", "Électricité", "الكهرباء"], ["Transport", "Transport", "المواصلات"], ["Subscriptions", "Abonnements", "الاشتراكات"], ["Credit card", "Carte de crédit", "بطاقة ائتمان"], ["Loan", "Prêt", "قرض"], ["Pay back a friend", "Rembourser une amie", "تسديد دين لصديقة"], ["Car loan", "Crédit auto", "قرض السيارة"], ["Student loan", "Prêt étudiant", "قرض الدراسة"], ["Stock", "Stock", "البضاعة"], ["Ads", "Pubs", "الإعلانات"], ["Website", "Site web", "الموقع"], ["Photos", "Photos", "الصور"], ["Shipping", "Livraison", "الشحن"], ["Tools", "Outils", "الأدوات"], ["Edit item", "Modifier", "تعديل العنصر"], ["Edit prélèvement", "Modifier le prélèvement", "تعديل الاقتطاع"], ["New prélèvement", "Nouveau prélèvement", "اقتطاع جديد"], ["Take out of {0}", "À retirer de {0}", "يُخصم من {0}"], ["@What is it?", "C'est quoi ?", "ما هو؟"], ["@What is it? e.g. Groceries", "C'est quoi ? ex. Courses", "ما هو؟ مثلًا البقالة"], ["@What is it? e.g. Nike hoodie", "C'est quoi ? ex. sweat Nike", "ما هو؟ مثلًا هودي Nike"], ["@What is it? e.g. Shein", "C'est quoi ? ex. Shein", "ما هو؟ مثلًا Shein"], ["Quick ideas", "Idées rapides", "أفكار سريعة"], ["Pick an icon", "Choisis une icône", "اختاري أيقونة"], ["How often", "Fréquence", "كم مرة"], ["Once", "Une fois", "مرة واحدة"], ["Every month", "Chaque mois", "كل شهر"], ["Instalments", "En plusieurs fois", "بالتقسيط"], ["Every year", "Chaque année", "كل سنة"], ["Each year", "Chaque année", "كل سنة"], ["Number of payments", "Nombre de paiements", "عدد الدفعات"], ["First payment", "Premier paiement", "الدفعة الأولى"], ["Last payment", "Dernier paiement", "الدفعة الأخيرة"], ["Payment date", "Date du paiement", "تاريخ الدفع"], ["Total price", "Prix total", "السعر الإجمالي"], ["No end date", "Sans fin", "بدون تاريخ نهاية"], ["Until a date", "Jusqu'à une date", "حتى تاريخ معين"], ["Tick automatically on the day", "Cocher automatiquement le jour J", "تأشير تلقائي في اليوم"], ["@Tick automatically", "Cocher automatiquement", "تأشير تلقائي"], ["Changes here are for this month only.", "Ces changements ne valent que pour ce mois-ci.", "هذه التغييرات لهذا الشهر فقط."], ["Edit all", "Tout modifier", "تعديل الكل"], ["Shorter months use their last day.", "Les mois plus courts utilisent leur dernier jour.", "الأشهر الأقصر تستعمل آخر يوم فيها."], ["Item", "Article", "قطعة"], ["Goal", "Objectif", "الهدف"], ["How much did you really spend?", "Combien as-tu vraiment dépensé ?", "كم صرفتِ فعلًا؟"], ["How much did you really pay?", "Combien as-tu vraiment payé ?", "كم دفعتِ فعلًا؟"], ["How much did you really save?", "Combien as-tu vraiment épargné ?", "كم ادّخرتِ فعلًا؟"], ["How much did you really give?", "Combien as-tu vraiment donné ?", "كم أعطيتِ فعلًا؟"], ["How much did you really pay back?", "Combien as-tu vraiment remboursé ?", "كم سدّدتِ فعلًا؟"], ["How much did you really invest?", "Combien as-tu vraiment investi ?", "كم استثمرتِ فعلًا؟"], ["✓ Exactly {0}, as planned", "✓ Exactement {0}, comme prévu", "✓ بالضبط {0}، كما هو مخطط"], ["or a different amount", "ou un autre montant", "أو مبلغًا آخر"], ["My pay of {0}", "Ma paie du {0}", "راتبي ليوم {0}"], ["What you receive on {0} (for {1}'s work). It's your money from {2} to {3}: every item you add is taken from it.", "Ce que tu reçois le {0} (pour le travail de {1}). C'est ton argent du {2} au {3} : chaque élément ajouté est pris dessus.", "ما تستلمينه يوم {0} (عن عمل شهر {1}). هذا مالك من {2} إلى {3}: كل عنصر تضيفينه يُخصم منه."], ["Estimate for {0}'s work: {1} · use it", "Estimation pour le travail de {0} : {1} · l'utiliser", "تقدير عمل شهر {0}: {1} · استعمليه"], ["When do you get paid?", "Quand es-tu payée ?", "متى تستلمين راتبك؟"], ["Each month in your diary will run from your payday to the day before the next one.", "Chaque mois de ton diary va de ton jour de paie à la veille du suivant.", "كل شهر في مذكرتك يمتد من يوم الراتب حتى اليوم الذي يسبق الراتب التالي."], ["{0} → {1}", "du {0} au {1}", "من {0} إلى {1}"], ["{0} → end of month", "du {0} à la fin du mois", "من {0} حتى نهاية الشهر"], ["Payday set to the", "Jour de paie fixé au", "تم ضبط يوم الراتب على"], ["Payday set to the {0} ✿", "Jour de paie fixé au {0} ✿", "تم ضبط يوم الراتب على {0} ✿"], ["Save this amount", "Enregistrer ce montant", "حفظ هذا المبلغ"], ["My prélèvements", "Mes prélèvements", "اقتطاعاتي"], ["Prélèvements", "Prélèvements", "الاقتطاعات"], ["Nothing yet. Add your subscriptions or payments in several times.", "Rien pour l'instant. Ajoute tes abonnements ou paiements en plusieurs fois.", "لا شيء بعد. أضيفي اشتراكاتك أو دفعاتك بالتقسيط."], ["＋ Add a prélèvement", "＋ Ajouter un prélèvement", "＋ إضافة اقتطاع"], ["subscriptions, pay in {0}x, yearly…", "abonnements, paiement en {0}x, annuel…", "اشتراكات، دفع على {0} مرات، سنوي…"], ["every month on the {0}", "chaque mois le {0}", "كل شهر يوم {0}"], ["every year on {0}", "chaque année le {0}", "كل سنة يوم {0}"], ["already planned in later months", "déjà prévu les mois suivants", "مخطط مسبقًا في الأشهر القادمة"], ["Prélèvement added ✿", "Prélèvement ajouté ✿", "تمت إضافة الاقتطاع ✿"], ["Prélèvement updated ✿", "Prélèvement modifié ✿", "تم تعديل الاقتطاع ✿"], ["Prélèvement deleted", "Prélèvement supprimé", "تم حذف الاقتطاع"], ["Prélèvement added · next on {0}", "Prélèvement ajouté · prochain le {0}", "تمت إضافة الاقتطاع · التالي يوم {0}"], ["Stops after {0}", "S'arrête après le {0}", "يتوقف بعد {0}"], ["Stops after {0} ✿", "S'arrête après le {0} ✿", "يتوقف بعد {0} ✿"], ["Removed for this month only", "Retiré pour ce mois-ci seulement", "حُذف لهذا الشهر فقط"], ["Copied last month's plan ✿", "Plan du mois dernier copié ✿", "تم نسخ خطة الشهر الماضي ✿"], ["Nothing planned last month yet", "Rien de prévu le mois dernier", "لا شيء مخطط في الشهر الماضي"], ["My pay", "Ma paie", "راتبي"], ["work · paid {0}", "travail · payé le {0}", "العمل · يُدفع يوم {0}"], ["estimated net pay", "salaire net estimé", "الراتب الصافي التقديري"], ["Apprenticeship", "Apprentissage", "تمهين"], ["Apprenticeship ✎", "Apprentissage ✎", "تمهين ✎"], ["Regular contract", "Contrat classique", "عقد عادي"], ["Regular contract ✎", "Contrat classique ✎", "عقد عادي ✎"], ["signed from {0} {1}", "signé à partir du {0} {1}", "موقّع ابتداءً من {0} {1}"], ["signed before {0} {1}", "signé avant le {0} {1}", "موقّع قبل {0} {1}"], ["contrat pro, CDD, CDI…", "contrat pro, CDD, CDI…", "عقد احترافي، CDD، CDI…"], ["{0} gross − {1} taken off + {2} extra", "{0} brut − {1} retenus + {2} en plus", "{0} إجمالي − {1} مقتطعة + {2} إضافية"], ["{0} gross − {1} taken off", "{0} brut − {1} retenus", "{0} إجمالي − {1} مقتطعة"], ["Earned so far", "Gagné jusqu'ici", "المكسوب حتى الآن"], ["if you stopped today · {0} of {1} paid days done", "si tu arrêtais aujourd'hui · {0} jours payés sur {1}", "لو توقفتِ اليوم · {0} من {1} يوم مدفوع"], ["Contract paused", "Contrat suspendu", "العقد موقوف"], ["since {0}", "depuis le {0}", "منذ {0}"], ["since {0} until {1}", "du {0} au {1}", "من {0} حتى {1}"], ["since {0} · end not decided", "depuis le {0} · fin pas encore connue", "منذ {0} · النهاية غير محددة"], ["these days are not paid", "ces jours ne sont pas payés", "هذه الأيام غير مدفوعة"], ["Details ▾", "Détails ▾", "التفاصيل ▾"], ["Hide details ▴", "Masquer ▴", "إخفاء التفاصيل ▴"], ["Use it", "L'utiliser", "استعمليه"], ["Gross pay", "Salaire brut", "الراتب الإجمالي"], ["Gross pay · {0}% of SMIC", "Salaire brut · {0} % du SMIC", "الراتب الإجمالي · {0}% من SMIC"], ["Gross · {0} of {1} days", "Brut · {0} jours sur {1}", "الإجمالي · {0} من {1} يوم"], ["Gross · {0} of {1} days (from {2})", "Brut · {0} jours sur {1} (depuis le {2})", "الإجمالي · {0} من {1} يوم (منذ {2})"], ["Gross · {0} of {1} days · {2} paused", "Brut · {0} jours sur {1} · {2} suspendus", "الإجمالي · {0} من {1} يوم · {2} موقوفة"], ["Gross · {0} of {1} days (from {2}) · {3} paused", "Brut · {0} jours sur {1} (depuis le {2}) · {3} suspendus", "الإجمالي · {0} من {1} يوم (منذ {2}) · {3} موقوفة"], ["Pension contributions", "Cotisations retraite", "اشتراكات التقاعد"], ["CSG-CRDS", "CSG-CRDS", "CSG-CRDS"], ["Mutuelle (health insurance)", "Mutuelle", "التأمين الصحي التكميلي"], ["Also taken off", "Autres retenues", "اقتطاعات أخرى"], ["Extra hours", "Heures sup", "ساعات إضافية"], ["Extra hours · {0}", "Heures sup · {0}", "ساعات إضافية · {0}"], ["Unpaid absences · {0}", "Absences non payées · {0}", "غيابات غير مدفوعة · {0}"], ["Estimate only, based on apprenticeship (signed from {0} {1}) rules and a SMIC of {2}. Your payslip is the final word. Tap a day to change it.", "Simple estimation, selon les règles de l'apprentissage (signé à partir du {0} {1}) et un SMIC de {2}. Ta fiche de paie fait foi. Touche un jour pour le modifier.", "هذا تقدير فقط، حسب قواعد التمهين (موقّع ابتداءً من {0} {1}) وحد أدنى للأجور SMIC قدره {2}. قسيمة راتبك هي المرجع. اضغطي على يوم لتغييره."], ["Estimate only, based on apprenticeship (signed before {0} {1}) rules and a SMIC of {2}. Your payslip is the final word. Tap a day to change it.", "Simple estimation, selon les règles de l'apprentissage (signé avant le {0} {1}) et un SMIC de {2}. Ta fiche de paie fait foi. Touche un jour pour le modifier.", "هذا تقدير فقط، حسب قواعد التمهين (موقّع قبل {0} {1}) وحد أدنى للأجور SMIC قدره {2}. قسيمة راتبك هي المرجع. اضغطي على يوم لتغييره."], ["Estimate only, based on regular contract (contrat pro, CDD, CDI…) rules and a SMIC of {0}. Your payslip is the final word. Tap a day to change it.", "Simple estimation, selon les règles d'un contrat classique (contrat pro, CDD, CDI…) et un SMIC de {0}. Ta fiche de paie fait foi. Touche un jour pour le modifier.", "هذا تقدير فقط، حسب قواعد العقد العادي (عقد احترافي، CDD، CDI…) وحد أدنى للأجور SMIC قدره {0}. قسيمة راتبك هي المرجع. اضغطي على يوم لتغييره."], ["Today · {0} {1}", "Aujourd'hui · {0} {1}", "اليوم · {0} {1}"], ["In since", "Arrivée à", "حاضرة منذ"], ["· {0} so far", "· {0} pour l'instant", "· {0} حتى الآن"], ["Clock out", "Pointer la sortie", "تسجيل الخروج"], ["Clock in", "Pointer l'arrivée", "تسجيل الدخول"], ["Not clocked in yet", "Pas encore pointé", "لم تسجّلي الدخول بعد"], ["Weekend · rest well", "Week-end · repose-toi bien", "عطلة نهاية الأسبوع · ارتاحي جيدًا"], ["Public holiday", "Jour férié", "عطلة رسمية"], ["Clocked in at {0}", "Arrivée pointée à {0}", "سُجّل الدخول على {0}"], ["Clocked out at {0} ✿", "Sortie pointée à {0} ✿", "سُجّل الخروج على {0} ✿"], ["Calendar", "Calendrier", "التقويم"], ["List", "Liste", "القائمة"], ["Worked", "Travaillé", "العمل"], ["Expected", "Prévu", "المتوقع"], ["{0} worked", "{0} travaillées", "{0} عمل"], ["of ~{0}", "sur ~{0}", "من ~{0}"], ["Week of {0}", "Semaine du {0}", "أسبوع {0}"], ["Work", "Travail", "عمل"], ["School", "École", "مدرسة"], ["Paid leave", "Congé payé", "عطلة مدفوعة"], ["Sick", "Malade", "مرض"], ["Unpaid absence", "Absence non payée", "غياب غير مدفوع"], ["Weekend", "Week-end", "عطلة نهاية الأسبوع"], ["Workday", "Jour de travail", "يوم عمل"], ["Not started", "Pas commencé", "لم يبدأ"], ["Not filled", "Non rempli", "غير معبأ"], ["not filled · counted as usual", "non rempli · compté comme d'habitude", "غير معبأ · يُحسب كالعادة"], ["counted as usual", "compté comme d'habitude", "يُحسب كالعادة"], ["usual day", "journée habituelle", "يوم عادي"], ["Usual day", "Journée habituelle", "يوم عادي"], ["school day · paid", "jour d'école · payé", "يوم دراسة · مدفوع"], ["school", "école", "مدرسة"], ["sick", "malade", "مرض"], ["holiday", "férié", "عطلة"], ["weekend", "week-end", "عطلة نهاية الأسبوع"], ["unpaid", "non payé", "غير مدفوع"], ["absent", "absente", "غائبة"], ["paused", "suspendu", "موقوف"], ["not paid", "non payé", "غير مدفوع"], ["before you started", "avant ton début", "قبل أن تبدئي"], ["leave", "congé", "عطلة"], ["{0} → {1} · {2} min break", "{0} → {1} · {2} min de pause", "{0} → {1} · استراحة {2} د"], ["{0} → now", "{0} → maintenant", "{0} → الآن"], ["Arrived", "Arrivée", "الوصول"], ["Left work", "Départ", "المغادرة"], ["Break (min)", "Pause (min)", "الاستراحة (د)"], ["Use my usual hours", "Mes horaires habituels", "استعمال ساعاتي المعتادة"], ["Stop", "Arrêter", "إيقاف"], ["My contract", "Mon contrat", "عقدي"], ["Contract", "Contrat", "العقد"], ["Gross per month", "Brut par mois", "الإجمالي في الشهر"], ["Percent of the SMIC", "Pourcentage du SMIC", "نسبة من SMIC"], ["Fixed amount", "Montant fixe", "مبلغ ثابت"], ["{0}% of the SMIC", "{0} % du SMIC", "{0}% من SMIC"], ["% of the SMIC", "% du SMIC", "% من SMIC"], ["= {0} gross in {1}", "= {0} brut en {1}", "= {0} إجمالي في {1}"], ["Hours per week", "Heures par semaine", "الساعات في الأسبوع"], ["@Hours worked per week", "Heures travaillées par semaine", "ساعات العمل في الأسبوع"], ["Usual start", "Début habituel", "البداية المعتادة"], ["Usual end", "Fin habituelle", "النهاية المعتادة"], ["Usual break", "Pause habituelle", "الاستراحة المعتادة"], ["Other business cost (ads, tools…)", "Autre frais (pubs, outils…)", "تكاليف أخرى (إعلانات، أدوات…)"], ["My work period", "Ma période de travail", "فترة عملي"], ["I get paid for a month's work", "Je suis payée pour un mois de travail", "أتقاضى أجر شهر عمل"], ["Same month · {0}", "Le même mois · le {0}", "في نفس الشهر · يوم {0}"], ["Next month · {0}", "Le mois suivant · le {0}", "في الشهر التالي · يوم {0}"], ["I'm paid on the", "Je suis payée le", "أستلم راتبي يوم"], ["of the month", "du mois", "من الشهر"], ["Started on", "Commencé le", "بدأت يوم"], ["Paid on the", "Payée le", "تُدفع يوم"], ["＋ Pause my contract", "＋ Suspendre mon contrat", "＋ إيقاف عقدي مؤقتًا"], ["Paused from", "Suspendu du", "موقوف من"], ["Until", "Jusqu'au", "حتى"], ["No end date yet: leave “Until” empty.", "Pas encore de date de fin : laisse « Jusqu'au » vide.", "لا يوجد تاريخ نهاية بعد: اتركي خانة «حتى» فارغة."], ["If your contract is suspended (for example while waiting for a work permit), add the dates: those days won't be paid.", "Si ton contrat est suspendu (par exemple en attendant une autorisation de travail), ajoute les dates : ces jours ne seront pas payés.", "إذا كان عقدك موقوفًا (مثلًا في انتظار رخصة العمل)، أضيفي التواريخ: تلك الأيام لن تُدفع."], ["Pay settings saved ✿", "Réglages de paie enregistrés ✿", "تم حفظ إعدادات الراتب ✿"], ["{0} is now your pay of {1} ✿", "{0} est maintenant ta paie du {1} ✿", "{0} أصبح راتبك ليوم {1} ✿"], ["added as your pay of", "ajouté comme ta paie du", "أُضيف كراتبك ليوم"], ["Paid on {0}", "Payée le {0}", "يُدفع يوم {0}"], ["paid {0}", "payé le {0}", "يُدفع {0}"], ["your money from {0} to {1}", "ton argent du {0} au {1}", "مالك من {0} إلى {1}"], ["{0} / {1}", "{0} / {1}", "{0} / {1}"], ["balance ✎", "solde ✎", "الرصيد ✎"], ["How much is in your business account right now?", "Combien as-tu sur ton compte business maintenant ?", "كم يوجد في حساب مشروعك الآن؟"], ["Profit in {0}", "Bénéfice en {0}", "الربح في {0}"], ["profit", "bénéfice", "الربح"], ["profit ✿", "bénéfice ✿", "الربح ✿"], ["Profit per week", "Bénéfice par semaine", "الربح في الأسبوع"], ["@Profit per week, last {0} weeks", "Bénéfice par semaine, {0} dernières semaines", "الربح في الأسبوع، آخر {0} أسابيع"], ["in {0} weeks", "en {0} semaines", "في {0} أسابيع"], ["week starting Sunday · tap a bar to open it", "semaine à partir du dimanche · touche une barre pour l'ouvrir", "الأسبوع يبدأ يوم الأحد · اضغطي على عمود لفتحه"], ["{0} item sold · bought {1} · sold {2}", "{0} article vendu · acheté {1} · vendu {2}", "بِيع {0} قطعة · الشراء {1} · البيع {2}"], ["{0} items sold · bought {1} · sold {2}", "{0} articles vendus · achetés {1} · vendus {2}", "بِيعت {0} قطع · الشراء {1} · البيع {2}"], ["{0} sold · {1} for sale", "{0} vendu · {1} en vente", "{0} مُباعة · {1} للبيع"], ["Profit = what you sold − what those items cost. The part paid with your pay also comes out of your budget in the Month tab. Tap a day to see its week.", "Bénéfice = ce que tu as vendu − ce que ces articles ont coûté. La partie payée avec ton salaire sort aussi de ton budget dans l'onglet Mois. Touche un jour pour voir sa semaine.", "الربح = ما بِعتِه − تكلفة تلك القطع. الجزء المدفوع من راتبك يُخصم أيضًا من ميزانيتك في تبويب الشهر. اضغطي على يوم لرؤية أسبوعه."], ["Buying day · {0} item for {1}", "Jour d'achat · {0} article pour {1}", "يوم الشراء · {0} قطعة بـ {1}"], ["Buying day · {0} items for {1}", "Jour d'achat · {0} articles pour {1}", "يوم الشراء · {0} قطع بـ {1}"], ["Buying day · add what you bought", "Jour d'achat · ajoute ce que tu as acheté", "يوم الشراء · أضيفي ما اشتريتِه"], ["Selling day · tap “Sold” on what you sold", "Jour de vente · touche « Vendu » sur ce que tu as vendu", "يوم البيع · اضغطي «بِيع» على ما بِعتِه"], ["{0} · buying day", "{0} · jour d'achat", "{0} · يوم الشراء"], ["{0} · selling day", "{0} · jour de vente", "{0} · يوم البيع"], ["Nothing bought this week", "Rien acheté cette semaine", "لم يُشترَ شيء هذا الأسبوع"], ["Still for sale from before", "Encore en vente d'avant", "لا يزال للبيع من قبل"], ["Still for sale", "Encore en vente", "لا يزال للبيع"], ["Add an item I bought", "Ajouter un article acheté", "إضافة قطعة اشتريتها"], ["Add another item", "Ajouter un autre article", "إضافة قطعة أخرى"], ["I bought an item", "J'ai acheté un article", "اشتريتُ قطعة"], ["＋ buy", "＋ acheter", "＋ شراء"], ["buy", "achat", "شراء"], ["Bought", "Acheté", "الشراء"], ["Bought for", "Acheté pour", "اشتُري بـ"], ["Bought on", "Acheté le", "اشتُري يوم"], ["bought {0} · {1}", "acheté {0} · {1}", "اشتُري بـ {0} · {1}"], ["Paid with", "Payé avec", "الدفع بـ"], ["From my pay", "Avec ma paie", "من راتبي"], ["Both", "Les deux", "كلاهما"], ["Sold", "Vendu", "بِيع"], ["@Sold", "Vendu", "بِيع"], ["Sold (profit)", "Vendu (bénéfice)", "بِيع (الربح)"], ["Sold for", "Vendu pour", "بِيع بـ"], ["Sold on", "Vendu le", "بِيع يوم"], ["Sold! For how much?", "Vendu ! Pour combien ?", "بِيع! بكم؟"], ["for sale", "en vente", "للبيع"], ["Sold {*}", "Vendu : {*}", "بِيع: {*}"], ["added to your budget ✓", "ajouté à ton budget ✓", "أُضيف إلى ميزانيتك ✓"], ["added ✿", "ajouté ✿", "أُضيف ✿"], ["going out", "sorties", "خرجات"], ["You've saved", "Tu as épargné", "ادّخرتِ"], ["in total", "au total", "في المجموع"], ["{0} month of putting money aside ✿", "{0} mois à mettre de l'argent de côté ✿", "{0} شهر من الادخار ✿"], ["{0} months of putting money aside ✿", "{0} mois à mettre de l'argent de côté ✿", "{0} أشهر من الادخار ✿"], ["Your pots", "Tes cagnottes", "حصّالاتك"], ["Month by month", "Mois par mois", "شهرًا بشهر"], ["My {0} goal", "Mon objectif {0}", "هدفي لعام {0}"], ["My {0} savings goal", "Mon objectif d'épargne {0}", "هدف ادخاري لعام {0}"], ["My savings goal", "Mon objectif d'épargne", "هدف ادخاري"], ["Set my {0} goal", "Fixer mon objectif {0}", "تحديد هدفي لعام {0}"], ["How much do you want to put aside this year?", "Combien veux-tu mettre de côté cette année ?", "كم تريدين أن تدّخري هذه السنة؟"], ["Set how much you want to save in {0}. You've already put aside", "Fixe combien tu veux épargner en {0}. Tu as déjà mis de côté", "حدّدي كم تريدين أن تدّخري في {0}. لقد ادّخرتِ بالفعل"], ["if the rest goes as planned ({0} to go)", "si le reste se passe comme prévu (encore {0})", "إذا سار الباقي كما هو مخطط (بقي {0})"], ["{0}% of my pay", "{0} % de ma paie", "{0}% من راتبي"], ["of {0} pay", "sur {0} de paie", "من راتب {0}"], ["Goal set: {0}", "Objectif fixé : {0}", "تم تحديد الهدف: {0}"], ["Goal set: {0} ✿", "Objectif fixé : {0} ✿", "تم تحديد الهدف: {0} ✿"], ["Goal removed", "Objectif supprimé", "تم حذف الهدف"], ["Saved", "Épargné", "المُدَّخر"], ["My backup", "Ma sauvegarde", "نسختي الاحتياطية"], ["Copy this text and keep it somewhere safe (notes, email to yourself). Paste it back below to restore everything, for example after reinstalling the app.", "Copie ce texte et garde-le en lieu sûr (notes, mail à toi-même). Colle-le plus bas pour tout restaurer, par exemple après avoir réinstallé l'appli.", "انسخي هذا النص واحتفظي به في مكان آمن (الملاحظات، أو بريد لنفسك). الصقيه في الأسفل لاسترجاع كل شيء، مثلًا بعد إعادة تثبيت التطبيق."], ["Copy my backup", "Copier ma sauvegarde", "نسخ نسختي الاحتياطية"], ["Restore", "Restaurer", "استرجاع"], ["@Paste a backup here", "Colle une sauvegarde ici", "الصقي النسخة الاحتياطية هنا"], ["Restore this backup", "Restaurer cette sauvegarde", "استرجاع هذه النسخة"], ["Backup my data", "Sauvegarder mes données", "نسخ احتياطي لبياناتي"], ["Backup copied ✿ paste it in your notes", "Sauvegarde copiée ✿ colle-la dans tes notes", "تم نسخ النسخة الاحتياطية ✿ الصقيها في ملاحظاتك"], ["Backup restored ✿ reloading…", "Sauvegarde restaurée ✿ rechargement…", "تم الاسترجاع ✿ إعادة التحميل…"], ["Select all the text and copy it", "Sélectionne tout le texte et copie-le", "حدّدي كل النص وانسخيه"], ["This is not a Money Diary backup", "Ce n'est pas une sauvegarde Money Diary", "هذه ليست نسخة احتياطية من يوميات المال"], ["Removed {*}", "Supprimé : {*}", "حُذف: {*}"], ["{*} back to planned", "{*} repassé en prévu", "{*} عاد إلى المخطط"], ["week starting Sunday · tap a bar to open it", "semaine à partir du dimanche · touche une barre pour l'ouvrir", "الأسبوع يبدأ يوم الأحد · اضغطي على عمود لفتحه"], ["Going out this month", "Dépenses de ce mois-ci", "مصاريف هذا الشهر"], ["Still", "Encore", "لا يزال"], ["Welcome to Money Diary ✿", "Bienvenue dans Money Diary ✿", "مرحبًا بكِ في يوميات المال ✿"], ["Three little things before we start. You can change them later.", "Trois petites choses avant de commencer. Tu pourras les changer plus tard.", "ثلاثة أشياء صغيرة قبل أن نبدأ. يمكنكِ تغييرها لاحقًا."], ["Currency", "Devise", "العملة"], ["Let's start ✿", "C'est parti ✿", "لنبدأ ✿"], ["start a project", "lancer un projet", "ابدئي مشروعًا"], ["this month", "ce mois-ci", "هذا الشهر"], ["add your pay", "ajoute ta paie", "أضيفي راتبك"], ["Add your first expenses to see where your money goes", "Ajoute tes premières dépenses pour voir où va ton argent", "أضيفي مصاريفك الأولى لتري أين يذهب مالك"], ["Add what you want to spend, buy, save or pay this month. Everything comes out of your salary.", "Ajoute ce que tu veux dépenser, acheter, épargner ou payer ce mois-ci. Tout est pris sur ton salaire.", "أضيفي ما تريدين صرفه أو شراءه أو ادخاره أو دفعه هذا الشهر. كل شيء يُخصم من راتبك."], ["+ Add my first item", "+ Ajouter mon premier élément", "+ إضافة أول عنصر"], ["Copy last month's plan", "Copier le plan du mois dernier", "نسخ خطة الشهر الماضي"], ["Nothing planned yet", "Rien de prévu pour l'instant", "لا شيء مخطط بعد"], ["+ Save something this month", "+ Épargner quelque chose ce mois-ci", "+ ادّخري شيئًا هذا الشهر"], ["In “My month”, add an item and choose Savings. It comes out of your salary and shows up here.", "Dans « Mon mois », ajoute un élément et choisis Épargne. C'est pris sur ton salaire et ça s'affiche ici.", "في «شهري»، أضيفي عنصرًا واختاري الادخار. يُخصم من راتبك ويظهر هنا."], ["No savings yet", "Pas encore d'épargne", "لا يوجد ادخار بعد"], ["Set how much you want to save in {0}.", "Fixe combien tu veux épargner en {0}.", "حدّدي كم تريدين أن تدّخري في {0}."], ["none yet", "rien pour l'instant", "لا شيء بعد"], ["Coming up", "À venir", "قريبًا"], ["see all", "tout voir", "عرض الكل"], ["Edit", "Modifier", "تعديل"], ["Fixed pay", "Salaire fixe", "راتب ثابت"], ["Fixed pay ✎", "Salaire fixe ✎", "راتب ثابت ✎"], ["the same net amount every month", "le même montant net chaque mois", "نفس المبلغ الصافي كل شهر"], ["Paid by the hour", "Payée à l'heure", "أجر بالساعة"], ["Paid by the hour ✎", "Payée à l'heure ✎", "أجر بالساعة ✎"], ["net per hour × the hours you work", "net par heure × tes heures travaillées", "الصافي في الساعة × ساعات عملك"], ["France · signed from {0} {1}", "France · signé à partir du {0} {1}", "فرنسا · موقّع ابتداءً من {0} {1}"], ["France · signed before {0} {1}", "France · signé avant le {0} {1}", "فرنسا · موقّع قبل {0} {1}"], ["France · contrat pro, CDD, CDI…", "France · contrat pro, CDD, CDI…", "فرنسا · عقد احترافي، CDD، CDI…"], ["Net pay per month", "Salaire net par mois", "الراتب الصافي في الشهر"], ["Net pay per hour", "Salaire net par heure", "الأجر الصافي في الساعة"], ["Health insurance", "Mutuelle", "التأمين الصحي"], ["Monthly pay", "Salaire du mois", "راتب الشهر"], ["Hours · {0}", "Heures · {0}", "الساعات · {0}"], ["{0} × {1} per hour", "{0} × {1} de l'heure", "{0} × {1} في الساعة"], ["{0} pay", "{0} de paie", "{0} راتب"], ["{0} pay − {1} taken off", "{0} de paie − {1} retenus", "{0} راتب − {1} مقتطعة"], ["{0} pay − {1} taken off + {2} extra", "{0} de paie − {1} retenus + {2} en plus", "{0} راتب − {1} مقتطعة + {2} إضافية"], ["{0} pay + {1} extra", "{0} de paie + {1} en plus", "{0} راتب + {1} إضافية"], ["{0} × {1} per hour + {2} extra", "{0} × {1} de l'heure + {2} en plus", "{0} × {1} في الساعة + {2} إضافية"], ["Set up my pay", "Configurer ma paie", "إعداد راتبي"], ["Estimate only, from the pay you entered. Your payslip is the final word. Tap a day to change it.", "Simple estimation, à partir de la paie que tu as saisie. Ta fiche de paie fait foi. Touche un jour pour le modifier.", "هذا تقدير فقط، حسب الراتب الذي أدخلتِه. قسيمة راتبك هي المرجع. اضغطي على يوم لتغييره."], ["Estimate only, based on French rules (signed from {0} {1}) and a SMIC of {2}. Your payslip is the final word. Tap a day to change it.", "Simple estimation, selon les règles françaises (signé à partir du {0} {1}) et un SMIC de {2}. Ta fiche de paie fait foi. Touche un jour pour le modifier.", "هذا تقدير فقط، حسب القواعد الفرنسية (موقّع ابتداءً من {0} {1}) وحد أدنى للأجور SMIC قدره {2}. قسيمة راتبك هي المرجع. اضغطي على يوم لتغييره."], ["Estimate only, based on French rules (signed before {0} {1}) and a SMIC of {2}. Your payslip is the final word. Tap a day to change it.", "Simple estimation, selon les règles françaises (signé avant le {0} {1}) et un SMIC de {2}. Ta fiche de paie fait foi. Touche un jour pour le modifier.", "هذا تقدير فقط، حسب القواعد الفرنسية (موقّع قبل {0} {1}) وحد أدنى للأجور SMIC قدره {2}. قسيمة راتبك هي المرجع. اضغطي على يوم لتغييره."], ["Estimate only, based on French rules (contrat pro, CDD, CDI…) and a SMIC of {0}. Your payslip is the final word. Tap a day to change it.", "Simple estimation, selon les règles françaises (contrat pro, CDD, CDI…) et un SMIC de {0}. Ta fiche de paie fait foi. Touche un jour pour le modifier.", "هذا تقدير فقط، حسب القواعد الفرنسية (عقد احترافي، CDD، CDI…) وحد أدنى للأجور SMIC قدره {0}. قسيمة راتبك هي المرجع. اضغطي على يوم لتغييره."], ["Estimate only, based on French rules (signed from {0} {1}) and a SMIC of {2} (expected from {3}). Your payslip is the final word. Tap a day to change it.", "Simple estimation, selon les règles françaises (signé à partir du {0} {1}) et un SMIC de {2} (prévu à partir du {3}). Ta fiche de paie fait foi. Touche un jour pour le modifier.", "هذا تقدير فقط، حسب القواعد الفرنسية (موقّع ابتداءً من {0} {1}) وحد أدنى للأجور SMIC قدره {2} (متوقع ابتداءً من {3}). قسيمة راتبك هي المرجع. اضغطي على يوم لتغييره."], ["My projects", "Mes projets", "مشاريعي"], ["Follow a small project on the side: a shop, a service, homemade food, online content… See the money that comes in, what you spend, and your profit each week.", "Suis un petit projet à côté : une boutique, un service, de la cuisine maison, du contenu en ligne… Vois l'argent qui rentre, ce que tu dépenses et ton bénéfice chaque semaine.", "تابعي مشروعًا صغيرًا جانبيًا: متجر، خدمة، أكل منزلي، محتوى على الإنترنت… شاهدي المال الذي يدخل، وما تصرفينه، وربحك كل أسبوع."], ["Selling products", "Vente de produits", "بيع المنتجات"], ["buy items and sell them again", "acheter des articles et les revendre", "شراء قطع وإعادة بيعها"], ["Services", "Services", "الخدمات"], ["beauty, cleaning, tutoring, freelance…", "beauté, ménage, cours, freelance…", "تجميل، تنظيف، دروس، عمل حر…"], ["Food & handmade", "Cuisine & fait main", "أكل ومصنوعات يدوية"], ["cakes, meals, crafts made at home", "gâteaux, plats, créations faites maison", "حلويات، أطباق، مصنوعات منزلية"], ["Online & content", "En ligne & contenu", "الإنترنت والمحتوى"], ["social media, videos, digital products", "réseaux sociaux, vidéos, produits numériques", "مواقع التواصل، فيديوهات، منتجات رقمية"], ["any other project", "tout autre projet", "أي مشروع آخر"], ["＋ New", "＋ Nouveau", "＋ جديد"], ["{0} in · {1} out", "{0} entrés · {1} sortis", "{0} دخل · {1} خرج"], ["{0} in · {1} out · {2} sold", "{0} entrés · {1} sortis · {2} vendus", "{0} دخل · {1} خرج · {2} مُباعة"], ["Waiting for", "En attente de", "في انتظار"], ["payment", "paiement", "الدفع"], ["Project", "Projet", "المشروع"], ["Money in", "Argent reçu", "مال داخل"], ["Money out", "Argent dépensé", "مال خارج"], ["Item bought", "Article acheté", "قطعة مشتراة"], ["Profit", "Bénéfice", "الربح"], ["Spent", "Dépensé", "المصروف"], ["tap a bar to open that week", "touche une barre pour ouvrir la semaine", "اضغطي على عمود لفتح ذلك الأسبوع"], ["Nothing this month yet. Add money in or money out ✿", "Rien ce mois-ci pour l'instant. Ajoute de l'argent reçu ou dépensé ✿", "لا شيء هذا الشهر بعد. أضيفي مالًا داخلًا أو خارجًا ✿"], ["Still waiting for payment", "Toujours en attente de paiement", "لا يزال في انتظار الدفع"], ["Profit = money in − money out. What you pay from your own pay also comes out of your budget in the Month tab. Tap a day to see it.", "Bénéfice = argent reçu − argent dépensé. Ce que tu paies avec ta propre paie sort aussi de ton budget dans l'onglet Mois. Touche un jour pour le voir.", "الربح = المال الداخل − المال الخارج. ما تدفعينه من راتبك يُخصم أيضًا من ميزانيتك في تبويب الشهر. اضغطي على يوم لرؤيته."], ["Profit = money in − money out. What you pay from your own pay also comes out of your budget in the Month tab.", "Bénéfice = argent reçu − argent dépensé. Ce que tu paies avec ta propre paie sort aussi de ton budget dans l'onglet Mois.", "الربح = المال الداخل − المال الخارج. ما تدفعينه من راتبك يُخصم أيضًا من ميزانيتك في تبويب الشهر."], ["Profit = money in + what you sold − what those items cost − money out. What you pay from your own pay also comes out of your budget in the Month tab. Tap a day to see it.", "Bénéfice = argent reçu + ce que tu as vendu − ce que ces articles ont coûté − argent dépensé. Ce que tu paies avec ta propre paie sort aussi de ton budget dans l'onglet Mois. Touche un jour pour le voir.", "الربح = المال الداخل + ما بِعتِه − تكلفة تلك القطع − المال الخارج. ما تدفعينه من راتبك يُخصم أيضًا من ميزانيتك في تبويب الشهر. اضغطي على يوم لرؤيته."], ["Profit = money in + what you sold − what those items cost − money out. What you pay from your own pay also comes out of your budget in the Month tab.", "Bénéfice = argent reçu + ce que tu as vendu − ce que ces articles ont coûté − argent dépensé. Ce que tu paies avec ta propre paie sort aussi de ton budget dans l'onglet Mois.", "الربح = المال الداخل + ما بِعتِه − تكلفة تلك القطع − المال الخارج. ما تدفعينه من راتبك يُخصم أيضًا من ميزانيتك في تبويب الشهر."], ["{0} this day", "{0} ce jour-là", "{0} في هذا اليوم"], ["Nothing yet this day", "Rien pour l'instant ce jour-là", "لا شيء بعد في هذا اليوم"], ["{0} · waiting for payment", "{0} · en attente de paiement", "{0} · في انتظار الدفع"], ["bought {0} · {1} ·", "acheté {0} · {1} ·", "اشتُري بـ {0} · {1} ·"], ["+ {0} pay", "+ {0} de ma paie", "+ {0} من الراتب"], ["from my pay", "avec ma paie", "من راتبي"], ["Project money", "Argent du projet", "مال المشروع"], ["Paid", "Payé", "دُفع"], ["{*} paid ✿", "{*} payé ✿", "{*} دُفع ✿"], ["Edit money in", "Modifier l'argent reçu", "تعديل المال الداخل"], ["Edit money out", "Modifier l'argent dépensé", "تعديل المال الخارج"], ["What is it? e.g. {*}", "C'est quoi ? ex. {*}", "ما هو؟ مثلًا {*}"], ["@What is it? e.g. Sale", "C'est quoi ? ex. Vente", "ما هو؟ مثلًا بيع"], ["@What is it? e.g. Packaging", "C'est quoi ? ex. Emballage", "ما هو؟ مثلًا تغليف"], ["@What is it? e.g. Client", "C'est quoi ? ex. Cliente", "ما هو؟ مثلًا زبونة"], ["@What is it? e.g. Materials", "C'est quoi ? ex. Matériel", "ما هو؟ مثلًا مستلزمات"], ["@What is it? e.g. Order", "C'est quoi ? ex. Commande", "ما هو؟ مثلًا طلبية"], ["@What is it? e.g. Ingredients", "C'est quoi ? ex. Ingrédients", "ما هو؟ مثلًا مكونات"], ["@What is it? e.g. Brand deal", "C'est quoi ? ex. Partenariat", "ما هو؟ مثلًا تعاون مع علامة"], ["@What is it? e.g. Subscriptions", "C'est quoi ? ex. Abonnements", "ما هو؟ مثلًا اشتراكات"], ["@What is it? e.g. Income", "C'est quoi ? ex. Revenu", "ما هو؟ مثلًا دخل"], ["@What is it? e.g. Expense", "C'est quoi ? ex. Dépense", "ما هو؟ مثلًا مصروف"], ["Date", "Date", "التاريخ"], ["Already paid", "Déjà payé", "مدفوع مسبقًا"], ["@Already paid", "Déjà payé", "مدفوع مسبقًا"], ["+{0} added ✿", "+{0} ajouté ✿", "+{0} أُضيف ✿"], ["−{0} added ✿", "−{0} ajouté ✿", "−{0} أُضيف ✿"], ["{0} added ✿", "{0} ajouté ✿", "{0} أُضيف ✿"], ["Removed money in", "Argent reçu supprimé", "حُذف المال الداخل"], ["Removed money out", "Argent dépensé supprimé", "حُذف المال الخارج"], ["{*} saved ✿", "{*} enregistré ✿", "تم حفظ {*} ✿"], ["{*} deleted", "{*} supprimé", "تم حذف {*}"], ["{*} added ✿", "{*} ajouté ✿", "أُضيف {*} ✿"], ["New project", "Nouveau projet", "مشروع جديد"], ["My project", "Mon projet", "مشروعي"], ["@Name of the project", "Nom du projet", "اسم المشروع"], ["What kind of project?", "Quel genre de projet ?", "ما نوع المشروع؟"], ["Where does its money stay? (optional)", "Où reste son argent ? (facultatif)", "أين يبقى ماله؟ (اختياري)"], ["@e.g. business account, cash box", "ex. compte pro, caisse", "مثلًا حساب المشروع، صندوق النقود"], ["Delete project", "Supprimer le projet", "حذف المشروع"], ["Tap again to delete", "Touche encore pour supprimer", "اضغطي مرة أخرى للحذف"], ["Project balance", "Solde du projet", "رصيد المشروع"], ["How much is in your project account right now?", "Combien y a-t-il sur le compte du projet maintenant ?", "كم يوجد في حساب المشروع الآن؟"], ["Balance saved: {0} ✿", "Solde enregistré : {0} ✿", "تم حفظ الرصيد: {0} ✿"], ["Sale", "Vente", "بيع"], ["Order", "Commande", "طلبية"], ["Delivery fee", "Frais de livraison", "رسوم التوصيل"], ["Packaging", "Emballage", "تغليف"], ["Client", "Cliente", "زبونة"], ["Lesson", "Cours", "درس"], ["Appointment", "Rendez-vous", "موعد"], ["Freelance job", "Mission freelance", "مهمة عمل حر"], ["Materials", "Matériel", "مستلزمات"], ["Market day", "Jour de marché", "يوم السوق"], ["Custom order", "Commande perso", "طلبية خاصة"], ["Ingredients", "Ingrédients", "مكونات"], ["Delivery", "Livraison", "توصيل"], ["Brand deal", "Partenariat", "تعاون مع علامة"], ["Platform payout", "Paiement de plateforme", "أرباح المنصة"], ["Digital product", "Produit numérique", "منتج رقمي"], ["Affiliate", "Affiliation", "تسويق بالعمولة"], ["Equipment", "Matériel", "معدات"], ["Software", "Logiciel", "برامج"], ["Income", "Revenu", "دخل"], ["Payment", "Paiement", "دفعة"], ["Expense", "Dépense", "مصروف"], ["Fees", "Frais", "رسوم"]];
   const exact = new Map(), wild = [];
   for(const [en, fr, ar] of DICT){ const out = LI===0 ? fr : ar;
     if(en.includes('{*}')){ const parts=en.split('{*}').map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); wild.push([new RegExp('^'+parts.join('(.+?)')+'$'), out]); }
-    else exact.set(en, out); }
+    else if(en[0]==='@'){ if(!exact.has(en.slice(1))) exact.set(en.slice(1), out); } else exact.set(en, out); }
   const MF=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const WF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
@@ -1014,8 +1108,11 @@ const I18N = (()=>{
     WF:['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'],
     WS:['إثن','ثلا','أرب','خمي','جمع','سبت','أحد'] };
   const NAMES = [...MF,...WF,...MS,...WS].join('|');
+  const smp = fmtN2.format(1234.5), fi = smp.search(/\d/), la = smp.length-1-[...smp].reverse().join('').search(/\d/);
+  const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const AMT = '[+−-]?'+rx(smp.slice(0,fi))+'\\d(?:[\\d.,\\u00a0\\u202f]*\\d)?'+rx(smp.slice(la+1)), AMT1 = new RegExp('^'+AMT+'$');
   const TOK = new RegExp(
-    '[+−-]?€\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?' +                 // amount  €1,155.20
+    AMT +                                                     // amount in the chosen currency
     '|\\b\\d{1,2} (?:'+MF.join('|')+'|'+MS.join('|')+')\\b' + // date    23 Nov
     '|\\b(?:'+NAMES+')\\b' +                                   // month / weekday
     '|\\b\\d+(?:st|nd|rd|th)\\b' +                             // ordinal 15th
@@ -1024,7 +1121,7 @@ const I18N = (()=>{
   const nf2 = new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
   const money = t => { const neg=/[−-]/.test(t); const v=parseFloat(t.replace(/[^\d.]/g,'')); if(isNaN(v)) return t; const s=(Number.isInteger(v)?nf0:nf2).format(v); const r=(neg?'−':t.trim()[0]==='+'?'+':'')+s; return LI===1 ? '\u2066'+r+'\u2069' : r; };
   function tok(t){
-    if(t.includes('€')) return money(t);
+    if(AMT1.test(t)) return LI===1 ? '\u2066'+t+'\u2069' : t;
     let m;
     if(m=/^(\d{1,2}) (\w+)$/.exec(t)){ let i=MF.indexOf(m[2]); if(i>=0) return m[1]+' '+L.MF[i]; i=MS.indexOf(m[2]); if(i>=0) return (LI===0&&m[1]==='1'?'1er':m[1])+' '+L.MS[i]; }
     let i;
@@ -1037,8 +1134,8 @@ const I18N = (()=>{
   }
   const cap = (src,out) => /^[A-Z]/.test(src) && out ? out[0].toLocaleUpperCase('fr')+out.slice(1) : out;
   function tr(s){
-    const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s), core=m[2].replace(/\s+/g,' ');
-    if(!core || !/[A-Za-z€\d]/.test(core)) return s;
+    const m=/^([ \t\n\r]*)([\s\S]*?)([ \t\n\r]*)$/.exec(s), core=m[2].replace(/[ \t\n\r]+/g,' ');
+    if(!core || !/[A-Za-z\d]/.test(core)) return s;
     let out = exact.get(core);
     if(out===undefined){
       const toks=[]; const key=core.replace(TOK, x=>{ toks.push(x); return '{'+(toks.length-1)+'}'; });
@@ -1114,9 +1211,6 @@ const MONTHS = ['January','February','March','April','May','June','July','August
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
-const fmtN = new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:2});
-const fmtN2 = new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
-const fmt = n => { const v=Math.round(n*100)/100; return (Number.isInteger(v)?fmtN:fmtN2).format(v); };
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
 const uid = () => Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
@@ -1124,7 +1218,7 @@ const sleep = ms => new Promise(r=>setTimeout(r,ms));
 const keyOf = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
 const shiftKey = (k,n) => { const [y,m]=k.split('-').map(Number); return keyOf(new Date(y,m-1+n,1)); };
 const monthName = k => { const [y,m]=k.split('-').map(Number); return MONTHS[m-1]; };
-let PAYDAY = (()=>{ try{ const v=JSON.parse(localStorage.getItem('moneydiary-settings')||'{}'); return Math.min(31,Math.max(1,Number(v.payday)||15)); }catch(e){ return 15; } })();
+let PAYDAY = (()=>{ try{ const v=JSON.parse(localStorage.getItem('moneydiary-settings')||'{}'); return Math.min(31,Math.max(1,Number(v.payday)||1)); }catch(e){ return 1; } })();
 let PAYDAY_SET = true;
 const DAY_MS = 864e5;
 const daysIn = (y,m) => new Date(y,m,0).getDate();           // m is 1-12
@@ -1750,7 +1844,7 @@ $('#useSave').onclick = saveUse;
 $('#useSheet').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveUse(); } });
 $('#sheet').addEventListener('click', e=>{
   const c = e.target.closest('.cat'); if(c){ sheet.cat=c.dataset.cat; if(!CATS[sheet.cat].emojis.includes(sheet.emoji)) sheet.emoji=null; renderSheet(); return; }
-  const i = e.target.closest('.idea'); if(i){ $('#fName').value=i.dataset.n; sheet.emoji=i.dataset.e; renderSheet(); if(!$('#fAmount').value) $('#fAmount').focus(); return; }
+  const i = e.target.closest('.idea'); if(i){ $('#fName').value=T(i.dataset.n); sheet.emoji=i.dataset.e; renderSheet(); if(!$('#fAmount').value) $('#fAmount').focus(); return; }
   const m = e.target.closest('.emo'); if(m){ sheet.emoji=m.dataset.e; renderSheet(); return; }
   const k = e.target.closest('[data-kind]'); if(k){ readRec(); sheet.kind=k.dataset.kind; if(sheet.kind!=='once' && !sheet.id && !sheet.ruleId && sheet.cat==='spend') sheet.cat='bills'; renderSheet(); return; }
   const um = e.target.closest('[data-um]'); if(um){ readRec(); sheet.untilMode=um.dataset.um; renderSheet(); return; }
@@ -1846,11 +1940,13 @@ const SOC_RATE = 0.1131;   // employee pension contributions: 6.90 + 0.40 + 3.15
 const CSG_RATE = 0.097;    // CSG 9.2 % + CRDS 0.5 %
 const CSG_BASE = 0.9825;   // after the 1.75 % allowance
 const CONTRACTS = {
-  appr25:{label:'Apprenticeship', sub:'signed from 1 March 2025', thr:.5, csg:true},
-  appr:{label:'Apprenticeship', sub:'signed before 1 March 2025', thr:.79, csg:false},
-  pro:{label:'Regular contract', sub:'contrat pro, CDD, CDI…', thr:0, csg:true},
+  fixed:{label:'Fixed pay', sub:'the same net amount every month', simple:'fixed', thr:0, csg:false},
+  hourly:{label:'Paid by the hour', sub:'net per hour × the hours you work', simple:'hourly', thr:0, csg:false},
+  appr25:{label:'Apprenticeship', sub:'France · signed from 1 March 2025', thr:.5, csg:true, fr:true},
+  appr:{label:'Apprenticeship', sub:'France · signed before 1 March 2025', thr:.79, csg:false, fr:true},
+  pro:{label:'Regular contract', sub:'France · contrat pro, CDD, CDI…', thr:0, csg:true, fr:true},
 };
-const PAY_DEFAULT = {cycle:'calendar', since:'2026-10-23', contract:'appr25', mode:'pct', pct:65, gross:1213.56, weekly:35, start:'09:00', end:'17:00', brk:60, mutuelle:0, other:0, paidWhen:'auto'};
+const PAY_DEFAULT = {cycle:'calendar', since:'', contract:'fixed', mode:'pct', pct:100, gross:0, net:0, rate:0, weekly:35, start:'09:00', end:'17:00', brk:60, mutuelle:0, other:0, paidWhen:'auto', mig2:true, mig3:true};
 function cleanPauses(p){ const ok=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||''); p.pauses = Array.isArray(p.pauses) ? p.pauses.filter(x=>x&&ok(x.from)).map(x=>({from:x.from, to:ok(x.to)?x.to:''})) : []; return p; }
 function migratePay(p){ cleanPauses(p); if(!p.mig2){ p.cycle='calendar'; p.paidWhen='next'; if(!/^\d{4}-\d{2}-\d{2}$/.test(p.since||'')) p.since='2026-10-23'; p.mig2=true; } return p; }
 let PAY = (()=>{ try{ return migratePay(Object.assign({}, PAY_DEFAULT, JSON.parse(localStorage.getItem('moneydiary-settings')||'{}').pay||{})); }catch(e){ return Object.assign({}, PAY_DEFAULT); } })();
@@ -1914,7 +2010,7 @@ function computeMonth(k, work){
   const pauses = (PAY.pauses||[]).filter(p=>p.from);
   const isPaused = key => pauses.some(p => key>=p.from && (!p.to || key<=p.to));
   const days=[]; const weeks=[]; let wk=null;
-  let worked=0, expected=0, unpaidH=0, notFilled=0, otHours=0, otPay=0;
+  let worked=0, expected=0, unpaidH=0, notFilled=0, otHours=0, otPay=0, otF=0, paidH=0, paidHSoFar=0;
   for(let dt=new Date(rs.getFullYear(),rs.getMonth(),rs.getDate()); dt<=re; dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
     const d=dt.getDate(), mo=dt.getMonth(), key=ymd(dt), dow=dt.getDay(), weekend=dow===0||dow===6, isHol=frHolidays(dt.getFullYear()).has(key);
     const rec=work.days[key];
@@ -1937,14 +2033,14 @@ function computeMonth(k, work){
     if(!wk || dow===1){ wk={start:key, days:[], counted:0, limit:0}; weeks.push(wk); }
     if(!weekend && !before && !paused && status!=='sick' && status!=='absent') wk.limit+=DH;
     else if(!weekend) wk.limit+=0;
-    wk.counted+=counted;
+    wk.counted+=counted; paidH+=counted; if(key<=today) paidHSoFar+=counted;
     const day={key, d, mo, dow, weekend, isHol, status, rec, h, live};
     wk.days.push(day); days.push(day);
   }
   for(const w of weeks){
     const over=Math.max(0, w.counted - w.limit);
     w.over=over; otHours+=over;
-    otPay += hourly*(Math.min(over,8)*1.25 + Math.max(0,over-8)*1.5);
+    { const f=Math.min(over,8)*1.25 + Math.max(0,over-8)*1.5; otF+=f; otPay += hourly*f; }
   }
   const C=CONTRACTS[PAY.contract]||CONTRACTS.appr25;
   const ratio = totalWD ? (totalWD-preWD-pausedWD)/totalWD : 1;
@@ -1962,6 +2058,20 @@ function computeMonth(k, work){
   const paidDays = totalWD-preWD-pausedWD;
   const soFar = {net:r2(Math.max(0,sfNet)), gross:r2(sfBase), days:elapsedWD - Math.round(unpaidSoFarH/DH), of:paidDays, inMonth: today>=ymd(rs) && today<=ymd(re), ended: today>ymd(re)};
   const pausedNow = pauses.find(p => today>=p.from && (!p.to || today<=p.to)) || null;
+  if(C.simple){
+    const er2 = totalWD ? elapsedWD/totalWD : 0;
+    let g, ab=0, ot=0, nt, sf;
+    if(C.simple==='fixed'){
+      const fx=Number(PAY.net)||0, hr=fx/monthlyH();
+      g=r2(fx*ratio); ab=Math.min(g, unpaidH*hr); ot=hr*otF;
+      nt=g-ab+ot-mut-other; sf=Math.max(0, fx*er2-unpaidSoFarH*hr)+ot-(mut+other)*er2;
+    } else {
+      const rt=Number(PAY.rate)||0;
+      g=r2(paidH*rt); nt=g-mut-other; sf=paidHSoFar*rt-(mut+other)*er2;
+    }
+    soFar.net=r2(Math.max(0,sf));
+    return {k, rs, re, grossFull:g, ratio, totalWD, preWD, pausedWD, soFar, pausedNow, since, gross:g, smic:0, smicEst:false, hourly, days, weeks, worked, expected, unpaidH, absDeduct:ab, otHours, otPay:ot, soc:0, csg:0, mut, other, net:r2(nt), notFilled, C, paidH};
+  }
   return {k, rs, re, grossFull, ratio, totalWD, preWD, pausedWD, soFar, pausedNow, since, gross, smic:sm.v, smicEst:sm.est, hourly, days, weeks, worked, expected, unpaidH, absDeduct, otHours, otPay, soc, csg, mut, other, net:r2(net), notFilled, C};
 }
 
@@ -2000,7 +2110,7 @@ function renderPayTab(dir){
   const bk=budgetKeyFor(payKey), today=ymd(new Date());
   const taken=R.soc+R.csg;
   const inBudget = (bk===curKey ? data.income : (sanitize(Store.lsGet(bk)).income));
-  const sent = Math.abs((inBudget||0)-R.net)<0.005;
+  const sent = R.net>0 && Math.abs((inBudget||0)-R.net)<0.005;
   let html = `
   <div class="month">
     <button class="mbtn" data-pnav="-1" aria-label="Previous period">‹</button>
@@ -2010,16 +2120,17 @@ function renderPayTab(dir){
   <section class="hero pay-hero">
     <div class="hero-top"><span class="hero-k">estimated net pay</span><button class="badge gear" data-pact="settings">${ic('file')}${R.C.label} ✎</button></div>
     <div class="hero-big">${fmt(R.net)}</div>
-    <div class="hero-math">${fmt(R.gross)} gross − ${fmt(taken+R.mut+R.other)} taken off${R.otPay?` + ${fmt(R.otPay)} extra`:''}</div>
+    <div class="hero-math">${R.C.simple==='hourly' ? `${hm(R.paidH)} × ${fmt(Number(PAY.rate)||0)} per hour` : R.C.simple==='fixed' ? `${fmt(R.gross)} pay${R.absDeduct+R.mut+R.other?` − ${fmt(R.absDeduct+R.mut+R.other)} taken off`:''}` : `${fmt(R.gross)} gross − ${fmt(taken+R.mut+R.other)} taken off`}${R.otPay?` + ${fmt(R.otPay)} extra`:''}</div>
+    ${R.C.simple && !(Number(R.C.simple==='fixed'?PAY.net:PAY.rate)>0) ? `<button class="setpay" data-pact="settings">${ic('file')}Set up my pay</button>` : ''}
     ${R.pausedNow ? `<div class="pausebox">${ic('alert')}<span><b>Contract paused</b> since ${dshort(new Date(R.pausedNow.from+'T12:00:00'))}${R.pausedNow.to?' until '+dshort(new Date(R.pausedNow.to+'T12:00:00')):' · end not decided'}<small>these days are not paid</small></span></div>` : ''}
     ${R.soFar.inMonth ? `<div class="sofar"><div class="sft"><span>${ic('briefcase')}Earned so far</span><b>${fmt(R.soFar.net)}</b></div><small>if you stopped today · ${R.soFar.days} of ${R.soFar.of} paid days done</small><span class="sfbar"><i style="width:${R.soFar.of?Math.min(100,R.soFar.days/R.soFar.of*100):0}%"></i></span></div>` : ''}
     <button class="detbtn" data-pact="details">${payDetails?'Hide details ▴':'Details ▾'}</button>
     <div class="pbreak" ${payDetails?'':'hidden'}>
-      ${R.ratio<1 ? payRow(`Gross · ${R.totalWD-R.preWD-R.pausedWD} of ${R.totalWD} days${R.preWD?' (from '+dshort(new Date(R.since+'T12:00:00'))+')':''}${R.pausedWD?' · '+R.pausedWD+' paused':''}`, R.gross, '') : payRow('Gross pay'+(PAY.mode==='pct'?` · ${PAY.pct}% of SMIC`:''), R.gross, '')}
+      ${R.ratio<1 ? payRow(`Gross · ${R.totalWD-R.preWD-R.pausedWD} of ${R.totalWD} days${R.preWD?' (from '+dshort(new Date(R.since+'T12:00:00'))+')':''}${R.pausedWD?' · '+R.pausedWD+' paused':''}`, R.gross, '') : R.C.simple==='hourly' ? payRow(`Hours · ${hm(R.paidH)}`, R.gross, '') : R.C.simple ? payRow('Monthly pay', R.gross, '') : payRow('Gross pay'+(PAY.mode==='pct'?` · ${PAY.pct}% of SMIC`:''), R.gross, '')}
       ${R.otPay? payRow(`Extra hours · ${hm(R.otHours)}`, R.otPay, '+') : ''}
       ${R.absDeduct? payRow(`Unpaid absences · ${hm(R.unpaidH)}`, R.absDeduct, '−') : ''}
-      ${payRow('Pension contributions', R.soc, '−')}
-      ${payRow('CSG-CRDS', R.csg, '−')}
+      ${R.C.simple ? '' : payRow('Pension contributions', R.soc, '−')}
+      ${R.C.simple ? '' : payRow('CSG-CRDS', R.csg, '−')}
       ${R.mut? payRow('Mutuelle', R.mut, '−') : ''}
       ${R.other? payRow('Other', R.other, '−') : ''}
     </div>
@@ -2096,7 +2207,8 @@ function renderPayTab(dir){
     }
     html += `</div>`;
   }
-  html += `<p class="pnote">Estimate only, based on ${R.C.label.toLowerCase()} (${R.C.sub}) rules and a SMIC of ${fmt(R.smic)}${R.smicEst?' (expected from 1 Dec)':''}. Your payslip is the final word. Tap a day to change it.</p>`;
+  html += R.C.simple ? `<p class="pnote">Estimate only, from the pay you entered. Your payslip is the final word. Tap a day to change it.</p>`
+    : `<p class="pnote">Estimate only, based on French rules (${R.C.sub.replace('France · ','')}) and a SMIC of ${fmt(R.smic)}${R.smicEst?' (expected from 1 Dec)':''}. Your payslip is the final word. Tap a day to change it.</p>`;
   const box=$('#payView'); box.innerHTML=html;
   if(dir){ box.classList.remove('swap-l','swap-r'); void box.offsetWidth; box.classList.add(dir>0?'swap-l':'swap-r'); }
 }
@@ -2133,6 +2245,10 @@ function renderPaySet(){
   $('#psContract').innerHTML = Object.entries(CONTRACTS).map(([k,C])=>`<button class="opt ${e.contract===k?'on':''}" data-c="${k}"><b>${C.label}</b><small>${C.sub}</small></button>`).join('');
   $('#psMode').innerHTML = `<button class="seg ${e.mode==='pct'?'on':''}" data-m="pct">% of the SMIC</button><button class="seg ${e.mode==='fixed'?'on':''}" data-m="fixed">Fixed amount</button>`;
   $('#psPctRow').hidden = e.mode!=='pct'; $('#psGrossRow').hidden = e.mode!=='fixed';
+  const CC = CONTRACTS[e.contract]||CONTRACTS.fixed;
+  $('#psSimple').hidden = !CC.simple; $('#psFr').hidden = !!CC.simple;
+  $('#psNetRow').hidden = CC.simple!=='fixed'; $('#psRateRow').hidden = CC.simple!=='hourly';
+  $('#psNet').value = e.net ? String(e.net).replace('.',',') : ''; $('#psRate').value = e.rate ? String(e.rate).replace('.',',') : '';
   $('#psPct').value = e.pct; $('#psGross').value = String(e.gross).replace('.',',');
   $('#psPctHint').textContent = `= ${fmt(r2(smicFor(payKey).v*(parseAmt($('#psPct').value)||0)/100))} gross in ${monthName(payKey)}`;
   $('#psPayday').value=e._payday||PAYDAY;
@@ -2148,8 +2264,9 @@ function renderPaySet(){
 }
 function readPaySet(){
   const e=pEdit;
-  e.pct = Math.max(1, Math.min(200, parseAmt($('#psPct').value)||e.pct));
+  e.pct = Math.max(1, Math.min(200, parseAmt($('#psPct').value)||e.pct||100));
   const g=parseAmt($('#psGross').value); if(g>=0) e.gross=g;
+  { const v=parseAmt($('#psNet').value); e.net = v>=0 ? v : 0; const r=parseAmt($('#psRate').value); e.rate = r>=0 ? r : 0; }
   e.weekly = Math.max(1, Math.min(60, parseAmt($('#psWeekly').value)||35));
   e.start=$('#psStart').value||'09:00'; e.end=$('#psEnd').value||'17:00'; e.brk=Math.max(0,Number($('#psBrk').value)||0);
   e.since = $('#psSince').value||'';
@@ -2228,133 +2345,469 @@ function movePill(){
 }
 window.addEventListener('resize', movePill);
 let bizKey = null;
-/* ---------- reselling: items bought on Sunday, sold during the week ---------- */
-let stock = {items:[]};
-let bizWeek = null;
-let lastBalCache = null;
-let bizView = (()=>{ try{ const v=localStorage.getItem('moneydiary-bizview'); return v==='list'?'list':'cal'; }catch(e){ return 'cal'; } })();
-let bizMonth = keyOf(new Date());                         // ymd of the Sunday shown
+/* ---------- projects: any side business (shop, services, food, online…) ---------- */
+const PTYPES = {
+  shop:{label:'Selling products', sub:'buy items and sell them again', icon:'store', color:'#e0868b', stock:true,
+    inIdeas:['Sale','Order','Delivery fee'], outIdeas:['Packaging','Shipping','Ads','Tools']},
+  service:{label:'Services', sub:'beauty, cleaning, tutoring, freelance…', icon:'briefcase', color:'#6aa6dc',
+    inIdeas:['Client','Lesson','Appointment','Freelance job'], outIdeas:['Materials','Transport','Tools','Ads']},
+  food:{label:'Food & handmade', sub:'cakes, meals, crafts made at home', icon:'utensils', color:'#d1a75c',
+    inIdeas:['Order','Market day','Custom order'], outIdeas:['Ingredients','Packaging','Materials','Delivery']},
+  online:{label:'Online & content', sub:'social media, videos, digital products', icon:'camera', color:'#9a8ad9',
+    inIdeas:['Brand deal','Platform payout','Digital product','Affiliate'], outIdeas:['Subscriptions','Equipment','Ads','Software']},
+  other:{label:'Other', sub:'any other project', icon:'rocket', color:'#4fb3a6',
+    inIdeas:['Income','Payment'], outIdeas:['Expense','Materials','Fees']},
+};
+const PRJ_ICONS = ['store','briefcase','utensils','camera','rocket','sparkles','scissors','palette','laptop','box','shirt','book','car','home','heart','plant'];
 const STOCK_ICONS = ['box','shirt','shoe','bag','phone','headphones','laptop','book','gift','camera','sparkles','palette','home','store'];
-const sundayOf = d => { const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-x.getDay()); return x; };
+let PRJ = {list:[], entries:[]};
+let prjId = (()=>{ try{ return localStorage.getItem('moneydiary-prj')||''; }catch(e){ return ''; } })();
+let bizView = (()=>{ try{ const v=localStorage.getItem('moneydiary-bizview'); return v==='list'?'list':'cal'; }catch(e){ return 'cal'; } })();
+let bizMonth = keyOf(new Date());
 const addDays = (d,n) => new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const fromYmd = s => new Date(s+'T12:00:00');
+const mondayOf = d => { const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()-((x.getDay()+6)%7)); return x; };
+const isYmd = s => /^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const num0 = v => Math.max(0, Number(v)||0);
 function budgetKeyOfDate(d){ const k=keyOf(d); const [y,m]=k.split('-').map(Number); return d>=payDate(y,m) ? k : shiftKey(k,-1); }
-function sanitizeStock(d){
-  const src = Array.isArray(d&&d.items) ? d.items : [];
-  return {items: src.filter(i=>i && /^\d{4}-\d{2}-\d{2}$/.test(i.buy||'')).map(i=>({
-    id:String(i.id||uid()), name:String(i.name||'').slice(0,60), icon: ICONS[i.icon]?i.icon:'box',
-    cost:Math.max(0,Number(i.cost)||0), buy:i.buy, src: ['pay','both'].includes(i.src)?i.src:'revolut', fromPay:Math.max(0,Number(i.fromPay)||0),
-    sold:!!i.sold, price:Math.max(0,Number(i.price)||0), soldOn: /^\d{4}-\d{2}-\d{2}$/.test(i.soldOn||'') ? i.soldOn : ''
-  }))};
+function sanitizePrj(d){
+  const list = (Array.isArray(d&&d.list)?d.list:[]).filter(p=>p&&p.id).map(p=>({
+    id:String(p.id), name:String(p.name||'').slice(0,40), type: PTYPES[p.type]?p.type:'other', icon: ICONS[p.icon]?p.icon:(PTYPES[p.type]||PTYPES.other).icon,
+    acct:String(p.acct||'').slice(0,30), bal: (p.bal===null||p.bal===undefined||p.bal==='') ? null : (isFinite(Number(p.bal))?Number(p.bal):null), balAt: isYmd(p.balAt)?p.balAt:'' }));
+  const ids = new Set(list.map(p=>p.id));
+  const entries = (Array.isArray(d&&d.entries)?d.entries:[]).filter(e=>e && ids.has(String(e.pid)) && ['in','out','item'].includes(e.kind)).map(e=>{
+    const o = {id:String(e.id||uid()), pid:String(e.pid), kind:e.kind, name:String(e.name||'').slice(0,60), icon: ICONS[e.icon]?e.icon:(e.kind==='in'?'coins':e.kind==='out'?'receipt':'box'),
+      src: ['pay','both'].includes(e.src)?e.src:'acct', fromPay:num0(e.fromPay)};
+    if(e.kind==='item'){ Object.assign(o,{cost:num0(e.cost), buy:isYmd(e.buy)?e.buy:ymd(new Date()), sold:!!e.sold, price:num0(e.price), soldOn:isYmd(e.soldOn)?e.soldOn:''}); }
+    else Object.assign(o,{amount:num0(e.amount), date:isYmd(e.date)?e.date:ymd(new Date()), paid: e.kind==='in' ? e.paid!==false : true});
+    return o; });
+  return {list, entries};
 }
-async function loadStock(){ stock = sanitizeStock(Store.lsGet('bizstock')); const d = await Store.load('bizstock'); stock = sanitizeStock(d); }
-function saveStock(){ Store.save('bizstock', stock); }
+let prjLoaded = false;
+async function loadPrj(){
+  let d = await Store.load('projects');
+  if(!d || !Array.isArray(d.list)){
+    // first time: bring the old shop items over into a first project
+    const old = await Store.load('bizstock');
+    const items = Array.isArray(old&&old.items) ? old.items.filter(i=>i&&isYmd(i.buy)) : [];
+    d = {list:[], entries:[]};
+    if(items.length){
+      let bal=null; try{ const all=await Store.loadAll(); for(const k of Object.keys(all).sort()){ const x=sanitize(all[k]); if(x.bizBalance!==null) bal=x.bizBalance; } }catch(e){}
+      d.list.push({id:'p1', name:'My shop', type:'shop', icon:'store', acct:'Business account', bal, balAt:''});
+      d.entries = items.map(i=>({id:String(i.id), pid:'p1', kind:'item', name:i.name, icon:i.icon, cost:i.cost, buy:i.buy, src: ['pay','both'].includes(i.src)?i.src:'acct', fromPay:i.fromPay, sold:i.sold, price:i.price, soldOn:i.soldOn}));
+    }
+    PRJ = sanitizePrj(d); Store.save('projects', PRJ);
+  } else PRJ = sanitizePrj(d);
+  if(!PRJ.list.find(p=>p.id===prjId)) prjId = PRJ.list[0] ? PRJ.list[0].id : '';
+  prjLoaded = true;
+}
+function savePrj(){ Store.save('projects', PRJ); try{ localStorage.setItem('moneydiary-prj', prjId); }catch(e){} }
+const curPrj = () => PRJ.list.find(p=>p.id===prjId) || null;
+const acctName = p => (p && p.acct) || 'Project money';
 async function editBudget(k, fn){
   if(k===curKey){ fn(data); commit(); }
   else { const d=sanitize(await Store.load(k)); fn(d); Store.save(k,d); }
 }
-const payPart = it => it.src==='pay' ? it.cost : it.src==='both' ? Math.min(it.cost, it.fromPay||0) : 0;
-async function syncBudget(oldIt, newIt){
-  const bid = it => 'stk-'+it.id;
-  if(oldIt && payPart(oldIt)>0){
-    const k=budgetKeyOfDate(fromYmd(oldIt.buy));
-    if(!(newIt && payPart(newIt)>0 && budgetKeyOfDate(fromYmd(newIt.buy))===k))
-      await editBudget(k, d=>{ d.items = d.items.filter(x=>x.id!==bid(oldIt)); });
+const costOf = e => e.kind==='item' ? e.cost : e.amount;
+const dateOf = e => e.kind==='item' ? e.buy : e.date;
+const payPart = e => e.kind==='in' ? 0 : e.src==='pay' ? costOf(e) : e.src==='both' ? Math.min(costOf(e), e.fromPay||0) : 0;
+async function syncBudget(oldE, newE){
+  const bid = e => 'stk-'+e.id;
+  if(oldE && payPart(oldE)>0){
+    const k=budgetKeyOfDate(fromYmd(dateOf(oldE)));
+    if(!(newE && payPart(newE)>0 && budgetKeyOfDate(fromYmd(dateOf(newE)))===k))
+      await editBudget(k, d=>{ d.items = d.items.filter(x=>x.id!==bid(oldE)); });
   }
-  if(newIt && payPart(newIt)>0){
-    const k=budgetKeyOfDate(fromYmd(newIt.buy));
+  if(newE && payPart(newE)>0){
+    const k=budgetKeyOfDate(fromYmd(dateOf(newE)));
     await editBudget(k, d=>{
-      const rec={id:bid(newIt), cat:'business', name:(newIt.name||'Stock')+(newIt.src==='both'?' (part)':''), amount:payPart(newIt), emoji:newIt.icon, done:true, actual:payPart(newIt)};
+      const rec={id:bid(newE), cat:'business', name:(newE.name||'Project')+(newE.src==='both'?' (part)':''), amount:payPart(newE), emoji:newE.icon, done:true, actual:payPart(newE)};
       const i=d.items.findIndex(x=>x.id===rec.id); if(i>=0) d.items[i]=rec; else d.items.push(rec);
     });
   }
+}
+// money of a list of entries, optionally only for one month (YYYY-MM)
+function prjSums(ents, mk){
+  const inM = s => !mk || (s||'').startsWith(mk+'-');
+  const o={inn:0, out:0, sold:0, soldN:0, itemP:0, bought:0, boughtN:0, wait:0, waitN:0};
+  for(const e of ents){
+    if(e.kind==='in'){ if(inM(e.date)){ if(e.paid) o.inn+=e.amount; else { o.wait+=e.amount; o.waitN++; } } }
+    else if(e.kind==='out'){ if(inM(e.date)) o.out+=e.amount; }
+    else { if(inM(e.buy)){ o.bought+=e.cost; o.boughtN++; } if(e.sold && inM(e.soldOn)){ o.sold+=e.price; o.soldN++; o.itemP+=e.price-e.cost; } }
+  }
+  o.profit = o.inn + o.itemP - o.out;
+  return o;
+}
+// what each day brought: +in, +sold profit, −out
+function dayProfits(ents){
+  const day={}; const D=k=>day[k]||(day[k]={p:0,n:0,buy:0});
+  for(const e of ents){
+    if(e.kind==='in'){ if(e.paid){ const o=D(e.date); o.p+=e.amount; o.n++; } }
+    else if(e.kind==='out'){ const o=D(e.date); o.p-=e.amount; o.n++; }
+    else { D(e.buy).buy+=e.cost; D(e.buy).n++; if(e.sold&&e.soldOn){ const o=D(e.soldOn); o.p+=e.price-e.cost; o.n++; } }
+  }
+  return day;
+}
+const pmoney = v => v<0 ? '−'+fmt(-v) : '+'+fmt(v);
+
+function entryRow(e, p){
+  const T=PTYPES[p.type], col = e.kind==='in' ? '#5bae8c' : e.kind==='out' ? '#c98a8f' : T.color;
+  const acctH = p.acct ? `<span data-notr>${esc(p.acct)}</span>` : '<span>Project money</span>';
+  const paidWith = x => x.src==='pay' ? '<span>from my pay</span>' : x.src==='both' ? acctH+'<span> + '+fmt(payPart(x))+' pay</span>' : acctH;
+  let st, amt, btn='';
+  if(e.kind==='in'){ st = dshort(fromYmd(e.date)) + (e.paid?'':' · waiting for payment'); amt = `<div class="amt ${e.paid?'pin':'pwait'}">+${fmt(e.amount)}</div>`; if(!e.paid) btn=`<button class="sellbtn" data-epaid="${esc(e.id)}">${ic('check')}Paid</button>`; }
+  else if(e.kind==='out'){ st = '<span>'+dshort(fromYmd(e.date))+' · </span>'+paidWith(e); amt = `<div class="amt pout">−${fmt(e.amount)}</div>`; }
+  else { const pr=e.price-e.cost; st = '<span>bought '+fmt(e.cost)+' · '+dshort(fromYmd(e.buy))+' · </span>'+paidWith(e);
+    amt = e.sold ? `<div class="amt">${fmt(e.price)}<small class="ptag ${pr>=0?'up':'down'}">${pmoney(pr)}</small></div>` : '';
+    if(!e.sold) btn=`<button class="sellbtn" data-ssell="${esc(e.id)}">${ic('check')}Sold</button>`; }
+  return `<div class="sitem ${e.kind==='item'&&e.sold?'sold':''}"><button class="sbody" data-eedit="${esc(e.id)}"><div class="em" style="--c:${col}">${ic(e.icon)}</div>
+    <div class="txt"><div class="nm">${esc(e.name||(e.kind==='in'?'Money in':e.kind==='out'?'Money out':'Item'))}</div><div class="st">${st}</div></div>${amt}</button>${btn}</div>`;
 }
 
 async function renderBusiness(dir){
   const box=$('#bizView');
   if(!box.innerHTML) box.innerHTML = `<div class="loading">adding up your business…</div>`;
-  await loadStock();
-  const all = await Store.loadAll(); all[curKey] = data;
+  await loadPrj();
   if(tab!=='biz') return;
-  const [y,m]=bizMonth.split('-').map(Number), first=new Date(y,m-1,1), last=new Date(y,m,0), n=last.getDate(), today=ymd(new Date());
-  const money = v => v<0 ? '−'+fmt(-v) : '+'+fmt(v);
-  // totals
-  const allSold = stock.items.filter(i=>i.sold);
-  const itemsProfit = allSold.reduce((a,i)=>a+i.price-i.cost,0);
-  const unsold = stock.items.filter(i=>!i.sold);
-  const stockVal = unsold.reduce((a,i)=>a+i.cost,0);
-  let other=0, lastBal=null;
-  for(const k of Object.keys(all).sort()){ const d=sanitize(all[k]);
-    other += d.items.filter(x=>x.cat==='business' && !String(x.id).startsWith('stk-')).reduce((a,x)=>a+val(x),0);
-    if(d.bizBalance!==null) lastBal=d.bizBalance; }
-  lastBalCache = lastBal;
-  const total = itemsProfit - other;
-  // this month
-  const day={}; const D=k=>day[k]||(day[k]={b:0,bn:0,s:0,sn:0,p:0});
-  let mb=0, ms=0, mp=0, msn=0;
-  for(const i of stock.items){
-    if(i.buy.startsWith(bizMonth+'-')){ const o=D(i.buy); o.b+=i.cost; o.bn++; mb+=i.cost; }
-    if(i.sold && (i.soldOn||'').startsWith(bizMonth+'-')){ const o=D(i.soldOn); o.s+=i.price; o.sn++; o.p+=i.price-i.cost; ms+=i.price; mp+=i.price-i.cost; msn++; }
+  const p = curPrj();
+  if(!p){
+    box.innerHTML = `<div class="prjempty card">${ic('rocket','g big')}
+      <h3>My projects</h3>
+      <p>Follow a small project on the side: a shop, a service, homemade food, online content… See the money that comes in, what you spend, and your profit each week.</p>
+      <div class="ptypes">${Object.entries(PTYPES).map(([k,T])=>`<button class="ptype" data-newp="${k}" style="--c:${T.color}"><span class="em" style="--c:${T.color}">${ic(T.icon)}</span><span><b>${T.label}</b><small>${T.sub}</small></span></button>`).join('')}</div>
+    </div>`;
+    return;
   }
-  const row = i => { const p=i.price-i.cost; return `<div class="sitem ${i.sold?'sold':''}">
-      <button class="sbody" data-sedit="${esc(i.id)}">
-        <div class="em" style="--c:${CATS.business.color}">${ic(i.icon)}</div>
-        <div class="txt"><div class="nm">${esc(i.name||'Item')}</div><div class="st">bought ${fmt(i.cost)} · ${dshort(fromYmd(i.buy))} · ${i.src==='pay'?'my pay':i.src==='both'?'Vinted + '+fmt(payPart(i))+' pay':'Vinted money'}</div></div>
-        ${i.sold?`<div class="amt">${fmt(i.price)}<small class="ptag ${p>=0?'up':'down'}">${money(p)}</small></div>`:''}
-      </button>
-      ${i.sold?'':`<button class="sellbtn" data-ssell="${esc(i.id)}">${ic('check')}Sold</button>`}
-    </div>`; };
-
+  const T = PTYPES[p.type];
+  const ents = PRJ.entries.filter(e=>e.pid===p.id);
+  const [y,m]=bizMonth.split('-').map(Number), first=new Date(y,m-1,1), last=new Date(y,m,0), n=last.getDate(), today=ymd(new Date());
+  const M = prjSums(ents, bizMonth), A = prjSums(ents, null);
+  const unsold = ents.filter(e=>e.kind==='item' && !e.sold), stockVal = unsold.reduce((a,e)=>a+e.cost,0);
+  const subBits = [`${fmt(M.inn+M.sold)} in`, `${fmt(M.out+(T.stock?M.bought:0))} out`]; if(T.stock) subBits.push(`${M.soldN} sold`);
+  const midTile = T.stock ? `<div><small>Still<br>for sale</small><b>${unsold.length} · ${fmt(stockVal)}</b></div>`
+                          : `<div><small>Waiting for<br>payment</small><b>${fmt(A.wait)}</b></div>`;
   let html = `
+  <div class="pchips">${PRJ.list.map(x=>`<button class="pchip ${x.id===p.id?'on':''}" data-pick="${esc(x.id)}" style="--c:${PTYPES[x.type].color}">${ic(x.icon)}<span data-notr>${esc(x.name||'Project')}</span></button>`).join('')}<button class="pchip add" data-newp="">＋ New</button></div>
   <div class="month">
     <button class="mbtn" data-cnav="-1" aria-label="Previous month">‹</button>
-    <div class="mlabel"><div class="mname">${MONTHS[m-1]}</div><div class="myear">${y}</div><div class="psub">${ic('store','g')}my business</div></div>
+    <div class="mlabel"><div class="mname">${MONTHS[m-1]}</div><div class="myear">${y}</div><div class="psub">${ic(T.icon,'g')}${T.label}</div></div>
     <button class="mbtn" data-cnav="1" aria-label="Next month">›</button>
   </div>
-  <section class="biz-hero">${ic('store','sv-deco')}
-    <div class="sv-k">Profit in ${MONTHS[m-1]}</div>
-    <div class="sv-big">${money(mp)}</div>
-    <div class="sv-sub">${msn} item${msn===1?'':'s'} sold · bought ${fmt(mb)} · sold ${fmt(ms)}</div>
-    <div class="bizrow"><div><small>Total<br>profit</small><b>${money(total)}</b></div><div><small>Still<br>for sale</small><b>${unsold.length} · ${fmt(stockVal)}</b></div><button class="revtile" data-bact="bal"><small>Revolut<br>balance ✎</small><b>${lastBal!==null?fmt(lastBal):'＋ add'}</b></button></div>
+  <section class="biz-hero">${ic(p.icon,'sv-deco')}
+    <div class="sv-top"><div class="sv-k">Profit in ${MONTHS[m-1]}</div><button class="badge gear" data-bact="edit">${ic(p.icon)}<span data-notr>${esc(p.name||'Project')}</span> ✎</button></div>
+    <div class="sv-big">${pmoney(M.profit)}</div>
+    <div class="sv-sub">${subBits.join(' · ')}</div>
+    <div class="bizrow"><div><small>Total<br>profit</small><b>${pmoney(A.profit)}</b></div>${midTile}<button class="revtile" data-bact="bal"><small>${p.acct?'<span data-notr>'+esc(p.acct)+'</span>':'Project'}<br>balance ✎</small><b>${p.bal!==null?fmt(p.bal):'＋ add'}</b></button></div>
   </section>
-  ${weekChartHTML(new Date(Math.min(Date.now(), last.getTime())))}
+  <div class="bizbtns ${T.stock?'three':''}">
+    <button class="primary" data-bact="in">${ic('coins')}Money in</button>
+    <button class="ghost" data-bact="out">${ic('receipt')}Money out</button>
+    ${T.stock?`<button class="ghost" data-bact="buy">${ic('box')}Item bought</button>`:''}
+  </div>
+  ${weekChartHTML(new Date(Math.min(Date.now(), last.getTime())), ents)}
   <div class="segs viewsw"><button class="seg ${bizView==='cal'?'on':''}" data-bview="cal">${ic('calendar')}Calendar</button><button class="seg ${bizView==='list'?'on':''}" data-bview="list">${ic('book')}List</button></div>`;
 
   if(bizView==='cal'){
+    const day = dayProfits(ents);
     const lead=(first.getDay()+6)%7;
     let cells=''; for(let i=0;i<lead;i++) cells+='<span class="cc blank"></span>';
     for(let d=1; d<=n; d++){
       const k=ymd(new Date(y,m-1,d)), o=day[k];
       let cls='s-auto', sub='', style='';
-      const isSun = new Date(y,m-1,d).getDay()===0;
-      if(isSun){ cls='s-auto sun'; style=`style="--c:${CATS.business.color}"`; sub='buy'; }
-      if(o && o.sn){ cls='s-sold'; style='style="--c:#22b07d"'; sub=money(o.p); }
-      else if(o && o.bn){ cls='s-bought'; style=`style="--c:${CATS.business.color}"`; sub=fmt(o.b); }
-      cells += `<button class="cc ${cls} ${k<today?'past':''} ${k===today?'today':''} ${o&&o.sn&&o.bn?'both':''}" ${style} data-bday="${k}"><b>${d}</b>${sub?`<small>${sub}</small>`:''}</button>`;
+      if(o && o.p>0){ cls='s-sold'; style='style="--c:#22b07d"'; sub=pmoney(o.p); }
+      else if(o && o.p<0){ cls='s-bought'; style='style="--c:#d0808a"'; sub=pmoney(o.p); }
+      else if(o && o.buy){ cls='s-bought'; style=`style="--c:${T.color}"`; sub=fmt(o.buy); }
+      cells += `<button class="cc ${cls} ${k<today?'past':''} ${k===today?'today':''}" ${style} data-bday="${k}"><b>${d}</b>${sub?`<small>${sub}</small>`:''}</button>`;
     }
     html += `<div class="card calcard"><div class="calhead">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span>${x}</span>`).join('')}</div><div class="calgrid">${cells}</div>
-      <div class="calleg"><span class="lgc" style="--c:${CATS.business.color}"><i></i>Bought</span><span class="lgc" style="--c:#22b07d"><i></i>Sold (profit)</span><span class="lgc sunlg" style="--c:${CATS.business.color}"><i></i>Sunday · buying day</span></div></div>`;
+      <div class="calleg"><span class="lgc" style="--c:#22b07d"><i></i>Profit</span><span class="lgc" style="--c:#d0808a"><i></i>Spent</span>${T.stock?`<span class="lgc" style="--c:${T.color}"><i></i>Bought</span>`:''}</div></div>`;
   } else {
-    let sun = sundayOf(first);
-    const firstSun = ymd(sun);
-    while(sun<=last){
-      const ws=ymd(sun), sat=addDays(sun,6), we=ymd(sat);
-      const its = stock.items.filter(i=>i.buy>=ws && i.buy<=we).sort((a,b)=>a.buy.localeCompare(b.buy));
-      const sold = its.filter(i=>i.sold), wp = sold.reduce((a,i)=>a+i.price-i.cost,0);
-      html += `<div class="weekhead" id="wk-${ws}"><span>Week of ${dshort(sun)} <button class="wkadd" data-bday="${ws}">＋ buy</button></span><span>${sold.length}/${its.length} sold${its.length?` · <em class="${wp>=0?'':'neg'}">${money(wp)}</em>`:''}</span></div>`;
-      html += its.length ? `<div class="card scard">${its.map(row).join('')}</div>` : `<div class="hint" style="margin:0 0 4px">Nothing bought this week</div>`;
-      sun = addDays(sun,7);
+    let mon = mondayOf(first);
+    const firstMon = ymd(mon);
+    let any=false;
+    while(mon<=last){
+      const ws=ymd(mon), we=ymd(addDays(mon,6));
+      const its = ents.filter(e=>{ const d=dateOf(e); return (d>=ws && d<=we) || (e.kind==='item' && e.sold && e.soldOn>=ws && e.soldOn<=we && !(e.buy>=ws&&e.buy<=we)); })
+        .sort((a,b)=>dateOf(a).localeCompare(dateOf(b)));
+      if(its.length){ any=true;
+        const wp = prjSums(its.map(e=>e), null), wsum = its.reduce((a,e)=>a+(e.kind==='in'?(e.paid?e.amount:0):e.kind==='out'?-e.amount:(e.sold&&e.soldOn>=ws&&e.soldOn<=we?e.price-e.cost:0)),0);
+        html += `<div class="weekhead" id="wk-${ws}"><span>Week of ${dshort(mon)}</span><span><em class="${wsum>=0?'':'neg'}">${pmoney(wsum)}</em></span></div><div class="card scard">${its.map(e=>entryRow(e,p)).join('')}</div>`;
+      }
+      mon = addDays(mon,7);
     }
-    const older = unsold.filter(i=>i.buy<firstSun).sort((a,b)=>a.buy.localeCompare(b.buy));
-    if(older.length) html += `<div class="weekhead"><span>Still for sale from before</span><span>${fmt(older.reduce((a,i)=>a+i.cost,0))}</span></div><div class="card scard">${older.map(row).join('')}</div>`;
+    if(!any) html += `<div class="hint" style="margin:10px 0 4px">Nothing this month yet. Add money in or money out ✿</div>`;
+    const older = unsold.filter(e=>e.buy<firstMon);
+    const waiting = ents.filter(e=>e.kind==='in' && !e.paid && e.date<firstMon);
+    if(older.length) html += `<div class="weekhead"><span>Still for sale from before</span><span>${fmt(older.reduce((a,e)=>a+e.cost,0))}</span></div><div class="card scard">${older.map(e=>entryRow(e,p)).join('')}</div>`;
+    if(waiting.length) html += `<div class="weekhead"><span>Still waiting for payment</span><span>${fmt(waiting.reduce((a,e)=>a+e.amount,0))}</span></div><div class="card scard">${waiting.map(e=>entryRow(e,p)).join('')}</div>`;
   }
-  html += `<div class="bizbtns" style="grid-template-columns:1fr;margin-top:14px"><button class="ghost" data-bact="other">${ic('megaphone')}Other business cost (ads, tools…)</button></div>
-  <p class="pnote">Profit = what you sold − what those items cost${other?` − other costs (${fmt(other)})`:''}. The part paid with your pay also comes out of your budget in the Month tab. ${bizView==='cal'?'Tap a day to see its week.':''}</p>`;
+  html += `<p class="pnote">Profit = money in${T.stock?' + what you sold − what those items cost':''} − money out. What you pay from your own pay also comes out of your budget in the Month tab. ${bizView==='cal'?'Tap a day to see it.':''}</p>`;
   box.innerHTML = html;
   if(dir){ box.classList.remove('swap-l','swap-r'); void box.offsetWidth; box.classList.add(dir>0?'swap-l':'swap-r'); }
 }
 
+/* ---------- weekly profit chart ---------- */
+function weekChartHTML(endDate, ents){
+  const N=8, endMon=mondayOf(endDate), weeks=[];
+  for(let i=N-1;i>=0;i--){ const s=addDays(endMon,-7*i); weeks.push({s, k:ymd(s), e:ymd(addDays(s,6)), p:0, n:0}); }
+  const add=(d,v)=>{ const w=weeks.find(w=>d>=w.k && d<=w.e); if(w){ w.p+=v; w.n++; } };
+  for(const e of ents){
+    if(e.kind==='in'){ if(e.paid) add(e.date, e.amount); }
+    else if(e.kind==='out') add(e.date, -e.amount);
+    else if(e.sold && e.soldOn) add(e.soldOn, e.price-e.cost);
+  }
+  const W=340, H=182, top=24, bot=50, left=6, right=6, ch=H-top-bot, G=uid();
+  const max=Math.max(1,...weeks.map(w=>w.p)), min=Math.min(0,...weeks.map(w=>w.p)), span=max-min||1;
+  const y0 = top + ch*(max/span);
+  const bw=(W-left-right)/N, barW=Math.min(26,bw*.58);
+  const thisMon = ymd(mondayOf(new Date()));
+  const short = v => { const a=Math.abs(v); return (v<0?'−':v>0?'+':'')+(a>=1000?(a/1000).toFixed(1)+'k':Math.round(a)); };
+  let bars='';
+  weeks.forEach((w,i)=>{
+    const cx=left+bw*i+bw/2, hgt=Math.abs(w.p)/span*ch, y = w.p>=0 ? y0-hgt : y0;
+    const pos=w.p>=0;
+    bars += `<g class="wbar ${w.k===thisMon?'cur':''}" data-wchart="${w.k}">
+      <rect x="${cx-bw/2}" y="${top-14}" width="${bw}" height="${H-top+14}" fill="transparent"/>
+      ${w.n ? `<rect x="${cx-barW/2}" y="${y}" width="${barW}" height="${Math.max(hgt,2)}" rx="7" fill="url(#${pos?'wgUp':'wgDn'}${G})"/>` : `<rect x="${cx-barW/2}" y="${y0-1.5}" width="${barW}" height="3" rx="1.5" class="wzero"/>`}
+      ${w.n ? `<text x="${cx}" y="${pos ? y-6 : y+hgt+13}" text-anchor="middle" class="wval ${pos?'up':'dn'}">${short(w.p)}</text>` : ''}
+      <text x="${cx}" y="${H-16}" text-anchor="middle" class="wlab">${w.s.getDate()}</text>
+      <text x="${cx}" y="${H-4}" text-anchor="middle" class="wlab2">${SHORT[w.s.getMonth()]}</text>
+    </g>`;
+  });
+  const sum = weeks.reduce((a,w)=>a+w.p,0);
+  return `<div class="card wchart"><div class="wch"><span>${ic('trend','g')}Profit per week</span><span class="${sum>=0?'up':'dn'}">${pmoney(sum)} <small>in ${N} weeks</small></span></div>
+    <svg viewBox="0 0 ${W} ${H}" class="wsvg" role="img" aria-label="Profit per week, last ${N} weeks">
+      <defs><linearGradient id="wgUp${G}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8bf"/><stop offset="1" stop-color="#6bb898"/></linearGradient>
+      <linearGradient id="wgDn${G}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3959b"/><stop offset="1" stop-color="#f0bcc0"/></linearGradient></defs>
+      <line x1="${left}" x2="${W-right}" y1="${y0}" y2="${y0}" class="waxis"/>
+      ${bars}
+    </svg><div class="wnote">tap a bar to open that week</div></div>`;
+}
 
+/* ---------- one day ---------- */
+let bdayKey = null;
+function openBizDay(k){
+  bdayKey = k;
+  const p=curPrj(); if(!p) return; const T=PTYPES[p.type];
+  const dt=fromYmd(k);
+  const ents = PRJ.entries.filter(e=>e.pid===p.id);
+  const that = ents.filter(e=>dateOf(e)===k || (e.kind==='item'&&e.sold&&e.soldOn===k));
+  const forSale = T.stock ? ents.filter(e=>e.kind==='item' && !e.sold && e.buy<=k && !that.includes(e)) : [];
+  const dp = dayProfits(that)[k]; const prof = dp ? dp.p : 0;
+  $('#bdTitle').innerHTML = `<span class="em sm" style="--c:${T.color}">${ic(p.icon)}</span>${WDL[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
+  $('#bdSub').textContent = that.length ? `${pmoney(prof)} this day` : 'Nothing yet this day';
+  let html = that.length ? `<div class="card scard">${that.map(e=>entryRow(e,p)).join('')}</div>` : '';
+  if(forSale.length) html += `<div class="label">Still for sale</div><div class="card scard">${forSale.map(e=>entryRow(e,p)).join('')}</div>`;
+  $('#bdList').innerHTML = html;
+  $('#bdActs').innerHTML = `<button class="primary" data-bdnew="in">${ic('coins')}Money in</button><button class="ghost" data-bdnew="out">${ic('receipt')}Money out</button>${T.stock?`<button class="ghost" data-bdnew="item">${ic('box')}Item</button>`:''}`;
+  showSheet($('#bdaySheet'));
+}
+$('#bdaySheet').addEventListener('click', e=>{
+  const k=bdayKey;
+  const nw=e.target.closest('[data-bdnew]'); if(nw){ closeSheet(); setTimeout(()=> nw.dataset.bdnew==='item' ? openStock(null,false,k) : openEntry(null, nw.dataset.bdnew, k), 200); return; }
+  const s=e.target.closest('[data-ssell]'); if(s){ closeSheet(); setTimeout(()=>openStock(s.dataset.ssell,true,k), 200); return; }
+  const pd=e.target.closest('[data-epaid]'); if(pd){ markPaid(pd.dataset.epaid).then(()=>openBizDay(k)); return; }
+  const r=e.target.closest('[data-eedit]'); if(r){ closeSheet(); setTimeout(()=>editAny(r.dataset.eedit, k), 200); }
+});
+function editAny(id, day){ const e=PRJ.entries.find(x=>x.id===id); if(!e) return; if(e.kind==='item') openStock(id,false,day); else openEntry(id, e.kind, day); }
+async function markPaid(id){ const e=PRJ.entries.find(x=>x.id===id); if(!e) return; e.paid=true; savePrj(); await renderBusiness(); toast(`${e.name||'Money in'} paid ✿`); }
+
+/* ---------- money in / money out ---------- */
+let eEdit=null, entryReturnDay=null;
+function openEntry(id, kind, presetDay){
+  entryReturnDay = presetDay||null;
+  const p=curPrj(); if(!p) return;
+  const it = id && PRJ.entries.find(x=>x.id===id);
+  const defDay = presetDay || (bizMonth===keyOf(new Date()) ? ymd(new Date()) : bizMonth+'-01');
+  eEdit = it ? Object.assign({}, it) : {id:null, pid:p.id, kind, name:'', icon: kind==='in'?'coins':'receipt', amount:0, date:defDay, paid:true, src:'acct', fromPay:0};
+  const T=PTYPES[p.type];
+  $('#enTitle').textContent = it ? (kind==='in'?'Edit money in':'Edit money out') : (kind==='in'?'Money in':'Money out');
+  $('#enName').value = eEdit.name;
+  $('#enName').placeholder = kind==='in' ? 'What is it? e.g. '+T.inIdeas[0] : 'What is it? e.g. '+T.outIdeas[0];
+  $('#enIdeas').innerHTML = (kind==='in'?T.inIdeas:T.outIdeas).map(x=>`<button class="chip" data-idea="${esc(x)}">${esc(x)}</button>`).join('');
+  $('#enAmount').value = eEdit.amount ? String(eEdit.amount).replace('.',',') : '';
+  $('#enDate').value = eEdit.date;
+  $('#enDelete').hidden = !it;
+  renderEntrySheet(); showSheet($('#entrySheet'));
+  setTimeout(()=>{ (it?$('#enAmount'):$('#enName')).focus({preventScroll:true}); }, 280);
+}
+function renderEntrySheet(){
+  const e=eEdit, p=curPrj();
+  $('#entrySheet').style.setProperty('--c', e.kind==='in'?'#5bae8c':'#c98a8f');
+  $('#enPaidRow').hidden = e.kind!=='in';
+  $('#enPaidSw').classList.toggle('on', e.paid);
+  $('#enSrcWrap').hidden = e.kind!=='out';
+  $('#enSrc').innerHTML = `<button class="seg ${e.src==='acct'?'on':''}" data-src="acct"><span data-notr>${esc(p.acct||'')}</span>${p.acct?'':'Project money'}</button><button class="seg ${e.src==='pay'?'on':''}" data-src="pay">My pay</button><button class="seg ${e.src==='both'?'on':''}" data-src="both">Both</button>`;
+  $('#enBothRow').hidden = e.src!=='both' || e.kind!=='out';
+  $('#enFromPay').value = e.fromPay ? String(e.fromPay).replace('.',',') : '';
+}
+function readEntry(){ const e=eEdit; e.name=$('#enName').value.trim(); const a=parseAmt($('#enAmount').value); e.amount=a>=0?a:0; e.date=$('#enDate').value||e.date; const fp=parseAmt($('#enFromPay').value); e.fromPay=fp>=0?fp:0; }
+async function saveEntry(){
+  readEntry(); const e=eEdit;
+  if(!(e.amount>0)){ const w=$('#enWrap'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); return; }
+  if(e.kind!=='out'){ e.src='acct'; e.fromPay=0; } else if(e.src!=='both') e.fromPay=0; else e.fromPay=Math.min(e.fromPay,e.amount);
+  const old = e.id ? PRJ.entries.find(x=>x.id===e.id) : null;
+  const rec = Object.assign({}, e, {id:e.id||uid()});
+  if(old) PRJ.entries[PRJ.entries.indexOf(old)]=rec; else PRJ.entries.push(rec);
+  closeSheet(); savePrj();
+  await syncBudget(old?Object.assign({},old):null, rec);
+  bizMonth = keyOf(fromYmd(rec.date));
+  await renderBusiness();
+  if(entryReturnDay) openBizDay(entryReturnDay);
+  toast(rec.kind==='in' ? `+${fmt(rec.amount)} added ✿` : `−${fmt(rec.amount)} added ✿`);
+}
+async function deleteEntry(){
+  const old=PRJ.entries.find(x=>x.id===eEdit.id); if(!old) return;
+  PRJ.entries=PRJ.entries.filter(x=>x!==old); closeSheet(); savePrj();
+  await syncBudget(old,null); await renderBusiness(); if(entryReturnDay) openBizDay(entryReturnDay);
+  toast(`Removed ${old.name||(old.kind==='in'?'money in':'money out')}`, 'Undo', async ()=>{ PRJ.entries.push(old); savePrj(); await syncBudget(null,old); renderBusiness(); });
+}
+$('#entrySheet').addEventListener('click', ev=>{
+  const i=ev.target.closest('[data-idea]'); if(i){ $('#enName').value=T(i.dataset.idea); $('#enAmount').focus(); return; }
+  const s=ev.target.closest('[data-src]'); if(s){ readEntry(); eEdit.src=s.dataset.src; renderEntrySheet(); return; }
+});
+$('#enPaidSw').onclick = ()=>{ readEntry(); eEdit.paid=!eEdit.paid; renderEntrySheet(); };
+$('#enSave').onclick = saveEntry;
+$('#enDelete').onclick = deleteEntry;
+$('#entrySheet').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveEntry(); } });
+
+/* ---------- item bought / sold (shops) ---------- */
+let sEdit = null;
+let stockReturnDay = null;
+function openStock(id, sell, presetDay){
+  stockReturnDay = presetDay || null;
+  const p=curPrj(); if(!p) return;
+  const it = id && PRJ.entries.find(i=>i.id===id);
+  const defBuy = presetDay || (bizMonth===keyOf(new Date()) ? ymd(new Date()) : bizMonth+'-01');
+  sEdit = it ? Object.assign({}, it) : {id:null, pid:p.id, kind:'item', name:'', icon:'box', cost:0, buy:defBuy, src:'acct', fromPay:0, sold:false, price:0, soldOn:''};
+  if(sell){ sEdit.sold=true; sEdit.soldOn = presetDay || sEdit.soldOn || ymd(new Date()); }
+  $('#stTitle').textContent = it ? (sell ? 'Sold! For how much?' : 'Edit item') : 'I bought an item';
+  $('#stName').value = sEdit.name; $('#stCost').value = sEdit.cost ? String(sEdit.cost).replace('.',',') : '';
+  $('#stBuy').value = sEdit.buy; $('#stPrice').value = sEdit.price ? String(sEdit.price).replace('.',',') : ''; $('#stSoldOn').value = sEdit.soldOn || ymd(new Date());
+  $('#stDelete').hidden = !it;
+  renderStockSheet(); showSheet($('#stockSheet'));
+  setTimeout(()=>{ (sell ? $('#stPrice') : $('#stName')).focus({preventScroll:true}); }, 280);
+}
+function renderStockSheet(){
+  const e=sEdit, p=curPrj();
+  $('#stockSheet').style.setProperty('--c', PTYPES[p.type].color);
+  $('#stIcons').innerHTML = STOCK_ICONS.map(n=>`<button class="emo ${n===e.icon?'on':''}" data-si="${n}" aria-label="${n}">${ic(n)}</button>`).join('');
+  $('#stSrc').innerHTML = `<button class="seg ${e.src==='acct'?'on':''}" data-src="acct"><span data-notr>${esc(p.acct||'')}</span>${p.acct?'':'Project money'}</button><button class="seg ${e.src==='pay'?'on':''}" data-src="pay">My pay</button><button class="seg ${e.src==='both'?'on':''}" data-src="both">Both</button>`;
+  $('#stBothRow').hidden = e.src!=='both';
+  $('#stFromPay').value = e.fromPay ? String(e.fromPay).replace('.',',') : '';
+  $('#stSoldSw').classList.toggle('on', e.sold);
+  $('#stSoldBox').hidden = !e.sold;
+}
+function readStock(){ const e=sEdit; e.name=$('#stName').value.trim(); const c=parseAmt($('#stCost').value); e.cost=c>=0?c:0; e.buy=$('#stBuy').value||e.buy; const p=parseAmt($('#stPrice').value); e.price=p>=0?p:0; const fp=parseAmt($('#stFromPay').value); e.fromPay=fp>=0?fp:0; e.soldOn=$('#stSoldOn').value||''; }
+async function saveStockItem(){
+  readStock(); const e=sEdit;
+  if(!(e.cost>0)){ const w=$('#stCostRow'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); return; }
+  if(e.sold && !(e.price>=0 && $('#stPrice').value.trim()!=='')){ const w=$('#stSoldBox'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); return; }
+  if(!e.sold){ e.price=0; e.soldOn=''; }
+  if(e.src!=='both') e.fromPay=0; else e.fromPay=Math.min(e.fromPay,e.cost);
+  const old = e.id ? PRJ.entries.find(i=>i.id===e.id) : null;
+  const rec = Object.assign({}, e, {id: e.id || uid()});
+  if(old) PRJ.entries[PRJ.entries.indexOf(old)] = rec; else PRJ.entries.push(rec);
+  closeSheet(); savePrj();
+  await syncBudget(old ? Object.assign({},old) : null, rec);
+  bizMonth = keyOf(fromYmd(rec.sold&&rec.soldOn?rec.soldOn:rec.buy));
+  await renderBusiness();
+  if(stockReturnDay) openBizDay(stockReturnDay);
+  toast(rec.sold ? `Sold ${rec.name||'item'}: ${pmoney(rec.price-rec.cost)} profit ✿` : `${rec.name||'Item'} added ✿`);
+}
+async function deleteStockItem(){
+  const old = PRJ.entries.find(i=>i.id===sEdit.id); if(!old) return;
+  PRJ.entries = PRJ.entries.filter(i=>i!==old); closeSheet(); savePrj();
+  await syncBudget(old, null); await renderBusiness(); if(stockReturnDay) openBizDay(stockReturnDay);
+  toast(`Removed ${old.name||'item'}`, 'Undo', async ()=>{ PRJ.entries.push(old); savePrj(); await syncBudget(null, old); renderBusiness(); });
+}
+$('#stockSheet').addEventListener('click', e=>{
+  const i=e.target.closest('[data-si]'); if(i){ readStock(); sEdit.icon=i.dataset.si; renderStockSheet(); return; }
+  const s=e.target.closest('[data-src]'); if(s){ readStock(); sEdit.src=s.dataset.src;
+    const p=curPrj(); if(sEdit.src==='both' && !sEdit.fromPay && p && p.bal!==null && sEdit.cost>0) sEdit.fromPay = r2(Math.max(0, sEdit.cost - p.bal));
+    renderStockSheet(); return; }
+});
+$('#stSoldSw').onclick = ()=>{ readStock(); sEdit.sold=!sEdit.sold; if(sEdit.sold && !$('#stSoldOn').value) $('#stSoldOn').value=ymd(new Date()); renderStockSheet(); if(sEdit.sold) $('#stPrice').focus(); };
+$('#stSave').onclick = saveStockItem;
+$('#stDelete').onclick = deleteStockItem;
+$('#stockSheet').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveStockItem(); } });
+
+/* ---------- project settings ---------- */
+let pEditP=null, pDelArm=false;
+function openPrj(id, type){
+  const p = id ? PRJ.list.find(x=>x.id===id) : null;
+  pEditP = p ? Object.assign({}, p) : {id:null, name:'', type: PTYPES[type]?type:'shop', icon:(PTYPES[type]||PTYPES.shop).icon, acct:'', bal:null, balAt:''};
+  pDelArm=false;
+  $('#prTitle').textContent = p ? 'My project' : 'New project';
+  $('#prName').value = pEditP.name; $('#prAcct').value = pEditP.acct;
+  $('#prDelete').hidden = !p; $('#prDelete').textContent='Delete project';
+  renderPrjSheet(); showSheet($('#prjSheet'));
+  if(!p) setTimeout(()=>$('#prName').focus({preventScroll:true}), 280);
+}
+function renderPrjSheet(){
+  const e=pEditP;
+  $('#prjSheet').style.setProperty('--c', PTYPES[e.type].color);
+  $('#prType').innerHTML = Object.entries(PTYPES).map(([k,T])=>`<button class="opt ${e.type===k?'on':''}" data-pt="${k}"><b>${T.label}</b><small>${T.sub}</small></button>`).join('');
+  $('#prIcons').innerHTML = PRJ_ICONS.map(n=>`<button class="emo ${n===e.icon?'on':''}" data-pi="${n}" aria-label="${n}">${ic(n)}</button>`).join('');
+}
+function readPrj(){ pEditP.name=$('#prName').value.trim(); pEditP.acct=$('#prAcct').value.trim(); }
+function savePrjSheet(){
+  readPrj(); const e=pEditP;
+  if(!e.name){ const w=$('#prName'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); w.focus(); return; }
+  if(e.id){ const i=PRJ.list.findIndex(x=>x.id===e.id); if(i>=0) PRJ.list[i]=e; }
+  else { e.id=uid(); PRJ.list.push(e); }
+  prjId=e.id; closeSheet(); savePrj(); renderBusiness(); toast(`${e.name} saved ✿`);
+}
+function deletePrj(){
+  if(!pDelArm){ pDelArm=true; $('#prDelete').textContent='Tap again to delete'; return; }
+  const p=PRJ.list.find(x=>x.id===pEditP.id); if(!p) return;
+  const ents=PRJ.entries.filter(e=>e.pid===p.id);
+  PRJ.list=PRJ.list.filter(x=>x!==p); PRJ.entries=PRJ.entries.filter(e=>e.pid!==p.id);
+  prjId = PRJ.list[0] ? PRJ.list[0].id : '';
+  closeSheet(); savePrj(); renderBusiness();
+  toast(`${p.name} deleted`, 'Undo', ()=>{ PRJ.list.push(p); PRJ.entries.push(...ents); prjId=p.id; savePrj(); renderBusiness(); });
+}
+$('#prjSheet').addEventListener('click', ev=>{
+  const t=ev.target.closest('[data-pt]'); if(t){ readPrj(); const was=PTYPES[pEditP.type].icon; pEditP.type=t.dataset.pt; if(pEditP.icon===was) pEditP.icon=PTYPES[pEditP.type].icon; renderPrjSheet(); return; }
+  const i=ev.target.closest('[data-pi]'); if(i){ readPrj(); pEditP.icon=i.dataset.pi; renderPrjSheet(); return; }
+});
+$('#prSave').onclick = savePrjSheet;
+$('#prDelete').onclick = deletePrj;
+
+/* ---------- project balance ---------- */
+function openBal(){
+  const p=curPrj(); if(!p) return;
+  $('#bizTitle').textContent = p.acct ? p.acct : 'Project balance';
+  $('#bizSub').textContent = 'How much is in your project account right now?';
+  $('#bizAmount').value = p.bal!==null ? String(p.bal).replace('.',',') : '';
+  showSheet($('#bizSheet')); setTimeout(()=>{ $('#bizAmount').focus({preventScroll:true}); $('#bizAmount').select(); }, 280);
+}
+function saveBal(){
+  const raw=$('#bizAmount').value.trim(), v = parseAmt(raw);
+  if(raw==='' || !isFinite(v)){ const w=$('#bizWrap'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); return; }
+  const p=curPrj(); if(!p) return;
+  p.bal=v; p.balAt=ymd(new Date()); closeSheet(); savePrj(); renderBusiness(); toast(`Balance saved: ${fmt(v)} ✿`);
+}
+$('#bizSave').onclick = saveBal;
+$('#bizSheet').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveBal(); } });
+
+$('#bizView').addEventListener('click', async e=>{
+  const np=e.target.closest('[data-newp]'); if(np){ openPrj(null, np.dataset.newp||'shop'); return; }
+  const pk=e.target.closest('[data-pick]'); if(pk){ prjId=pk.dataset.pick; try{ localStorage.setItem('moneydiary-prj', prjId); }catch(_){} renderBusiness(); return; }
+  const bv=e.target.closest('[data-bview]'); if(bv){ bizView=bv.dataset.bview; try{ localStorage.setItem('moneydiary-bizview', bizView); }catch(_){} renderBusiness(); return; }
+  const wc=e.target.closest('[data-wchart]'); if(wc){ const ws=wc.dataset.wchart; bizMonth=keyOf(addDays(fromYmd(ws),3)); bizView='list'; try{ localStorage.setItem('moneydiary-bizview','list'); }catch(_){} await renderBusiness(); const el=document.getElementById('wk-'+ws); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+  const cn=e.target.closest('[data-cnav]'); if(cn){ const d=Number(cn.dataset.cnav); bizMonth=shiftKey(bizMonth, d); renderBusiness(d); return; }
+  const bd=e.target.closest('[data-bday]'); if(bd){ openBizDay(bd.dataset.bday); return; }
+  const sell=e.target.closest('[data-ssell]'); if(sell){ openStock(sell.dataset.ssell, true); return; }
+  const pd=e.target.closest('[data-epaid]'); if(pd){ markPaid(pd.dataset.epaid); return; }
+  const ed=e.target.closest('[data-eedit]'); if(ed){ editAny(ed.dataset.eedit); return; }
+  const a=e.target.closest('[data-bact]'); if(!a) return;
+  const t=a.dataset.bact;
+  if(t==='bal') openBal();
+  else if(t==='edit') openPrj(prjId);
+  else if(t==='in' || t==='out') openEntry(null, t);
+  else if(t==='buy') openStock(null, false);
+});
 /* ---------- charts ---------- */
 function donutHTML(){
   const t = totals(); const cats = ORDER.filter(c=>t[c]>0);
@@ -2414,173 +2867,6 @@ function savingsChartHTML(perMonth){
       <path d="${area}" fill="url(#sgA${G})"/><path d="${line}" fill="none" stroke="#b3a3e3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg></div>`;
 }
 
-/* ---------- weekly profit chart ---------- */
-function weekChartHTML(endDate){
-  const N=8, endSun=sundayOf(endDate), weeks=[];
-  for(let i=N-1;i>=0;i--){ const s=addDays(endSun,-7*i); weeks.push({s, k:ymd(s), e:ymd(addDays(s,6)), p:0, n:0}); }
-  for(const it of stock.items){ if(!it.sold||!it.soldOn) continue; const w=weeks.find(w=>it.soldOn>=w.k && it.soldOn<=w.e); if(w){ w.p+=it.price-it.cost; w.n++; } }
-  const W=340, H=182, top=24, bot=50, left=6, right=6, ch=H-top-bot, G=uid();
-  const max=Math.max(1,...weeks.map(w=>w.p)), min=Math.min(0,...weeks.map(w=>w.p)), span=max-min||1;
-  const y0 = top + ch*(max/span);
-  const bw=(W-left-right)/N, barW=Math.min(26,bw*.58);
-  const thisSun = ymd(sundayOf(new Date()));
-  const short = v => { const a=Math.abs(v); return (v<0?'−':v>0?'+':'')+'€'+(a>=1000?(a/1000).toFixed(1)+'k':Math.round(a)); };
-  let bars='';
-  weeks.forEach((w,i)=>{
-    const cx=left+bw*i+bw/2, hgt=Math.abs(w.p)/span*ch, y = w.p>=0 ? y0-hgt : y0;
-    const pos=w.p>=0;
-    bars += `<g class="wbar ${w.k===thisSun?'cur':''}" data-wchart="${w.k}">
-      <rect x="${cx-bw/2}" y="${top-14}" width="${bw}" height="${H-top+14}" fill="transparent"/>
-      ${w.n ? `<rect x="${cx-barW/2}" y="${y}" width="${barW}" height="${Math.max(hgt,2)}" rx="7" fill="url(#${pos?'wgUp':'wgDn'}${G})"/>` : `<rect x="${cx-barW/2}" y="${y0-1.5}" width="${barW}" height="3" rx="1.5" class="wzero"/>`}
-      ${w.n ? `<text x="${cx}" y="${pos ? y-6 : y+hgt+13}" text-anchor="middle" class="wval ${pos?'up':'dn'}">${short(w.p)}</text>` : ''}
-      <text x="${cx}" y="${H-16}" text-anchor="middle" class="wlab">${w.s.getDate()}</text>
-      <text x="${cx}" y="${H-4}" text-anchor="middle" class="wlab2">${SHORT[w.s.getMonth()]}</text>
-    </g>`;
-  });
-  const sum = weeks.reduce((a,w)=>a+w.p,0), sumTxt = (sum<0?'−':'+')+fmt(Math.abs(sum));
-  return `<div class="card wchart"><div class="wch"><span>${ic('trend','g')}Profit per week</span><span class="${sum>=0?'up':'dn'}">${sumTxt} <small>in ${N} weeks</small></span></div>
-    <svg viewBox="0 0 ${W} ${H}" class="wsvg" role="img" aria-label="Profit per week, last ${N} weeks">
-      <defs><linearGradient id="wgUp${G}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd8bf"/><stop offset="1" stop-color="#6bb898"/></linearGradient>
-      <linearGradient id="wgDn${G}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3959b"/><stop offset="1" stop-color="#f0bcc0"/></linearGradient></defs>
-      <line x1="${left}" x2="${W-right}" y1="${y0}" y2="${y0}" class="waxis"/>
-      ${bars}
-    </svg><div class="wnote">week starting Sunday · tap a bar to open it</div></div>`;
-}
-
-/* ---------- one day: what I bought / sold ---------- */
-let bdayKey = null;
-function openBizDay(k){
-  bdayKey = k;
-  const dt=fromYmd(k), isSun=dt.getDay()===0;
-  const money = v => v<0 ? '−'+fmt(-v) : '+'+fmt(v);
-  const bought = stock.items.filter(i=>i.buy===k);
-  const sold = stock.items.filter(i=>i.sold && i.soldOn===k);
-  const forSale = stock.items.filter(i=>!i.sold && i.buy<=k).sort((a,b)=>a.buy.localeCompare(b.buy));
-  const tot = bought.reduce((a,i)=>a+i.cost,0), prof = sold.reduce((a,i)=>a+i.price-i.cost,0);
-  $('#bdTitle').innerHTML = `<span class="em sm" style="--c:${isSun?CATS.business.color:'#5bae8c'}">${ic(isSun?'cart':'coins')}</span>${WDL[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()]}`;
-  $('#bdSub').textContent = isSun
-    ? (bought.length ? `Buying day · ${bought.length} item${bought.length===1?'':'s'} for ${fmt(tot)}` : 'Buying day · add what you bought')
-    : (sold.length ? `Selling day · ${sold.length} sold · ${money(prof)} profit` : 'Selling day · tap “Sold” on what you sold');
-  const row = (i, mode) => `<div class="bdrow"><button class="bdmain" data-bdedit="${esc(i.id)}"><span class="em" style="--c:${mode==='sold'?'#5bae8c':CATS.business.color}">${ic(i.icon)}</span>
-    <span class="txt"><span class="nm">${esc(i.name||'Item')}</span><span class="st">${mode==='sold' ? 'bought '+fmt(i.cost)+' · '+dshort(fromYmd(i.buy)) : mode==='sale' ? 'bought '+fmt(i.cost)+' · '+dshort(fromYmd(i.buy)) : (i.sold ? 'sold '+fmt(i.price)+' ✓' : 'for sale')}</span></span>
-    <span class="amt">${mode==='sold' ? `${fmt(i.price)}<small class="ptag ${(i.price-i.cost)>=0?'up':'down'}">${money(i.price-i.cost)}</small>` : mode==='sale' ? '' : fmt(i.cost)}</span></button>
-    ${mode==='sale' ? `<button class="sellbtn" data-bdsell="${esc(i.id)}">${ic('check')}Sold</button>` : ''}</div>`;
-  let html = '';
-  if(isSun){
-    if(bought.length) html += `<div class="label">Bought</div><div class="bdlist">${bought.map(i=>row(i,'bought')).join('')}</div>`;
-    if(sold.length) html += `<div class="label">Sold this day</div><div class="bdlist">${sold.map(i=>row(i,'sold')).join('')}</div>`;
-  } else {
-    if(sold.length) html += `<div class="label">Sold this day</div><div class="bdlist">${sold.map(i=>row(i,'sold')).join('')}</div>`;
-    html += forSale.length ? `<div class="label">Still for sale</div><div class="bdlist">${forSale.map(i=>row(i,'sale')).join('')}</div>`
-                           : `<div class="hint" style="margin:14px 0 4px">Nothing left for sale ✿</div>`;
-  }
-  $('#bdList').innerHTML = html;
-  $('#bdAdd').hidden = !isSun;
-  $('#bdAdd').innerHTML = `${ic('box')}${bought.length ? 'Add another item' : 'Add an item I bought'}`;
-  showSheet($('#bdaySheet'));
-}
-$('#bdAdd').onclick = ()=>{ const k=bdayKey; closeSheet(); setTimeout(()=>openStock(null,false,k), 200); };
-$('#bdaySheet').addEventListener('click', e=>{
-  const s=e.target.closest('[data-bdsell]'); if(s){ const k=bdayKey; closeSheet(); setTimeout(()=>openStock(s.dataset.bdsell,true,k), 200); return; }
-  const r=e.target.closest('[data-bdedit]'); if(r){ const k=bdayKey; closeSheet(); setTimeout(()=>openStock(r.dataset.bdedit,false,k), 200); }
-});
-
-/* ---------- item sheet ---------- */
-let sEdit = null;
-let stockReturnDay = null;
-function openStock(id, sell, presetDay){
-  stockReturnDay = presetDay || null;
-  const it = id && stock.items.find(i=>i.id===id);
-  const thisSun = ymd(sundayOf(new Date()));
-  const defBuy = bizMonth===keyOf(new Date()) ? thisSun : (bizMonth<keyOf(new Date()) ? ymd(sundayOf(new Date(...bizMonth.split('-').map((v,i)=>i?Number(v)-1:Number(v)),15))) : thisSun);
-  sEdit = it ? Object.assign({}, it) : {id:null, name:'', icon:'box', cost:0, buy:presetDay||defBuy, src:'revolut', fromPay:0, sold:false, price:0, soldOn:''};
-  if(sell){ sEdit.sold=true; sEdit.soldOn = presetDay || sEdit.soldOn || ymd(new Date()); }
-  $('#stTitle').textContent = it ? (sell ? 'Sold! For how much?' : 'Edit item') : 'I bought an item';
-  $('#stName').value = sEdit.name; $('#stCost').value = sEdit.cost ? String(sEdit.cost).replace('.',',') : '';
-  $('#stBuy').value = sEdit.buy; $('#stPrice').value = sEdit.price ? String(sEdit.price).replace('.',',') : ''; $('#stSoldOn').value = sEdit.soldOn || ymd(new Date());
-  $('#stDelete').hidden = !it;
-  renderStockSheet(); showSheet($('#stockSheet'));
-  setTimeout(()=>{ (sell ? $('#stPrice') : (it ? $('#stName') : $('#stName'))).focus({preventScroll:true}); }, 280);
-}
-function renderStockSheet(){
-  const e=sEdit;
-  $('#stockSheet').style.setProperty('--c', CATS.business.color);
-  $('#stIcons').innerHTML = STOCK_ICONS.map(n=>`<button class="emo ${n===e.icon?'on':''}" data-si="${n}" aria-label="${n}">${ic(n)}</button>`).join('');
-  $('#stSrc').innerHTML = `<button class="seg ${e.src==='revolut'?'on':''}" data-src="revolut">Vinted money</button><button class="seg ${e.src==='pay'?'on':''}" data-src="pay">My pay</button><button class="seg ${e.src==='both'?'on':''}" data-src="both">Both</button>`;
-  $('#stBothRow').hidden = e.src!=='both';
-  $('#stFromPay').value = e.fromPay ? String(e.fromPay).replace('.',',') : '';
-  $('#stSoldSw').classList.toggle('on', e.sold);
-  $('#stSoldBox').hidden = !e.sold;
-}
-function readStock(){ const e=sEdit; e.name=$('#stName').value.trim(); const c=parseAmt($('#stCost').value); e.cost=c>=0?c:0; e.buy=$('#stBuy').value||e.buy; const p=parseAmt($('#stPrice').value); e.price=p>=0?p:0; const fp=parseAmt($('#stFromPay').value); e.fromPay=fp>=0?fp:0; e.soldOn=$('#stSoldOn').value||''; }
-async function saveStockItem(){
-  readStock(); const e=sEdit;
-  if(!(e.cost>0)){ const w=$('#stCostRow'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); return; }
-  if(e.sold && !(e.price>=0 && $('#stPrice').value.trim()!=='')){ const w=$('#stSoldBox'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); return; }
-  if(!e.sold){ e.price=0; e.soldOn=''; }
-  if(e.src!=='both') e.fromPay=0; else e.fromPay=Math.min(e.fromPay,e.cost);
-  const old = e.id ? stock.items.find(i=>i.id===e.id) : null;
-  const rec = Object.assign({}, e, {id: e.id || uid()});
-  if(old) stock.items[stock.items.indexOf(old)] = rec; else stock.items.push(rec);
-  closeSheet(); saveStock();
-  await syncBudget(old ? Object.assign({},old) : null, rec);
-  bizMonth = keyOf(fromYmd(rec.buy));
-  await renderBusiness();
-  if(stockReturnDay) openBizDay(stockReturnDay);
-  toast(rec.sold ? `Sold ${rec.name||'item'}: ${(rec.price-rec.cost)>=0?'+':'−'}${fmt(Math.abs(rec.price-rec.cost))} profit ✿` : `${rec.name||'Item'} added ✿`);
-}
-async function deleteStockItem(){
-  const old = stock.items.find(i=>i.id===sEdit.id); if(!old) return;
-  stock.items = stock.items.filter(i=>i!==old); closeSheet(); saveStock();
-  await syncBudget(old, null); await renderBusiness(); if(stockReturnDay) openBizDay(stockReturnDay);
-  toast(`Removed ${old.name||'item'}`, 'Undo', async ()=>{ stock.items.push(old); saveStock(); await syncBudget(null, old); renderBusiness(); });
-}
-$('#stockSheet').addEventListener('click', e=>{
-  const i=e.target.closest('[data-si]'); if(i){ readStock(); sEdit.icon=i.dataset.si; renderStockSheet(); return; }
-  const s=e.target.closest('[data-src]'); if(s){ readStock(); sEdit.src=s.dataset.src;
-    if(sEdit.src==='both' && !sEdit.fromPay && lastBalCache!==null && sEdit.cost>0) sEdit.fromPay = r2(Math.max(0, sEdit.cost - lastBalCache));
-    renderStockSheet(); return; }
-});
-$('#stSoldSw').onclick = ()=>{ readStock(); sEdit.sold=!sEdit.sold; if(sEdit.sold && !$('#stSoldOn').value) $('#stSoldOn').value=ymd(new Date()); renderStockSheet(); if(sEdit.sold) $('#stPrice').focus(); };
-$('#stSave').onclick = saveStockItem;
-$('#stDelete').onclick = deleteStockItem;
-$('#stockSheet').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveStockItem(); } });
-
-async function openBal(){
-  bizKey = NOW_KEY;
-  const d = NOW_KEY===curKey ? data : sanitize(await Store.load(NOW_KEY));
-  let last = d.bizBalance;
-  if(last===null){ const all=await Store.loadAll(); const ks=Object.keys(all).filter(k=>k<=NOW_KEY).sort().reverse(); for(const k of ks){ const x=sanitize(all[k]); if(x.bizBalance!==null){ last=x.bizBalance; break; } } }
-  $('#bizSub').textContent = 'How much is in your business account right now?';
-  $('#bizAmount').value = last!==null ? String(last).replace('.',',') : '';
-  showSheet($('#bizSheet')); setTimeout(()=>{ $('#bizAmount').focus({preventScroll:true}); $('#bizAmount').select(); }, 280);
-}
-async function saveEarn(){
-  const raw=$('#bizAmount').value.trim(), v = parseAmt(raw);
-  if(raw==='' || !isFinite(v)){ const w=$('#bizWrap'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); return; }
-  closeSheet();
-  const today = ymd(new Date());
-  if(bizKey===curKey){ data.bizBalance=v; data.bizBalanceAt=today; commit(); }
-  else { const d=sanitize(await Store.load(bizKey)); d.bizBalance=v; d.bizBalanceAt=today; Store.save(bizKey,d); }
-  renderBusiness(); toast(`Revolut balance saved: ${fmt(v)} ✿`);
-}
-$('#bizSave').onclick = saveEarn;
-$('#bizSheet').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveEarn(); } });
-$('#bizView').addEventListener('click', async e=>{
-  const bv=e.target.closest('[data-bview]'); if(bv){ bizView=bv.dataset.bview; try{ localStorage.setItem('moneydiary-bizview', bizView); }catch(_){} renderBusiness(); return; }
-  const wc=e.target.closest('[data-wchart]'); if(wc){ const ws=wc.dataset.wchart; bizMonth=keyOf(addDays(fromYmd(ws),3)); bizView='list'; try{ localStorage.setItem('moneydiary-bizview','list'); }catch(_){} await renderBusiness(); const el=document.getElementById('wk-'+ws); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); return; }
-  const cn=e.target.closest('[data-cnav]'); if(cn){ const d=Number(cn.dataset.cnav); bizMonth=shiftKey(bizMonth, d); renderBusiness(d); return; }
-  const bd=e.target.closest('[data-bday]'); if(bd){ openBizDay(bd.dataset.bday); return; } if(false){ const ws=ymd(sundayOf(fromYmd(bd.dataset.bday))); bizView='list'; try{ localStorage.setItem('moneydiary-bizview','list'); }catch(_){} await renderBusiness(); const el=document.getElementById('wk-'+ws); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); return; }
-  const w=e.target.closest('[data-wnav]'); if(w){ bizWeek=ymd(addDays(fromYmd(bizWeek), Number(w.dataset.wnav))); renderBusiness(); return; }
-  const g=e.target.closest('[data-wgo]'); if(g){ bizWeek=g.dataset.wgo; renderBusiness(); window.scrollTo({top:0,behavior:'smooth'}); return; }
-  const sell=e.target.closest('[data-ssell]'); if(sell){ openStock(sell.dataset.ssell, true); return; }
-  const ed=e.target.closest('[data-sedit]'); if(ed){ openStock(ed.dataset.sedit, false); return; }
-  const a=e.target.closest('[data-bact]'); if(!a) return;
-  const t=a.dataset.bact;
-  if(t==='bal') openBal();
-  else if(t==='buy') openStock(null, false);
-  else if(t==='other'){ setTab('budget'); if(curKey!==NOW_KEY) await goMonth(NOW_KEY); openSheet({cat:'business'}); }
-});
 
 setTimeout(movePill, 50);
 
@@ -2672,10 +2958,9 @@ async function renderHome(){
   let net=0, sofar=null, pausedNow=null; try{ const w = mergeWork(await Promise.all(monthsIn(wk).map(mk=>Store.load('w:'+mk)))); const RR = computeMonth(wk, w); net = RR.net; sofar = RR.soFar.inMonth ? RR.soFar.net : null; pausedNow = RR.pausedNow; }catch(e){}
   const payOn = periodOf(bk)[0];
   // business
-  await loadStock();
+  try{ await loadPrj(); }catch(e){}
   const mk = keyOf(new Date());
-  let bp=0, bn=0; for(const i of stock.items){ if(i.sold && (i.soldOn||'').startsWith(mk+'-')){ bp+=i.price-i.cost; bn++; } }
-  const forSale = stock.items.filter(i=>!i.sold).length;
+  const PM = prjSums(PRJ.entries, mk), bp = PM.profit, nP = PRJ.list.length;
   // savings
   const all = await Store.loadAll(); all[NOW_KEY]=d;
   let saved=0; const per=[];
@@ -2695,14 +2980,14 @@ async function renderHome(){
   ${donut ? `<div data-go="budget">${donut}</div>` : ''}${donut ? '' : `<button class="card hempty" data-go="budget">${ic('palette','g')} Add your first expenses to see where your money goes</button>`}
   <div class="kpis k3">
     <button class="kpi" data-go="pay"><small>Next pay</small><b>${fmt(net)}</b><i>on ${dshort(payOn)}${pausedNow?' · paused':''}</i>${sofar!==null?`<i class="ksf">${fmt(sofar)} earned so far</i>`:''}</button>
-    <button class="kpi" data-go="biz"><small>Business</small><b class="${bp>=0?'up':'dn'}">${pm(bp)}</b><i>${bn} sold · ${forSale} for sale</i></button>
+    <button class="kpi" data-go="biz"><small>Business</small>${nP?`<b class="${bp>=0?'up':'dn'}">${pm(bp)}</b><i>this month</i>`:`<b>＋</b><i>start a project</i>`}</button>
     <button class="kpi" data-go="savings"><small>${GH.goal?'Goal '+GH.y:'Saved'}</small><b>${GH.goal?GH.pct+'%':fmt(saved)}</b><i>${GH.goal?fmt(GH.s)+' of '+fmt(GH.goal):'in total'}</i>${GH.goal?`<span class="kbar"><i style="width:${GH.pct}%"></i></span>`:''}</button>
   </div>`;
   let lastBk=null; try{ lastBk=localStorage.getItem('moneydiary-lastbackup'); }catch(e){}
   const bkDays = lastBk ? Math.floor((Date.now()-new Date(lastBk).getTime())/864e5) : null;
   if(bkDays===null || bkDays>=14) html += `<button class="card bkrem" data-go="backup">${ic('shield','g')}<span><b>${bkDays===null?'Back up your data':'Last backup '+bkDays+' days ago'}</b><small>Copy a backup so you never lose anything</small></span><em>›</em></button>`;
   if(up.length) html += `<div class="card hup"><div class="wch"><span>${ic('repeat','g')}Coming up</span><button class="dall" data-go="rules">see all</button></div>${up.map(({r,nx})=>`<div class="huprow"><span class="em sm" style="--c:${CATS[r.cat].color}">${ic(r.emoji)}</span><span class="hn">${esc(ruleName(r,nx.i))}<small>${dshort(nx.date)}</small></span><b>${fmt(ruleAmt(r,nx.i))}</b></div>`).join('')}</div>`;
-  html += `<div data-go="biz">${weekChartHTML(new Date())}</div>`;
+  if(PRJ.entries.length) html += `<div data-go="biz">${weekChartHTML(new Date(), PRJ.entries)}</div>`;
   html += savingsChartHTML(per) ? `<div data-go="savings">${savingsChartHTML(per)}</div>` : '';
   box.innerHTML = html;
 }
@@ -2721,6 +3006,25 @@ function backupText(){
   return JSON.stringify({app:'money-diary', v:1, at:new Date().toISOString(), data:out});
 }
 $('#langBtn').textContent = {en:'EN',fr:'FR',ar:'ع'}[LANG];
+const curOptions = sel => { let dn=null; try{ dn=new Intl.DisplayNames([LANG],{type:'currency'}); }catch(e){}
+  sel.innerHTML = CURS.map(c=>{ let sym=c; try{ sym=new Intl.NumberFormat(NUMLOC,{style:'currency',currency:c,currencyDisplay:'narrowSymbol'}).formatToParts(1).find(p=>p.type==='currency').value; }catch(e){}
+    return `<option value="${c}" ${c===CUR?'selected':''}>${sym} · ${dn?dn.of(c):c}${sym!==c?' ('+c+')':''}</option>`; }).join(''); };
+curOptions($('#curSel'));
+$('#curSel').onchange = ()=>{ try{ localStorage.setItem('moneydiary-cur', $('#curSel').value); }catch(e){} location.reload(); };
+document.querySelectorAll('.cur').forEach(e=>e.textContent=CURSYM);
+function openWelcome(){
+  curOptions($('#wCur'));
+  document.querySelectorAll('#welcomeSheet [data-wlang]').forEach(b=>b.classList.toggle('on', b.dataset.wlang===LANG));
+  $('#wPayday').value = PAYDAY; showSheet($('#welcomeSheet'));
+}
+$('#welcomeSheet').addEventListener('click', e=>{ const b=e.target.closest('[data-wlang]'); if(b && b.dataset.wlang!==LANG){ try{ localStorage.setItem('moneydiary-cur', $('#wCur').value); }catch(_){} setLang(b.dataset.wlang); } });
+$('#wGo').onclick = async ()=>{
+  const pd=Math.round(parseAmt($('#wPayday').value)); PAYDAY = pd>=1&&pd<=31 ? pd : 1; PAYDAY_SET=true;
+  try{ localStorage.setItem('moneydiary-cur', $('#wCur').value); localStorage.setItem('moneydiary-welcomed','1'); }catch(e){}
+  try{ localStorage.setItem('moneydiary-settings', JSON.stringify(settingsObj())); }catch(e){}
+  try{ await Promise.race([Store.saveSettings(settingsObj()), sleep(1500)]); }catch(e){}
+  location.reload();
+};
 $('#langBtn').onclick = ()=>{ document.querySelectorAll('#langSheet [data-lang]').forEach(b=>b.classList.toggle('on', b.dataset.lang===LANG)); showSheet($('#langSheet')); };
 $('#langSheet').addEventListener('click', e=>{ const b=e.target.closest('[data-lang]'); if(b && b.dataset.lang!==LANG) setLang(b.dataset.lang); });
 $('#backupBtn').onclick = ()=>{ $('#bkText').value = backupText(); $('#bkIn').value=''; showSheet($('#backupSheet')); };
@@ -2750,6 +3054,7 @@ if(materialize(curKey, data)) Store.save(curKey, data);
 render();
 refreshPayHint();
 setTab('home');
+if(NEW_USER) setTimeout(openWelcome, 350);
 (async()=>{
   const ok = await Store.connect();
   if(ok){
@@ -2758,7 +3063,7 @@ setTab('home');
     if(s && s.pay && typeof s.pay==='object'){ PAY=migratePay(Object.assign({}, PAY_DEFAULT, s.pay)); try{ localStorage.setItem('moneydiary-settings', JSON.stringify(settingsObj())); }catch(e){} }
     if(s && s.payday){ PAYDAY=Math.min(31,Math.max(1,Number(s.payday)||1)); PAYDAY_SET=true; try{ localStorage.setItem('moneydiary-settings', JSON.stringify(settingsObj())); }catch(e){}
       const nk=currentKey(); if(nk!==NOW_KEY && curKey===NOW_KEY){ NOW_KEY=nk; curKey=nk; } else NOW_KEY=nk; }
-    if(!(s && s.pay && s.pay.mig3)){ PAYDAY=15; PAYDAY_SET=true; PAY.mig3=true; NOW_KEY=currentKey(); curKey=NOW_KEY; Store.saveSettings(settingsObj()); }
+    if(s && s.pay && !s.pay.mig3){ PAYDAY=15; PAYDAY_SET=true; PAY.mig3=true; NOW_KEY=currentKey(); curKey=NOW_KEY; Store.saveSettings(settingsObj()); }
     payKey = curWorkKey();
     await loadRules();
     await loadGoals();

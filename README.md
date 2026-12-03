@@ -1,6 +1,6 @@
 # Money Diary ✿
 
-Monthly budget, pay estimate, business tracker and savings — pink & blue,
+Monthly budget, pay estimate, side projects and savings — pink & blue,
 light and dark mode, works offline.
 
 ## Files
